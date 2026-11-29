@@ -42,6 +42,9 @@ class StudyApi extends FakeMatrixApi {
     FakeMatrixApi.client = client;
   }
 
+  /// Stops feeding the client, before the client is disposed.
+  void detach() => _client = null;
+
   @override
   FutureOr<Response> mockIntercept(Request request) async {
     final path = request.url.path.split('/_matrix').last;
@@ -74,6 +77,24 @@ class StudyApi extends FakeMatrixApi {
     }
     if (path.startsWith('/client/v3/pushers')) {
       return _json(method == 'GET' ? {'pushers': []} : {});
+    }
+    // Searching finds nothing on the server: only the chats of this set
+    // exist. The fake would answer with its own test users and rooms.
+    if (path == '/client/v3/user_directory/search') {
+      return _json({'results': [], 'limited': false});
+    }
+    if (path.startsWith('/client/v3/publicRooms')) {
+      return _json({'chunk': []});
+    }
+    if (path.startsWith('/client/v3/directory/room/')) {
+      return _json({'errcode': 'M_NOT_FOUND', 'error': 'Not found'}, 404);
+    }
+    if (path == '/client/v3/search') {
+      return _json({
+        'search_categories': {
+          'room_events': {'count': 0, 'results': [], 'highlights': []},
+        },
+      });
     }
 
     final response = await super.mockIntercept(request);
@@ -129,6 +150,7 @@ class StudyApi extends FakeMatrixApi {
     if (client != null) {
       unawaited(
         Future.delayed(const Duration(milliseconds: 100), () async {
+          if (_client != client) return;
           final update = SyncUpdate.fromJson({
             'next_batch': '',
             'rooms': {

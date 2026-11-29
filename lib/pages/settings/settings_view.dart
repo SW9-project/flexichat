@@ -7,6 +7,7 @@ import 'package:async/async.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/personalization/customization.dart';
 import 'package:fluffychat/personalization/personalization_l10n.dart';
 import 'package:fluffychat/utils/fluffy_share.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
@@ -232,20 +233,25 @@ class SettingsView extends StatelessWidget {
                         : null,
                     onTap: () => context.go('/rooms/settings/style'),
                   ),
-                  ListTile(
-                    leading: const SettingsIcon(
-                      Icons.accessibility_new_outlined,
-                      CupertinoIcons.person_fill,
-                      CupertinoColors.systemBlue,
+                  if (Customization.enabled)
+                    ListTile(
+                      leading: const SettingsIcon(
+                        Icons.accessibility_new_outlined,
+                        CupertinoIcons.person_fill,
+                        CupertinoColors.systemBlue,
+                      ),
+                      trailing: chevron,
+                      title: Text(
+                        PersonalizationL10n.of(context).accessibility,
+                      ),
+                      tileColor:
+                          activeRoute.startsWith(
+                            '/rooms/settings/accessibility',
+                          )
+                          ? theme.colorScheme.surfaceContainerHigh
+                          : null,
+                      onTap: () => context.go('/rooms/settings/accessibility'),
                     ),
-                    trailing: chevron,
-                    title: Text(PersonalizationL10n.of(context).accessibility),
-                    tileColor:
-                        activeRoute.startsWith('/rooms/settings/accessibility')
-                        ? theme.colorScheme.surfaceContainerHigh
-                        : null,
-                    onTap: () => context.go('/rooms/settings/accessibility'),
-                  ),
                   ListTile(
                     leading: const SettingsIcon(
                       Icons.notifications_outlined,

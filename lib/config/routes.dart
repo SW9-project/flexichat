@@ -37,6 +37,7 @@ import 'package:fluffychat/pages/settings_security/settings_security.dart';
 import 'package:fluffychat/pages/settings_style/settings_style.dart';
 import 'package:fluffychat/pages/sign_in/sign_in_page.dart';
 import 'package:fluffychat/personalization/accessibility_settings_page.dart';
+import 'package:fluffychat/personalization/customization.dart';
 import 'package:fluffychat/widgets/config_viewer.dart';
 import 'package:fluffychat/widgets/layouts/empty_page.dart';
 import 'package:fluffychat/widgets/layouts/main_navigation_bar.dart';
@@ -208,7 +209,9 @@ abstract class AppRoutes {
                     ? const EmptyPage()
                     : const AssistantPage(),
               ),
-              redirect: loggedOutRedirect,
+              redirect: (context, state) => Customization.enabled
+                  ? loggedOutRedirect(context, state)
+                  : '/rooms',
             ),
             GoRoute(
               path: 'newprivatechat',
@@ -288,7 +291,9 @@ abstract class AppRoutes {
                     state,
                     const AccessibilitySettingsPage(),
                   ),
-                  redirect: loggedOutRedirect,
+                  redirect: (context, state) => Customization.enabled
+                      ? loggedOutRedirect(context, state)
+                      : '/rooms/settings',
                 ),
                 GoRoute(
                   path: 'devices',

@@ -17,6 +17,12 @@ enum StudySet {
   final String label;
 
   const StudySet(this.label);
+
+  /// The value saved in the settings and written to the study log.
+  String get id => name;
+
+  static StudySet fromId(String? id) =>
+      values.firstWhere((s) => s.id == id, orElse: () => set1);
 }
 
 /// The study runs on a homeserver that does not exist. Nothing is sent.

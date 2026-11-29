@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/study/study_mode.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/widgets/layouts/max_width_body.dart';
 import 'package:flutter/gestures.dart';
@@ -22,6 +23,9 @@ import 'study_settings.dart';
 /// Holding [child] for three seconds opens the hidden study screen. The
 /// Accessibility page wraps its title in it. A normal long press is too easy
 /// to trigger by accident.
+///
+/// A study build has no such entry: a participant could hold the title by
+/// accident. There the study switches are on the dev options screen.
 class StudyEntry extends StatelessWidget {
   static const holdDuration = Duration(seconds: 3);
 
@@ -30,7 +34,10 @@ class StudyEntry extends StatelessWidget {
   const StudyEntry({required this.child, super.key});
 
   @override
-  Widget build(BuildContext context) => RawGestureDetector(
+  Widget build(BuildContext context) =>
+      StudyMode.enabled ? child : _build(context);
+
+  Widget _build(BuildContext context) => RawGestureDetector(
     gestures: {
       LongPressGestureRecognizer:
           GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
@@ -50,10 +57,9 @@ class StudyEntry extends StatelessWidget {
 typedef SaveStudyLog = Future<String?> Function(String name, Uint8List bytes);
 
 /// The hidden study screen, opened by holding the title of the
-/// Accessibility page. The researcher sets the condition and the participant
-/// code, turns logging on after the participant agreed, and saves the log as
-/// a file with the participant present. Nothing is uploaded.
-class StudyScreen extends StatefulWidget {
+/// Accessibility page. A study build shows the same [StudyPanel] on its dev
+/// options screen instead.
+class StudyScreen extends StatelessWidget {
   /// By default the system save dialog.
   final SaveStudyLog? save;
 
@@ -64,10 +70,34 @@ class StudyScreen extends StatefulWidget {
   const StudyScreen({this.save, this.settings, this.log, super.key});
 
   @override
-  State<StudyScreen> createState() => _StudyScreenState();
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(PersonalizationL10n.of(context).studyTitle)),
+    backgroundColor: Theme.of(context).colorScheme.surface,
+    body: MaxWidthBody(
+      child: StudyPanel(save: save, settings: settings, log: log),
+    ),
+  );
 }
 
-class _StudyScreenState extends State<StudyScreen> {
+/// The study switches and the study log. The researcher sets the condition
+/// and the participant code, turns logging on after the participant agreed,
+/// and saves the log as a file with the participant present. Nothing is
+/// uploaded.
+class StudyPanel extends StatefulWidget {
+  /// By default the system save dialog.
+  final SaveStudyLog? save;
+
+  /// Only for tests. By default the app-wide instances.
+  final StudySettings? settings;
+  final StudyLog? log;
+
+  const StudyPanel({this.save, this.settings, this.log, super.key});
+
+  @override
+  State<StudyPanel> createState() => _StudyPanelState();
+}
+
+class _StudyPanelState extends State<StudyPanel> {
   static const _shownEvents = 20;
 
   late final StudySettings _settings =
@@ -252,121 +282,109 @@ class _StudyScreenState extends State<StudyScreen> {
       color: theme.colorScheme.secondary,
       fontWeight: FontWeight.bold,
     );
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.studyTitle)),
-      backgroundColor: theme.colorScheme.surface,
-      body: ValueListenableBuilder<StudyPreferences>(
-        valueListenable: _settings,
-        builder: (context, preferences, _) => MaxWidthBody(
-          child: Column(
-            crossAxisAlignment: .stretch,
-            children: [
-              ListTile(title: Text(l10n.studyCondition, style: sectionStyle)),
-              RadioGroup<StudyCondition>(
-                groupValue: preferences.condition,
-                onChanged: (condition) {
-                  if (condition != null) _setCondition(condition);
-                },
-                child: Column(
-                  mainAxisSize: .min,
-                  children: [
-                    for (final condition in StudyCondition.values)
-                      RadioListTile<StudyCondition>.adaptive(
-                        key: Key('study_condition_${condition.id}'),
-                        value: condition,
-                        title: Text(l10n.conditionTitles[condition]!),
-                        subtitle: Text(l10n.conditionDescriptions[condition]!),
-                      ),
-                  ],
-                ),
-              ),
-              const Divider(),
-              SwitchListTile.adaptive(
-                key: const Key('study_logging'),
-                value: preferences.logging,
-                onChanged: _setLogging,
-                title: Text(l10n.studyLogging),
-                subtitle: Text(l10n.studyLoggingDescription),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                child: TextField(
-                  key: const Key('study_participant'),
-                  controller: _participant,
-                  decoration: InputDecoration(
-                    labelText: l10n.studyParticipant,
-                    hintText: 'P07',
+    return ValueListenableBuilder<StudyPreferences>(
+      valueListenable: _settings,
+      builder: (context, preferences, _) => Column(
+        crossAxisAlignment: .stretch,
+        children: [
+          ListTile(title: Text(l10n.studyCondition, style: sectionStyle)),
+          RadioGroup<StudyCondition>(
+            groupValue: preferences.condition,
+            onChanged: (condition) {
+              if (condition != null) _setCondition(condition);
+            },
+            child: Column(
+              mainAxisSize: .min,
+              children: [
+                for (final condition in StudyCondition.values)
+                  RadioListTile<StudyCondition>.adaptive(
+                    key: Key('study_condition_${condition.id}'),
+                    value: condition,
+                    title: Text(l10n.conditionTitles[condition]!),
+                    subtitle: Text(l10n.conditionDescriptions[condition]!),
                   ),
-                  onChanged: (participant) => _settings.update(
-                    _settings.value.copyWith(participant: participant.trim()),
-                  ),
-                ),
-              ),
-              const Divider(),
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: [
-                    Text(
-                      l10n.studyEvents(_lines.length),
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    FilledButton.icon(
-                      key: const Key('study_save'),
-                      onPressed: _saving || _lines.isEmpty ? null : _export,
-                      icon: const Icon(Icons.save_alt),
-                      label: Text(l10n.studySave),
-                    ),
-                    OutlinedButton.icon(
-                      key: const Key('study_save_and_clear'),
-                      onPressed: _saving || _lines.isEmpty
-                          ? null
-                          : () => _export(clear: true),
-                      icon: const Icon(Icons.save_as_outlined),
-                      label: Text(l10n.studySaveAndClear),
-                    ),
-                    TextButton.icon(
-                      key: const Key('study_delete'),
-                      onPressed: _saving || _lines.isEmpty ? null : _delete,
-                      style: TextButton.styleFrom(
-                        foregroundColor: theme.colorScheme.error,
-                      ),
-                      icon: const Icon(Icons.delete_outline),
-                      label: Text(l10n.studyDelete),
-                    ),
-                  ],
-                ),
-              ),
-              ListTile(title: Text(l10n.studyLatest, style: sectionStyle)),
-              if (_lines.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                  child: Text(l10n.studyNoEvents),
-                ),
-              for (final line in _lines.reversed.take(_shownEvents))
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 4,
-                  ),
-                  child: SelectableText(
-                    line,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      fontFamily: 'monospace',
-                    ),
-                  ),
-                ),
-              const SizedBox(height: 16),
-            ],
+              ],
+            ),
           ),
-        ),
+          const Divider(),
+          SwitchListTile.adaptive(
+            key: const Key('study_logging'),
+            value: preferences.logging,
+            onChanged: _setLogging,
+            title: Text(l10n.studyLogging),
+            subtitle: Text(l10n.studyLoggingDescription),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: TextField(
+              key: const Key('study_participant'),
+              controller: _participant,
+              decoration: InputDecoration(
+                labelText: l10n.studyParticipant,
+                hintText: 'P07',
+              ),
+              onChanged: (participant) => _settings.update(
+                _settings.value.copyWith(participant: participant.trim()),
+              ),
+            ),
+          ),
+          const Divider(),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                Text(
+                  l10n.studyEvents(_lines.length),
+                  style: theme.textTheme.titleMedium,
+                ),
+                FilledButton.icon(
+                  key: const Key('study_save'),
+                  onPressed: _saving || _lines.isEmpty ? null : _export,
+                  icon: const Icon(Icons.save_alt),
+                  label: Text(l10n.studySave),
+                ),
+                OutlinedButton.icon(
+                  key: const Key('study_save_and_clear'),
+                  onPressed: _saving || _lines.isEmpty
+                      ? null
+                      : () => _export(clear: true),
+                  icon: const Icon(Icons.save_as_outlined),
+                  label: Text(l10n.studySaveAndClear),
+                ),
+                TextButton.icon(
+                  key: const Key('study_delete'),
+                  onPressed: _saving || _lines.isEmpty ? null : _delete,
+                  style: TextButton.styleFrom(
+                    foregroundColor: theme.colorScheme.error,
+                  ),
+                  icon: const Icon(Icons.delete_outline),
+                  label: Text(l10n.studyDelete),
+                ),
+              ],
+            ),
+          ),
+          ListTile(title: Text(l10n.studyLatest, style: sectionStyle)),
+          if (_lines.isEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Text(l10n.studyNoEvents),
+            ),
+          for (final line in _lines.reversed.take(_shownEvents))
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: SelectableText(
+                line,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontFamily: 'monospace',
+                ),
+              ),
+            ),
+          const SizedBox(height: 16),
+        ],
       ),
     );
   }

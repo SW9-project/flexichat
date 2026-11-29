@@ -291,3 +291,36 @@ class SimpleViewAction extends StudyEvent {
   @override
   Map<String, Object?> get data => {'action': action, 'from': from, 'to': to};
 }
+
+/// The researcher switched the study build between FlexiChat and Default
+/// FluffyChat, or between the two sets of conversations, on the dev options
+/// screen. [setting] is `mode` or `set`.
+class StudySetupChanged extends StudyEvent {
+  final String setting;
+  final String from;
+  final String to;
+
+  const StudySetupChanged(this.setting, this.from, this.to);
+
+  @override
+  String get type => 'study_${setting}_changed';
+
+  @override
+  Map<String, Object?> get data => {'from': from, 'to': to};
+}
+
+/// The researcher ran one of the two resets on the dev options screen.
+/// [scope] is `conversations` or `flexichat_ui`.
+class StudyResetDone extends StudyEvent {
+  final String scope;
+  final String mode;
+  final String set;
+
+  const StudyResetDone(this.scope, {required this.mode, required this.set});
+
+  @override
+  String get type => 'study_reset';
+
+  @override
+  Map<String, Object?> get data => {'scope': scope, 'mode': mode, 'set': set};
+}

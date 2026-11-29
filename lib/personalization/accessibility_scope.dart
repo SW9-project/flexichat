@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'accessibility_controller.dart';
 import 'accessibility_settings.dart';
+import 'customization.dart';
 import 'simplified_interface.dart';
 
 /// Provides the [AccessibilityController] to the widget tree. Widgets that
@@ -20,7 +21,10 @@ class AccessibilityScope extends StatefulWidget {
   const AccessibilityScope({required this.child, this.controller, super.key});
 
   /// The current settings. Registers the caller for rebuilds.
+  ///
+  /// The defaults while [Customization] is off, whatever is stored.
   static AccessibilitySettings of(BuildContext context) {
+    if (!Customization.enabled) return AccessibilitySettings.defaults;
     final settings =
         context
             .dependOnInheritedWidgetOfExactType<_SettingsOverride>()

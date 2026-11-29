@@ -6,6 +6,8 @@ import 'dart:convert';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'customization.dart';
+
 enum SimpleQuickAccess { frequent, chosen, none }
 
 @immutable
@@ -263,9 +265,14 @@ class SimplifiedInterfaceScope extends StatefulWidget {
   }) : assert(store != null || controller != null);
 
   /// Registers a dependency so the switch, preview, home, and chat agree.
-  static SimplifiedInterfaceController? maybeOf(BuildContext context) => context
-      .dependOnInheritedWidgetOfExactType<_SimplifiedInherited>()
-      ?.notifier;
+  ///
+  /// Null while [Customization] is off: there is no Simple view then.
+  static SimplifiedInterfaceController? maybeOf(BuildContext context) =>
+      Customization.enabled
+      ? context
+            .dependOnInheritedWidgetOfExactType<_SimplifiedInherited>()
+            ?.notifier
+      : null;
 
   static bool enabledOf(BuildContext context) =>
       maybeOf(context)?.enabled ?? false;

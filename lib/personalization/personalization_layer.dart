@@ -14,6 +14,7 @@ import 'package:provider/provider.dart';
 
 import 'accessibility_controller.dart';
 import 'accessibility_scope.dart';
+import 'customization.dart';
 import 'heuristics/heuristic.dart';
 import 'study/study_events.dart';
 import 'study/study_log.dart';
@@ -54,6 +55,8 @@ class _PersonalizationLayerState extends State<PersonalizationLayer> {
     final accessibility = AccessibilityScope.maybeControllerOf(context);
     if (accessibility == null) return;
     StudyLog.start();
+    // Without customization there is nothing to suggest or to apply.
+    if (!Customization.enabled) return;
     _commits = accessibility.commits.listen(
       (commit) => StudyLog.instance.record(SettingsChanged(commit)),
     );

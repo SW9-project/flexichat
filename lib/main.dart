@@ -67,7 +67,7 @@ void main(List<String> args) => runZonedGuarded(() async {
   // widget bindings are initialized already.
   WidgetsFlutterBinding.ensureInitialized();
 
-  if (StudyMode.enabled) await StudyMode.runSetup();
+  if (StudyMode.enabled) await StudyMode.init();
 
   final store = await AppSettings.init();
   Logs().i('Welcome to ${AppSettings.applicationName.value} <3');
@@ -86,7 +86,8 @@ void main(List<String> args) => runZonedGuarded(() async {
   // If the app starts in detached mode, we assume that it is in
   // background fetch mode for processing push notifications. This is
   // currently only supported on Android.
-  if (PlatformInfos.isAndroid &&
+  if (!StudyMode.enabled &&
+      PlatformInfos.isAndroid &&
       AppLifecycleState.detached == WidgetsBinding.instance.lifecycleState) {
     await ForegroundServices.startService('background_push');
 
@@ -151,6 +152,7 @@ Future<void> startGui(List<Client> clients, SharedPreferences store) async {
 
   runApp(
     SimplifiedInterfaceScope(
+      key: StudyMode.appKey,
       store: store,
       child: AccessibilityScope(
         child: FluffyChatApp(

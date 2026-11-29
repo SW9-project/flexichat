@@ -5,6 +5,7 @@
 
 import 'package:collection/collection.dart';
 import 'package:dynamic_color/dynamic_color.dart';
+import 'package:fluffychat/personalization/customization.dart';
 import 'package:fluffychat/utils/color_value.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -23,8 +24,8 @@ class ThemeBuilder extends StatefulWidget {
 
   const ThemeBuilder({
     required this.builder,
-    this.themeModeSettingsKey = 'theme_mode',
-    this.primaryColorSettingsKey = 'primary_color',
+    this.themeModeSettingsKey = Customization.themeModeKey,
+    this.primaryColorSettingsKey = Customization.primaryColorKey,
     super.key,
   });
 
@@ -42,11 +43,14 @@ class ThemeController extends State<ThemeBuilder> {
   /// accent color. Without any stored value the app's default color is used.
   static const int _systemColorValue = 0;
 
-  ThemeMode get themeMode => _themeMode ?? ThemeMode.system;
+  // Without customization the theme is the one of a new install, whatever
+  // is stored.
+  ThemeMode get themeMode =>
+      Customization.enabled ? _themeMode ?? ThemeMode.system : ThemeMode.system;
 
-  Color? get primaryColor => _primaryColor;
+  Color? get primaryColor => Customization.enabled ? _primaryColor : null;
 
-  bool get useSystemColor => _useSystemColor;
+  bool get useSystemColor => Customization.enabled && _useSystemColor;
 
   static ThemeController of(BuildContext context) =>
       Provider.of<ThemeController>(context, listen: false);

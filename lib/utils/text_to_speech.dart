@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/personalization/customization.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:matrix/matrix.dart';
@@ -20,8 +21,10 @@ class TextToSpeech {
 
   static final TextToSpeech instance = TextToSpeech._();
 
-  /// Android and iOS only for now.
-  static bool get isSupported => PlatformInfos.isMobile;
+  /// Android and iOS only for now. Reading aloud is one of FlexiChat's
+  /// customization features, so it is off with them.
+  static bool get isSupported =>
+      PlatformInfos.isMobile && Customization.enabled;
 
   FlutterTts? _tts;
   Future<bool>? _setUp;

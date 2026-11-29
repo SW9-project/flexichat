@@ -13,6 +13,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/personalization/accessibility_scope.dart';
 import 'package:fluffychat/personalization/accessibility_settings.dart';
+import 'package:fluffychat/personalization/customization.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/widgets/liquid_glass.dart';
 import 'package:flutter/foundation.dart';
@@ -32,16 +33,26 @@ enum MainNavigationTab {
 
   const MainNavigationTab(this.path);
 
+  /// The tabs of the bar, in order. Without [Customization] there is no
+  /// Assistant tab.
+  static List<MainNavigationTab> get visible =>
+      Customization.enabled ? values : const [chats, calls, settings];
+
+  /// Where this tab is in the bar.
+  int get position => visible.indexOf(this);
+
   /// Returns the tab which the given location belongs to.
   static MainNavigationTab fromPath(String path) =>
-      [calls, assistant, settings].firstWhereOrNull(
-        (tab) => path == tab.path || path.startsWith('${tab.path}/'),
-      ) ??
+      visible
+          .skip(1)
+          .firstWhereOrNull(
+            (tab) => path == tab.path || path.startsWith('${tab.path}/'),
+          ) ??
       chats;
 
   /// Whether the location is the root page of a tab, which displays the
   /// navigation bar.
-  static bool isRootPath(String path) => values.any((tab) => tab.path == path);
+  static bool isRootPath(String path) => visible.any((tab) => tab.path == path);
 
   String localizedLabel(L10n l10n) => switch (this) {
     chats => l10n.chats,
@@ -194,7 +205,7 @@ class _NativeTabBarState extends State<_NativeTabBar> {
   Map<String, Object?> _state() {
     final theme = Theme.of(context);
     final l10n = L10n.of(context);
-    const tabs = MainNavigationTab.values;
+    final tabs = MainNavigationTab.visible;
     return {
       'labels': [for (final tab in tabs) tab.localizedLabel(l10n)],
       'symbols': [for (final tab in tabs) tab.sfSymbol],
@@ -204,7 +215,7 @@ class _NativeTabBarState extends State<_NativeTabBar> {
               ? widget.unreadChats.toString()
               : null,
       ],
-      'selectedIndex': widget.activeTab.index,
+      'selectedIndex': widget.activeTab.position,
       'tintColor': theme.colorScheme.primary.toARGB32(),
       'isDark': theme.brightness == Brightness.dark,
     };
@@ -246,7 +257,7 @@ class _NativeTabBarState extends State<_NativeTabBar> {
   Future<void> _onMethodCall(MethodCall call) async {
     switch (call.method) {
       case 'tabSelected':
-        final tab = MainNavigationTab.values.elementAtOrNull(
+        final tab = MainNavigationTab.visible.elementAtOrNull(
           call.arguments as int,
         );
         if (tab != null && tab != widget.activeTab) widget.onTabSelected(tab);
@@ -308,7 +319,7 @@ class _FloatingTabBarState extends State<_FloatingTabBar>
   late final AnimationController _indicatorController =
       AnimationController.unbounded(vsync: this, value: 1);
 
-  late double _indicatorStart = widget.activeTab.index.toDouble();
+  late double _indicatorStart = widget.activeTab.position.toDouble();
 
   @override
   void didUpdateWidget(_FloatingTabBar oldWidget) {
@@ -327,7 +338,7 @@ class _FloatingTabBarState extends State<_FloatingTabBar>
 
   double _indicatorPosition(MainNavigationTab target) => ui.lerpDouble(
     _indicatorStart,
-    target.index.toDouble(),
+    target.position.toDouble(),
     _indicatorController.value,
   )!;
 
@@ -380,7 +391,7 @@ class _FloatingTabBarState extends State<_FloatingTabBar>
                     builder: (context, constraints) {
                       final itemWidth =
                           constraints.maxWidth /
-                          MainNavigationTab.values.length;
+                          MainNavigationTab.visible.length;
                       // The items fill the height of the bar, so that their
                       // content is centered like the indicator behind them.
                       return Stack(
@@ -395,7 +406,7 @@ class _FloatingTabBarState extends State<_FloatingTabBar>
                               // Like a drop of liquid, the indicator
                               // stretches while it moves.
                               final distance =
-                                  (widget.activeTab.index - _indicatorStart)
+                                  (widget.activeTab.position - _indicatorStart)
                                       .abs();
                               final stretch =
                                   sin(
@@ -422,7 +433,7 @@ class _FloatingTabBarState extends State<_FloatingTabBar>
                           ),
                           Row(
                             crossAxisAlignment: .stretch,
-                            children: MainNavigationTab.values
+                            children: MainNavigationTab.visible
                                 .map(
                                   (tab) => Expanded(
                                     child: _FloatingTabBarItem(
