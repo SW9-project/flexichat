@@ -298,19 +298,40 @@ void main() {
     );
 
     test(
-      'switching the mode keeps conversations and stored settings',
+      'switching the mode keeps conversations and accessibility settings',
       () async {
         final client = await start({
-          'personalization.text_scale': 1.5,
-          'draft_$targetRoomId': 'half a reply',
+          ..._uiKeys,
+          ..._otherKeys,
+          ..._assistantKeys,
         });
         await StudyMode.selectMode(StudyUiMode.defaultMode);
         expect(StudyMode.mode, StudyUiMode.defaultMode);
         expect(StudyMode.clients.single, same(client));
         final prefs = await SharedPreferences.getInstance();
-        expect(prefs.getDouble('personalization.text_scale'), 1.5);
-        expect(prefs.getString('draft_$targetRoomId'), 'half a reply');
+        // Everything stays stored, the accessibility settings too.
+        for (final MapEntry(:key, :value) in {
+          ..._uiKeys,
+          ..._otherKeys,
+        }.entries) {
+          expect(prefs.get(key), value, reason: key);
+        }
+        // Except the six settings the Assistant can change: the switch to
+        // Default writes their stock values.
+        expect(prefs.getInt('chat.fluffy.color_scheme_seed'), 0xFF3390EC);
+        expect(prefs.getBool('chat.fluffy.send_on_enter'), isTrue);
+        expect(prefs.getBool('chat.fluffy.double_tap_to_react'), isFalse);
+        expect(prefs.getBool('chat.fluffy.swipe_to_reply'), isTrue);
+        expect(prefs.getBool('chat.fluffy.autoplay_images'), isTrue);
+        expect(prefs.containsKey('theme_mode'), isFalse);
+        expect(prefs.containsKey('primary_color'), isFalse);
         expect(prefs.getString(StudyMode.modeKey), 'default');
+
+        // The switch back to FlexiChat writes nothing.
+        await prefs.setString('theme_mode', 'light');
+        await StudyMode.selectMode(StudyUiMode.flexiChat);
+        expect(prefs.getString('theme_mode'), 'light');
+        expect(prefs.get('personalization.text_scale'), 1.5);
         await StudyLog.instance.flushed;
         expect(logLines.lines.join(), contains('"type":"study_mode_changed"'));
       },

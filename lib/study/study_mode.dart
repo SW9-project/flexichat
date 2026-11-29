@@ -107,12 +107,19 @@ abstract class StudyMode {
   }
 
   /// Switches between FlexiChat and Default mode. The conversations and the
-  /// stored settings stay as they are.
+  /// stored accessibility settings stay as they are.
+  ///
+  /// The switch to Default writes the stock values to the settings the
+  /// Assistant can change, once ([StudyReset.writeStockSettings]). After
+  /// that the participant can change them as in the regular app.
   static Future<void> selectMode(StudyUiMode mode) async {
     if (mode == _mode) return;
     final prefs = await SharedPreferences.getInstance();
     StudyLog.instance.record(StudySetupChanged('mode', _mode.id, mode.id));
     await prefs.setString(modeKey, mode.id);
+    if (mode == StudyUiMode.defaultMode) {
+      await StudyReset.writeStockSettings(prefs);
+    }
     _mode = mode;
     Customization.enabled = mode == StudyUiMode.flexiChat;
     await restart(newConversations: false);

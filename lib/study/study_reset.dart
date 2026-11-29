@@ -54,6 +54,16 @@ abstract class StudyReset {
     }
     await prefs.remove(SuggestionManager.optOutKey);
     await prefs.remove(assistantTutorialPendingKey);
+    await writeStockSettings(prefs);
+  }
+
+  /// Puts FluffyChat's own settings that the Assistant can change back to
+  /// the values of a new install: theme, app colour, send on enter, swipe to
+  /// reply, double-tap to react and autoplay. It overwrites what is stored.
+  ///
+  /// Part of the "Reset FlexiChat UI", and done once on every switch to
+  /// Default mode, where those settings then work as in the regular app.
+  static Future<void> writeStockSettings(SharedPreferences prefs) async {
     for (final MapEntry(:key, :value) in Customization.stockSettings.entries) {
       switch (value) {
         case final bool value:

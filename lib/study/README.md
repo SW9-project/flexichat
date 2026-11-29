@@ -68,8 +68,14 @@ the app is on the chat list.
 ### Mode
 
 **FlexiChat** or **Default**. The conversations stay as they are when you
-switch, and so does everything that is stored: switching back brings every
-setting back.
+switch, and so do the stored accessibility settings: switching back to
+FlexiChat brings them back.
+
+The switch **to Default** asks first, because it overwrites six stored
+settings with the values of a new install: theme, app colour, send on enter,
+swipe to reply, double-tap to react and autoplay (the keys are the last six
+rows of the table under [Resets](#resets)). It does this once, at the switch.
+They are not restored when you switch back to FlexiChat.
 
 **Default is FlexiChat without customization features. It is not stock
 FluffyChat** (see [what still differs](#default-mode-compared-to-upstream-fluffychat)).
@@ -85,10 +91,11 @@ In Default mode:
 - Every size, spacing and label is the default, whatever the stored
   accessibility settings are. That includes per-chat text sizes, button
   labels and high contrast.
-- The settings the Assistant can change are at the values of a new install,
-  whatever is stored: theme, app colour, send on enter, swipe to reply,
-  double-tap to react and autoplay (the keys are listed under
-  [Resets](#resets)). Their controls in Settings do nothing in Default mode.
+
+FluffyChat's own settings work in Default mode as in the regular app. A
+participant can change the theme, the app colour and everything under
+Settings > Chat, and the change applies and is stored. The six settings above
+only start from their stock values.
 
 The condition (assist / manual only) only applies in FlexiChat mode.
 
@@ -141,8 +148,11 @@ conversations, so **Reset conversations** puts those back too.
 
 The last six rows are FluffyChat's own settings that the Assistant can change.
 They are reset so that nothing a participant asked the Assistant for carries
-over to the next one. They are the same keys Default mode holds at these
-values.
+over to the next one. The switch to Default mode writes the same six rows, and
+nothing else.
+
+In Default mode a participant can change these six settings too, so run
+**Reset FlexiChat UI** between participants in both modes.
 
 ### Condition, participant and study log
 
@@ -231,7 +241,6 @@ build it is always on. It is read here:
 | `routes.dart` | the Assistant and Accessibility pages redirect away |
 | `settings_view.dart` | no Accessibility row |
 | `TextToSpeech.isSupported` | nothing is read aloud |
-| `AppSettings` values (`setting_keys.dart`), `ThemeController` (`theme_builder.dart`) | the settings the Assistant can change are at stock values |
 
 ## Tests
 
@@ -244,5 +253,6 @@ flutter test test/study --dart-define=STUDY_MODE=true
 They check that both sets match apart from the target chat, that replies and
 read markers work, the set switch (one target, third, from the start), what
 each reset clears and keeps, the 20 taps, and Default mode: no Assistant tab,
-default sizes and stock settings whatever is stored, and everything back after
-switching to FlexiChat.
+default sizes whatever is stored, the six stock settings written once at the
+switch and changeable afterwards, and the sizes back after switching to
+FlexiChat.

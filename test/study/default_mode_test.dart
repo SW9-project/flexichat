@@ -174,12 +174,20 @@ void main() {
       );
     });
 
-    testWidgets('the settings the Assistant can change are at stock values', (
-      tester,
-    ) async {
-      await start(StudyUiMode.defaultMode);
-      // The tests run on a desktop, where a new install sends on enter and
-      // does not react on double tap.
+    /// The six settings as [_stored] has them: away from a new install.
+    void expectStoredSettings() {
+      expect(AppSettings.sendOnEnter.value, isFalse);
+      expect(AppSettings.doubleTapToReact.value, isTrue);
+      expect(AppSettings.swipeToReply.value, isFalse);
+      expect(AppSettings.autoplayImages.value, isFalse);
+      expect(AppSettings.colorSchemeSeedInt.value, 0xFF00AA00);
+      expect(prefs.getString('theme_mode'), 'dark');
+      expect(prefs.getInt('primary_color'), 0xFF00AA00);
+    }
+
+    /// The six settings as a new install has them. The tests run on a
+    /// desktop, where that sends on enter and does not react on double tap.
+    void expectStockSettings() {
       expect(AppSettings.sendOnEnter.value, isTrue);
       expect(AppSettings.doubleTapToReact.value, isFalse);
       expect(AppSettings.swipeToReply.value, isTrue);
@@ -188,11 +196,17 @@ void main() {
         AppSettings.colorSchemeSeedInt.value,
         AppSettings.colorSchemeSeedInt.defaultValue,
       );
+      expect(prefs.containsKey('theme_mode'), isFalse);
+      expect(prefs.containsKey('primary_color'), isFalse);
+    }
 
+    /// The theme the app is built with.
+    Future<(ThemeMode, Color?)> theme(WidgetTester tester) async {
       late ThemeMode themeMode;
       late Color? primaryColor;
       await tester.pumpWidget(
         ThemeBuilder(
+          key: UniqueKey(),
           builder: (context, mode, color) {
             themeMode = mode;
             primaryColor = color;
@@ -201,19 +215,95 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(themeMode, ThemeMode.system);
-      expect(primaryColor, isNull);
+      return (themeMode, primaryColor);
+    }
 
-      // Nothing stored was changed.
+    testWidgets('the switch to Default writes the stock settings once', (
+      tester,
+    ) async {
+      await start(StudyUiMode.flexiChat);
+      expectStoredSettings();
+      expect(await theme(tester), (ThemeMode.dark, const Color(0xFF00AA00)));
+
+      await StudyMode.selectMode(StudyUiMode.defaultMode);
+      expectStockSettings();
+      expect(await theme(tester), (ThemeMode.system, null));
+
+      // Only those six: the accessibility settings are still stored.
       for (final MapEntry(:key, :value) in _stored.entries) {
+        if (!key.startsWith('personalization.')) continue;
         expect(prefs.get(key), value, reason: key);
       }
+
+      // Once: starting the app in Default mode does not write them again.
+      await AppSettings.sendOnEnter.setItem(false);
+      await prefs.setString('theme_mode', 'light');
+      StudyMode.debugReset();
+      StudyMode.launch = (_) async {};
+      await StudyMode.init();
+      expect(StudyMode.mode, StudyUiMode.defaultMode);
+      expect(AppSettings.sendOnEnter.value, isFalse);
+      expect(prefs.getString('theme_mode'), 'light');
     });
 
-    testWidgets('switching back to FlexiChat brings everything back', (
+    testWidgets('in Default mode those settings work as in the regular app', (
+      tester,
+    ) async {
+      await start(StudyUiMode.flexiChat);
+      await StudyMode.selectMode(StudyUiMode.defaultMode);
+      expectStockSettings();
+
+      // FluffyChat's own settings: Settings > Chat and Change theme.
+      await AppSettings.sendOnEnter.setItem(false);
+      await AppSettings.swipeToReply.setItem(false);
+      await AppSettings.doubleTapToReact.setItem(true);
+      await AppSettings.autoplayImages.setItem(false);
+      await AppSettings.colorSchemeSeedInt.setItem(0xFFAA0000);
+      expect(AppSettings.sendOnEnter.value, isFalse);
+      expect(AppSettings.swipeToReply.value, isFalse);
+      expect(AppSettings.doubleTapToReact.value, isTrue);
+      expect(AppSettings.autoplayImages.value, isFalse);
+      expect(AppSettings.colorSchemeSeedInt.value, 0xFFAA0000);
+
+      // The theme and the app colour apply at once and are stored.
+      late ThemeMode themeMode;
+      late Color? primaryColor;
+      await tester.pumpWidget(
+        ThemeBuilder(
+          key: UniqueKey(),
+          builder: (context, mode, color) {
+            themeMode = mode;
+            primaryColor = color;
+            return const SizedBox();
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+      final controller = tester.state<ThemeController>(
+        find.byType(ThemeBuilder),
+      );
+      expect(themeMode, ThemeMode.system);
+      await controller.setThemeMode(ThemeMode.dark);
+      await controller.setPrimaryColor(const Color(0xFFAA0000));
+      await tester.pumpAndSettle();
+      expect(themeMode, ThemeMode.dark);
+      expect(primaryColor, const Color(0xFFAA0000));
+      expect(await theme(tester), (ThemeMode.dark, const Color(0xFFAA0000)));
+    });
+
+    testWidgets('starting in Default mode leaves stored settings alone', (
       tester,
     ) async {
       await start(StudyUiMode.defaultMode);
+      expectStoredSettings();
+      expect(await theme(tester), (ThemeMode.dark, const Color(0xFF00AA00)));
+    });
+
+    testWidgets('switching back to FlexiChat brings the sizes back', (
+      tester,
+    ) async {
+      await start(StudyUiMode.flexiChat);
+      await StudyMode.selectMode(StudyUiMode.defaultMode);
       await StudyMode.selectMode(StudyUiMode.flexiChat);
       expect(Customization.enabled, isTrue);
 
@@ -236,24 +326,10 @@ void main() {
       expect(seen.highContrast, isTrue);
       expect(seen.messageScale('!target:study.local'), isNot(1.0));
       expect(simple, isTrue);
-      expect(AppSettings.sendOnEnter.value, isFalse);
-      expect(AppSettings.doubleTapToReact.value, isTrue);
-      expect(AppSettings.swipeToReply.value, isFalse);
-      expect(AppSettings.autoplayImages.value, isFalse);
-      expect(AppSettings.colorSchemeSeedInt.value, 0xFF00AA00);
 
-      late ThemeMode themeMode;
-      await tester.pumpWidget(
-        ThemeBuilder(
-          key: UniqueKey(),
-          builder: (context, mode, color) {
-            themeMode = mode;
-            return const SizedBox();
-          },
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(themeMode, ThemeMode.dark);
+      // The six settings were overwritten on the way to Default. They are
+      // not restored.
+      expectStockSettings();
     });
   });
 }

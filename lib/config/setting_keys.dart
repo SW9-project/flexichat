@@ -6,7 +6,6 @@
 import 'dart:convert';
 
 import 'package:async/async.dart';
-import 'package:fluffychat/personalization/customization.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -179,7 +178,6 @@ extension AppSettingsBoolNExtension on AppSettings<bool?> {
 
 extension AppSettingsBoolExtension on AppSettings<bool> {
   bool get value {
-    if (Customization.lockedValue(key) case final bool locked) return locked;
     final value = Result(() => AppSettings.store.getBool(key));
     final error = value.asError;
     if (error != null) {
@@ -214,7 +212,6 @@ extension AppSettingsStringExtension on AppSettings<String> {
 
 extension AppSettingsIntExtension on AppSettings<int> {
   int get value {
-    if (Customization.lockedValue(key) case final int locked) return locked;
     final value = Result(() => AppSettings.store.getInt(key));
     final error = value.asError;
     if (error != null) {

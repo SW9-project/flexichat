@@ -11,19 +11,24 @@ import 'package:fluffychat/utils/platform_infos.dart';
 ///
 /// It is always on, except in a study build in Default mode
 /// (`lib/study/study_mode.dart`). Off, the app is FlexiChat without those
-/// features: nothing of them is shown, every size and layout value is the
-/// default, and the settings the Assistant can change are at the values of a
-/// new install. Nothing stored is changed, so turning it on again brings
-/// everything back.
+/// features: nothing of them is shown, and every size and layout value is the
+/// default. The stored accessibility settings are not changed, so turning it
+/// on again brings them back.
+///
+/// FluffyChat's own settings work the same on and off. The study build only
+/// puts the ones the Assistant can change back to [stockSettings] when it
+/// switches to Default mode or resets the FlexiChat UI.
 ///
 /// The app is built again when this changes, so readers do not listen to it.
 abstract class Customization {
   static bool enabled = true;
 
-  /// The settings key of the theme (light, dark or system).
+  /// The settings key of the theme (light, dark or system), as in
+  /// `ThemeBuilder`.
   static const themeModeKey = 'theme_mode';
 
-  /// The settings key of the app colour the theme was last built with.
+  /// The settings key of the app colour picked on the Change theme page, as
+  /// in `ThemeBuilder`.
   static const primaryColorKey = 'primary_color';
 
   /// FluffyChat's own settings that the Assistant can change, with the value
@@ -38,8 +43,4 @@ abstract class Customization {
     AppSettings.swipeToReply.key: AppSettings.swipeToReply.defaultValue,
     AppSettings.autoplayImages.key: AppSettings.autoplayImages.defaultValue,
   };
-
-  /// The value the setting stored under [key] has while customization is
-  /// off, whatever is stored. Null when the stored value applies.
-  static Object? lockedValue(String key) => enabled ? null : stockSettings[key];
 }

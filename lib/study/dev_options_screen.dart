@@ -103,6 +103,24 @@ class _DevOptionsScreenState extends State<DevOptionsScreen> {
     if (confirmed == true) await _run(run);
   }
 
+  /// The switch to Default overwrites stored settings, so it asks first.
+  Future<void> _selectMode(StudyUiMode mode) {
+    if (mode != StudyUiMode.defaultMode) {
+      return _run(() => StudyMode.selectMode(mode));
+    }
+    return _confirmAndRun(
+      title: 'Switch to Default?',
+      info:
+          'This overwrites six stored settings with their default values: '
+          'theme, app colour, send on enter, swipe to reply, double-tap to '
+          'react and autoplay. They are not restored when you switch back '
+          'to FlexiChat. Accessibility settings are kept, and '
+          'conversations are not changed.',
+      action: 'Switch to Default',
+      run: () => StudyMode.selectMode(mode),
+    );
+  }
+
   String _accessibilityState() {
     final stored = _stored;
     if (stored == null) return '…';
@@ -164,16 +182,17 @@ class _DevOptionsScreenState extends State<DevOptionsScreen> {
                 selected: {StudyMode.mode},
                 onSelectionChanged: _busy
                     ? null
-                    : (selection) =>
-                          _run(() => StudyMode.selectMode(selection.single)),
+                    : (selection) => _selectMode(selection.single),
               ),
             ),
             const _Hint(
               'Default is FlexiChat without customization features: no '
               'Assistant, Accessibility settings, Simple view or reading '
-              'aloud, and every size, the theme and the settings the '
-              'Assistant can change are at their defaults. It is not stock '
-              'FluffyChat. Stored settings are kept for when you switch back.',
+              'aloud, and every size is the default. It is not stock '
+              'FluffyChat. Stored accessibility settings are kept for when '
+              'you switch back. Switching to Default sets theme, app colour, '
+              'send on enter, swipe to reply, double-tap to react and '
+              'autoplay to their defaults once.',
             ),
             ListTile(title: Text('Set', style: sectionStyle)),
             Padding(
