@@ -1,38 +1,142 @@
 \chapter{Implementation}
 \label{chap:implementation}
 
+This chapter explains how the design from \cref{chap:design-process} was built on top of FluffyChat. The screens of the final version are already shown in \cref{sec:final-mvp-coverage}, so this chapter focuses on what happens behind them: how the settings are stored and applied, how the Assistant turns a request into a change, and how its language model was trained.
+
 \section{Implementation Overview}
+\label{sec:impl-overview}
 
-\section{Integration into FluffyChat}
+All new code is in one folder, \texttt{lib/personalization}, with about 12{,}000 lines of Dart. The original FluffyChat code was changed only where a screen had to read the new settings, for example the chat list, the conversation view and the message composer. Matrix communication, encryption and storage were not changed (\cref{sec:matrix}).
 
-\section{Customization Architecture and State Management}
+The implementation has three main parts:
+\begin{itemize}
+    \item \textbf{Personalisation state:} the settings, how they are saved, and how the interface reacts to them (\cref{sec:impl-state});
+    \item \textbf{Assistant:} the Assistant tab, the on-device language model and the checks around it (\cref{sec:impl-assistant}); and
+    \item \textbf{Model training:} the scripts in the \texttt{training} folder that produce the model file the app uses (\cref{sec:impl-training}).
+\end{itemize}
 
-\section{Traditional Settings Implementation}
+Manual settings and the Assistant use the same state. They are two ways to reach one configuration, not two separate systems.
+
+\section{Personalisation State}
+\label{sec:impl-state}
+
+\subsection{Settings and Storage}
+
+The class \texttt{AccessibilitySettings} defines every value that can be personalised. Each size is a \emph{scale category} with a minimum, a maximum and a step. For example, the general text scale goes from 0.8 to 2.0 in steps of 0.1, and the button scale from 1.0 to 2.0. Titles have a lower maximum (1.5), because bigger titles do not fit in the top bar. This list is the single source of truth for which sizes exist and which values are valid, and the Assistant uses it too.
+
+The settings are saved with \texttt{shared\_preferences}, so they stay on the phone. They are never written to the Matrix account, which means that no personalisation data is sent to a server.
+
+\subsection{Applying Settings to the Interface}
+
+As described in \cref{sec:flutter}, Flutter can share values from the top of the widget tree. FlexiChat uses this with an \texttt{AccessibilityScope} widget that wraps the whole app. Any widget that reads the settings from the scope is rebuilt automatically when a setting changes, so a slider moves the text in the real interface at once.
+
+Text size is applied by multiplying Flutter's own text scaler, so the FlexiChat scale is added on top of the system font size and does not replace it. Specific text scales (messages, chat list, titles and input field) are multiplied by the general one, and a conversation can also have its own text scale. Button size and spacing are read by the shared button and list widgets.
+
+The same mechanism makes previews cheap. A preview simply renders a part of the interface with a different copy of the settings. Changes made inside the preview do not change the saved settings, so a preview can never apply a change by mistake.
+
+\subsection{Undo}
+
+The \texttt{AccessibilityController} holds the current settings and remembers the last change, so it can be undone. A slider drag counts as one change, even though it produces many intermediate values. Undo is only offered for the latest change, because undoing an older one could overwrite a newer choice of the user.
+
+\subsection{Simple View}
+
+Simple view has its own controller. When it is enabled, it adds button labels and the calmer conversation layout, but it does not overwrite the stored preferences for size, filters or wallpaper. When the user turns Simple view off, the previous interface comes back unchanged.
+
+The setup flow only saves the answers when the user taps \textit{Apply}. For the \textit{frequent conversations} shortcut, the app counts how often each chat is opened on the phone. It does not read message content, server history or the contact book.
 
 \section{Assistant Implementation}
+\label{sec:impl-assistant}
 
-\subsection{User Input and Request Interpretation}
+\subsection{From a Request to a Function Call}
 
-\subsection{Recommendation Logic}
+The prototype in \cref{chap:design-process} used simple rules to understand requests. The final version uses a small language model, \textit{FunctionGemma 270M} \parencite{functiongemma}, which runs entirely on the phone through the LiteRT-LM runtime \parencite{litertlm}. FunctionGemma does not write free text answers. Instead, it chooses one function from a list and fills in its arguments. This is a good match for the project: the Assistant should only change settings, not have open conversations.
 
-\subsection{Preview, Confirmation and Cancellation}
+The list of functions is stored in \texttt{assets/personalization\_tools.json}. It contains 19 functions, for example \texttt{change\_text\_size}, \texttt{change\_spacing}, \texttt{set\_simple\_mode} and \texttt{set\_button\_labels}. Two of them are special: \texttt{ask\_clarification}, used when the request is unclear (for example ``fix the spacing''), and \texttt{no\_action}, used when the request is not about the look of the app. A request such as ``the text in my chat with Peter is tiny'' becomes:
+
+\begin{center}
+\texttt{change\_text\_size(direction: bigger, scope: one\_chat, chat: Peter)}
+\end{center}
+
+Only the text that the user typed or chose in the Assistant tab is given to the model. Messages and chat data are never sent to it. When a request names a chat, the name is matched against the user's chats in the app, and if the name fits several chats or none, the Assistant asks which one is meant.
+
+The model needs an Android 11 or newer phone with a 64-bit processor, or an iPhone. On other devices the Assistant is hidden and the rest of the app works as normal. The model is loaded when the first request arrives and is removed from memory after two minutes without requests. The app talks to the model through a small interface, so another model could replace it without changes in the rest of the code.
+
+Speech input is also supported. The words appear in the text field first, so the user can check or correct them before sending.
+
+\subsection{Validation, Preview and Confirmation}
+
+The model can make mistakes, so its output is never applied directly. The \texttt{ToolCallInterpreter} checks every call against the function file. Unknown functions, unknown values and missing arguments are rejected, and sizes outside the allowed range are limited to the nearest valid value. The app never guesses a change when the call is not valid; it tells the user that it did not understand.
+
+A valid call becomes a proposal. The Assistant shows the current and the suggested state with the preview mechanism described above, and the user decides with \textit{Apply} or \textit{No thanks}. After \textit{Apply}, \textit{Undo} is offered for the latest change. If the user declines and explains what they meant, this answer is sent back to the model together with the earlier exchange, so it can correct its suggestion.
 
 \subsection{Proactive Suggestions}
 
-\section{Implementation of Customization Features}
+A first version of proactive suggestions was also implemented. A monitor recorded touch signals, such as taps that land just next to a button or repeated pinch gestures, and a rule engine compared them with thresholds in a configuration file. The rules then produced a suggestion card that the user could accept, postpone or turn off for good.
 
-\subsection{Text Size}
+However, the thresholds were only placeholders and had not been based on the literature or on tests with users. To avoid suggestions that could confuse participants, this part was disconnected in the final version. The code is still available for later work, but the Assistant only proposes changes when the user asks.
 
-\subsection{Button Size}
+\section{Training the Assistant Model}
+\label{sec:impl-training}
 
-\subsection{Control Spacing}
+The base FunctionGemma model is general and does not know the FlexiChat functions. It was therefore fine-tuned with a dataset made for this project. The whole process is in the \texttt{training} folder and has four steps: dataset, training, evaluation and conversion.
 
-\subsection{Simplified Interface}
+\subsection{Dataset}
 
-\subsection{Icon Labels and Clearer Controls}
+The examples were written by hand, grouped by function, and expanded with many different phrasings of the same request. The final dataset has 2{,}084 English examples: 1{,}920 single requests and 164 short conversations, where the user answers a question, asks for ``a bit more'', or corrects a declined proposal. About 13\% of the examples end with \texttt{ask\_clarification} or \texttt{no\_action}, so the model also learns when \emph{not} to change anything. For each function, 15\% of the examples were kept apart for evaluation.
 
-\subsection{Conversation Display and Message Density}
+Clear labelling rules were needed to keep the data consistent. For example, ``a little'' means a small step and ``a lot'' a large step, while a description of the problem (``way too small'') does not change the size of the step. Missed taps lead to bigger buttons, but tapping the wrong button because they are close together leads to more spacing. A build script checks every example against the function file and stops if a call is invalid or if the same request has two different answers.
 
-\section{Implementation Challenges and Design Adjustments}
+\subsection{Training}
+
+Training was done with the Hugging Face Transformers and TRL libraries, following Google's fine-tuning guide for FunctionGemma with a few changes:
+\begin{itemize}
+    \item the maximum length was raised from 512 to 4{,}096 tokens, because the 19 function descriptions alone use about 2{,}600 tokens;
+    \item the loss was calculated only on the final function call, not on the prompt; and
+    \item early stopping kept the epoch with the lowest evaluation loss.
+\end{itemize}
+
+A first run (Train1) with 11 functions was trained on a laptop CPU in about eight hours. The laptop GPU could not be used, because long training runs on Apple's GPU always crashed. The second run (Train2), with all 19 functions, was trained on a cloud GPU. Early stopping ended it after four epochs, and the second epoch was kept.
+
+\subsection{Evaluation}
+
+The models were tested on the 314 held-out examples. \Cref{tab:model-eval} compares the base model with both fine-tuned versions. A call counts as having exact arguments only when both the function and all its arguments are correct.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Metric} & \textbf{Base} & \textbf{Train1} & \textbf{Train2} \\
+        \midrule
+        Correct function & 23.6\% & 55.7\% & 85.0\% \\
+        Exact arguments & 8.3\% & 43.6\% & 69.1\% \\
+        Valid call format & 25.2\% & 94.3\% & 96.2\% \\
+        Correct abstention (41 cases) & 0\% & 46.3\% & 68.3\% \\
+        Wrong abstention (273 cases) & 1.1\% & 7.3\% & 5.5\% \\
+        \bottomrule
+    \end{tabular}
+    \caption{Results on the 314 evaluation examples. Train1 only knows 11 of the 19 functions, so its score on the other eight is zero by design.}
+    \label{tab:model-eval}
+\end{table}
+
+Fine-tuning made a large difference: the base model chose the correct function in less than a quarter of the cases, while Train2 did it in 85\%. The model is strongest on the core features; for example, \texttt{change\_spacing} and \texttt{mute\_chat} were always correct. Its weaknesses are in the details: it often finds the right function but the wrong value, for example the wallpaper or the colour. Asking for clarification is still the weakest part, and \texttt{reset\_settings} became worse than in Train1, because more functions now compete for similar requests. These errors are the reason why the validation and the confirmation step are important: a wrong suggestion is shown to the user, but it is never applied without their approval.
+
+\subsection{Conversion for the Phone}
+
+Finally, the trained model was converted to the \texttt{.litertlm} format used by LiteRT-LM. The weights were quantised to 8-bit integers to make the file smaller and faster, and the context was set to 4{,}096 tokens. To check the conversion, the converted model was run on a sample of evaluation prompts, and it gave exactly the same output as the original model, token by token.
+
+\section{Implementation Challenges}
+\label{sec:impl-challenges}
+
+Several problems changed the plan during development:
+\begin{itemize}
+    \item \textbf{Context size.} The function descriptions are long, so the standard 1{,}024-token context of the base model file could not hold one request. The context had to be increased, first to 2{,}048 and then to 4{,}096 tokens, which uses more memory on the phone.
+    \item \textbf{Training hardware.} Training on the laptop GPU crashed after a few steps, and the cause was not found. Training on the CPU was slow but reliable, and later runs were moved to a cloud GPU.
+    \item \textbf{Emulators.} The LiteRT-LM runtime does not work on the x86 Android emulators used for development. For debug builds, a bridge was added that runs the model on the development computer instead. Release builds always use the model on the phone.
+    \item \textbf{More functions, new confusions.} Adding colours, wallpaper and gestures made the Assistant more useful, but also made some older functions less accurate (\cref{tab:model-eval}). More examples for these cases are needed in a future training run.
+    \item \textbf{Proactive suggestions.} As explained above, they were turned off because there was no reliable basis for their thresholds.
+\end{itemize}
 
 \section{Final MVP}
+\label{sec:impl-final-mvp}
+
+The result is the FlexiChat version described in \cref{sec:final-mvp-coverage}. All six selected features are implemented and can be changed both in Settings and through the Assistant. Every change can be previewed and the latest one can be undone. All personalisation data and the language model stay on the phone. This version was used in the user tests described in \cref{ch:evaluation}.
