@@ -1,43 +1,76 @@
-\chapter{Evaluation and User Testing}
+% Requires \usepackage{booktabs}. Items in [square brackets] are open points.
+% IDs: P01--P04 = sessions run by Berta; P05, P06 = sessions run by Simon; C1 = comparison participant (age 26).
+
+\chapter{Evaluation and User Testing}\label{ch:evaluation}
 
 \section{Evaluation Objectives}
+The evaluation explored how older adults experience FlexiChat compared with the base FluffyChat client, and whether the customization process, in particular the Assistant, is understandable, useful and controllable. Three questions guided it: how participants experience the two versions in comparable messaging tasks, what supports or obstructs independent customization, and which adaptations are useful to which participants. The study was exploratory. It was not designed to establish causality or to identify one best interface.
 
 \section{Participants}
+Seven sessions were run. Six participants belonged to the target group (P01 to P06, aged 63 to 71). All six had used a smartphone for more than five years, all used WhatsApp, and all reported university-level education. Two of the six (P01, P02) were aware beforehand that apps can have accessibility or personalization settings. One further participant (C1, aged 26) was included deliberately as a comparison case, to help separate difficulties caused by the Assistant itself from difficulties specific to older users. C1 is reported separately and is not included in any median. Background data is in Table~\ref{tab:bg}.
+
+All participants were recruited among relatives of the research team. This made recruitment within the target group feasible in the time available, but it means participants knew who had built FlexiChat and may have been inclined to answer in its favour (see Section~\ref{sec:summary}).
 
 \section{Experimental Design}
+Each participant used both versions in one session (a within-subjects design). Version A was the base client and Version B was FlexiChat. The order was alternated: AB means Version A first and BA means Version B first. Among the target group, P01, P03 and P05 were AB and P02, P04 and P06 were BA; C1 was BA. Two task sets with equivalent messaging tasks were used, one conversation with ``Anna'' and one with ``Carlos'', so that a participant did not repeat the same content in the second version.
 
 \section{Study Setup and Materials}
-
-\section{Pilot Testing}
+Sessions were run by two researchers on 26 November 2026 (P01 to P04), 29 November (P05, P06) and 3 December (C1), with two setups.
+\begin{itemize}
+\item P01 to P04: the most recent build of the \texttt{main} branch of the fork at the time of the session. [Device used.]
+\item P05, P06 and C1: a dedicated study build of the fork (branch \texttt{feat/study-test-sets}) with hardcoded test conversations for both task sets and a hidden menu for switching version and task set. The menu also allowed the researcher to reset the conversations and the FlexiChat settings quickly, so every phase started from the same state. In this build Version A is FlexiChat with the customization features disabled, which is close to but not identical to stock FluffyChat. In particular, the stock font-size setting is not available in Version A. The build ran offline on the researcher's Android phone, so no server or account was involved. Participants in these sessions normally use iPhones and had trouble finding the Android back button, which slowed them down in both versions.
+\end{itemize}
+Materials were the study protocol (Appendix [X]) and one questionnaire of 27 questions (Appendix [X]).
 
 \section{User Testing Procedure}
+The phases below are described in AB order. In BA order the FlexiChat phases came first. A session lasted about one hour, varying with how quickly the participant completed the tasks and answered the questionnaire. Sessions were not audio or screen recorded.
 
 \subsection{Consent and Background Questionnaire}
+The researcher explained the study neutrally, without describing either version as better, and obtained consent using the standard AAU GDPR consent form, which every participant read and agreed to before the session started. The participant then answered the background questions (Q1 to Q11).
 
 \subsection{Default FluffyChat Tasks}
+In Version A the participant opened a given conversation, read the latest message and reported its time, sent a prescribed reply, and pointed out the controls for attaching a file and sending a voice message. The participant was then asked to find Settings and show where the appearance of the app could be changed.
 
 \subsection{FlexiChat Messaging Tasks}
+In Version B the participant repeated the four messaging tasks with the other task set, using the configuration they had chosen themselves.
 
 \subsection{Assistant and Customization Tasks}
+Before the FlexiChat messaging tasks, the participant worked through short scenarios: finding a way to make the app more comfortable to use, making text easier to read, adjusting buttons and spacing, simplifying the screen (Simple view), making symbols clearer, changing how a conversation is displayed, and rejecting a suggested change. Participants could phrase their requests to the Assistant in their own words.
 
 \subsection{Personal FlexiChat Configuration}
+The participant chose the settings they would actually prefer, using the Assistant or Settings, and could leave any setting unchanged. No configuration was prescribed.
 
 \subsection{Questionnaires and Final Comparison}
+Participants rated each version, and the Assistant, in the questionnaire. After both versions they answered the comparison questions and three open questions. For P01 to P04 the researcher recorded the participant's answers in a document, together with the chosen configuration and a short observation. P05, P06 and C1 entered their answers in Microsoft Forms.
 
 \section{Evaluation Measures}
 
-\subsection{Task Performance}
-
 \subsection{Task Ease}
-
-\subsection{External Assistance}
-
-\subsection{System Usability Scale}
+Participants rated how easy each task was on a five-point scale from very difficult (1) to very easy (5): six tasks in Version A (Q12) and nine in Version B (Q14). Four messaging tasks are common to both versions.
 
 \subsection{Accessibility and Assistant Questionnaires}
+Participants rated seven interface statements for each version (Q13, Q15) and five Assistant statements for Version B (Q15) on a five-point scale from strongly disagree (1) to strongly agree (5). They also reported how often they used the Assistant (Q16), gave it an overall score from 0 to 10 (Q17), and answered whether they understood that rejecting a suggestion leaves the app unchanged (Q18) and whether they felt in control of applying a change (Q19).
+
+\subsection{Final Comparison}
+Participants stated which version they preferred, which was easier, and in which they needed less help (Q20 to Q22), ranked six FlexiChat features (Q23), and stated how they would prefer to customize an app (Q24).
 
 \subsection{Qualitative Data}
+Three open questions asked for the biggest difference between the versions, anything that was more difficult or worse in FlexiChat, and anything else the participant would change (Q25 to Q27). For P01 to P04 the researcher additionally noted the chosen configuration and one observation.
+
+\subsection{Departures from the Protocol}\label{sec:deviations}
+\begin{itemize}
+\item The questionnaire used differs from the one in the protocol. The System Usability Scale was not administered. One interface statement (``easy to find what I needed'') and two Assistant statements (``easy to explain what I wanted to change'' and a rating of control) were not included; control was asked as a yes/no question. Self-rated task ease, a 0 to 10 Assistant score and a full feature ranking were added.
+\item Task completion, time, errors, level of external assistance and accuracy were not recorded per task, and the customization scenarios were not coded individually. The evaluation therefore rests on self-report and on the open answers.
+\item No pilot session was run before the study, although the protocol called for one or two.
+\item The two setups differ in build, researcher and in who entered the answers. Results are shown per participant so the two sets can be told apart.
+\item P05: both task sets were run in each version instead of one set per version. The participant had therefore seen both conversations before using Version B. This is treated as a variation in procedure, not as a pilot, and the data is included. Its effect on the ratings is judged to be small, since the questionnaire asks about the interface and the Assistant and not about the content of the messages.
+\item P05, P06 and C1 used an unfamiliar Android device instead of their own phone type. Difficulty with Android navigation, in particular the back button, was observed in both versions and is not a property of either client.
+\item C1 is outside the age range defined in the protocol and is reported as a comparison case.
+\item Education was recorded in broad categories instead of ISCED levels.
+\end{itemize}
 
 \section{Data Analysis}
+With six target-group participants the analysis is descriptive. Ratings are reported per participant together with the median of P01 to P06. No significance tests were run. Open answers were grouped by recurring topic. Order effects were inspected descriptively by comparing AB and BA participants.
 
 \section{Ethics and Data Handling}
+Participants are identified by codes, and names collected in the questionnaire form were removed before analysis. Consent followed the standard AAU GDPR procedure: all participants read and agreed to the consent form before taking part, and could take a break or stop at any time.

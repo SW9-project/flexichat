@@ -1,4 +1,5 @@
 \chapter{Design and Process}
+\label{chap:design-process}
 
 This chapter describes how FlexiChat was designed to include the findings from the problem analysis. As FlexiChat is built on top of FluffyChat, the aim was not to create a new messaging application but rather to add additional features to improve accessibility and adaptability to the existing interface.
 
@@ -362,8 +363,7 @@ The final FlexiChat MVP integrates the preceding design decisions into the runni
 
 The MVP extends FluffyChat with independent presentation adjustments intended to support older adults. Users can configure them directly in Settings or ask Assistant for help. Simple view combines a cleaner home screen with a calmer conversation layout while retaining individual size preferences.
 
-The exploratory study by Ávila-Muñoz, Alonso-González and Arias-Astray (2026) describes difficulties with gestures, icons and accessibility configuration. Our design interpretation favours visible actions, predictable navigation and previews before acceptance. These are design intentions; the paper does not evaluate this application.\footnote{\raggedright R.~Ávila-Muñoz, D.~Alonso-González and A.~Arias-Astray (2026), \emph{Visual design and accessibility settings: an exploratory study on their role in technology adoption among older adults}, Frontiers in Communication, 11, 1808537. \texttt{https:/\allowbreak /\allowbreak doi.org/\allowbreak 10.3389/\allowbreak fcomm.2026.1808537}}
-
+The exploratory study by \textcite{avilamunoz2026} describes difficulties with gestures, icons and accessibility configuration. Our design interpretation favours visible actions, predictable navigation and previews before acceptance. These are design intentions; the paper does not evaluate this application.
 Four labelled destinations remain available at the bottom: Chats, Calls, Assistant and Settings. Settings is at the bottom right, while the compact Simple view switch is on Chats. Standard mode retains the familiar conversation list, search and messaging structure.
 
 \begin{figure}[htbp]
@@ -415,7 +415,7 @@ The Assistant and the manual controls work with the same presentation settings. 
 
 The implementation also includes high contrast, theme choices, avatar scaling, speech input and message reading controls. These complement the six MVP areas. Their presence in the interface is distinguished from successful operation of device-dependent speech services in Section~\ref{sec:final-mvp-additional}.
 
-The controls and labels are consistent with established accessibility guidance on understandable instructions and usable interaction targets.\footnote{\raggedright W3C Web Accessibility Initiative, \emph{Understanding Success Criterion 2.5.8: Target Size (Minimum)}, WCAG~2.2. \texttt{https:/\allowbreak /\allowbreak www.w3.org/\allowbreak WAI/\allowbreak WCAG22/\allowbreak Understanding/\allowbreak target-size-minimum.html}}\footnote{\raggedright W3C Web Accessibility Initiative, \emph{Understanding Success Criterion 3.3.2: Labels or Instructions}, WCAG~2.2. \texttt{https:/\allowbreak /\allowbreak www.w3.org/\allowbreak WAI/\allowbreak WCAG22/\allowbreak Understanding/\allowbreak labels-or-instructions.html}} This report documents the implemented design and observed interface; it does not claim a complete WCAG conformance assessment.
+The controls and labels are consistent with established accessibility guidance on understandable instructions and usable interaction targets. \parencite{wcag22targetsize,wcag22labels} This report documents the implemented design and observed interface; it does not claim a complete WCAG conformance assessment.
 
 \clearpage
 
