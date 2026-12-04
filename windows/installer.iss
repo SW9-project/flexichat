@@ -13,9 +13,9 @@
 ; Never change the AppId! Inno Setup uses it to detect an existing
 ; installation, so that a new installer updates it in place.
 AppId={{4914EA58-B990-4CA5-BFAA-8EAC9A24F6A5}
-AppName=FluffyChat
+AppName=FlexiChat
 AppVersion={#AppVersion}
-AppVerName=FluffyChat {#AppVersion}
+AppVerName=FlexiChat {#AppVersion}
 AppPublisher=Christian Kußowski
 AppPublisherURL=https://fluffychat.im
 AppSupportURL=https://github.com/krille-chan/fluffychat/issues
@@ -66,8 +66,8 @@ Type: filesandordirs; Name: "{app}\data"
 Source: "{#BuildDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\FluffyChat"; Filename: "{app}\fluffychat.exe"
-Name: "{autodesktop}\FluffyChat"; Filename: "{app}\fluffychat.exe"; Tasks: desktopicon
+Name: "{autoprograms}\FlexiChat"; Filename: "{app}\fluffychat.exe"
+Name: "{autodesktop}\FlexiChat"; Filename: "{app}\fluffychat.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\fluffychat.exe"; Description: "{cm:LaunchProgram,FluffyChat}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\fluffychat.exe"; Description: "{cm:LaunchProgram,FlexiChat}"; Flags: nowait postinstall skipifsilent

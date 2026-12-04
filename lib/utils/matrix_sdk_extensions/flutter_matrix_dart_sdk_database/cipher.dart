@@ -17,7 +17,7 @@ import 'package:matrix/matrix.dart';
 
 const _passwordStorageKey = 'database_password';
 
-const iosOptions = IOSOptions(groupId: 'group.im.fluffychat.app');
+const iosOptions = IOSOptions(groupId: 'group.dk.aau.flexichat');
 
 Future<String?> getDatabaseCipher() async {
   String? password;

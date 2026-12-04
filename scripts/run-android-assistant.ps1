@@ -102,5 +102,5 @@ Write-Host 'Installing the development APK (preserving your session)...'
 if ($LASTEXITCODE -ne 0) { throw 'APK installation failed' }
 & $adb shell input keyevent 224
 & $adb shell wm dismiss-keyguard
-& $adb shell am start -n chat.fluffy.fluffychat/.MainActivity
+& $adb shell am start -n dk.aau.flexichat/chat.fluffy.fluffychat.MainActivity
 Write-Host 'Open Assistant and tap Set up. The model runs on this computer, not in the x86 emulator.'
