@@ -1,0 +1,37 @@
+% -------------------------------------------------
+% Encoding, language and typography
+% -------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{float}
+% -------------------------------------------------
+% Page layout
+% -------------------------------------------------
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% -------------------------------------------------
+% Figures, tables and lists
+% -------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+
+% -------------------------------------------------
+% Links and references
+% -------------------------------------------------
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+% -------------------------------------------------
+% Bibliography
+% -------------------------------------------------
+\usepackage[backend=biber,style=apa]{biblatex}
+\addbibresource{references.bib}

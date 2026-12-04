@@ -1,0 +1,753 @@
+\chapter{Design and Process}
+
+This chapter describes how FlexiChat was designed to include the findings from the problem analysis. As FlexiChat is built on top of FluffyChat, the aim was not to create a new messaging application but rather to add additional features to improve accessibility and adaptability to the existing interface.
+
+The design aimed to ensure that the interface would include a small amount of adaptability features that are relevant to the older adult users. Additionally, the interface needed to ensure that users can easily find and implement the adaptability features. This is achieved by providing adaptability features in the traditional settings as well as through an assistant that suggests relevant adaptations.
+
+Multiple iterations were developed during the design process. Initially the designs focused more on establishing the concept of interaction as well as ensuring a smooth user flow. Later iterations focused on improving the assistant, preview process, alternative paths and visual integration with FluffyChat..
+
+\section{Design Goals}
+
+The design of FlexiChat was guided by the findings presented in the Problem Analysis. Rather than creating a completely different interface for older adults, the objective was to maintain a familiar messaging application while allowing relevant parts of the interface to adapt to the user.
+
+The following main design goals were defined:
+
+\begin{itemize}
+    \item \textbf{Maintain a simple and familiar messaging interface.} The application should continue to look and behave like a normal messaging application instead of creating a separate ``senior mode''.
+    
+    \item \textbf{Allow individual customization.} Older adults have different abilities, experience levels and preferences, so users should be able to choose which adaptations they need.
+    
+    \item \textbf{Make customization easy to discover.} Users should not need to know the exact name or location of an accessibility setting before they can benefit from it.
+    
+    \item \textbf{Keep the user in control.} The system may suggest changes, but it should not apply them without the user's decision.
+    
+    \item \textbf{Make changes understandable and reversible.} Users should be able to preview a proposed change, accept or reject it, and undo it later if necessary.
+    
+    \item \textbf{Preserve the original FluffyChat structure where possible.} Since FluffyChat is the base application, the new functionality should be integrated into the existing design instead of replacing the complete interface.
+\end{itemize}
+
+These goals resulted in a design where accessibility is provided through a combination of good default design, manual settings and assistant-supported customization.
+
+\section{Selected Customizable Features}
+
+The customization options were deliberately limited, to ensure that there were enough customization options to implement without being too overwhelming for the MVP.
+
+The first interactive prototype had five customization options, but an additional sixth option was added relating to conversation display, in preparation for the final MVP.
+
+\subsection{Message and Interface Text Size}
+
+The first customization allows the user to increase the size of both message text and general interface text.
+
+This can be used to increase the size of the text within messages and other areas of the system to make it more readable. This is a change to only the messages application and so a user with trouble reading messages will have the increased text without needing to change the text size of all applications on their device.
+
+The assistant can link this to an issue they may have with the text size being too small or having trouble reading messages.
+
+\subsection{Button Size}
+
+The second option increases the size of important interactive controls.
+
+The objective is to make buttons easier to identify and press, particularly for users who have difficulties with precise touch interaction. Larger buttons also provide larger touch targets, reducing the precision required from the user.
+
+In the assistant flow, this option can be suggested when a user explains that they often press the wrong button or have difficulty selecting controls.
+
+\subsection{Spacing Between Interactive Controls}
+
+Not only can this issue be solved by making the buttons larger, but there is also the option to increase the amount of space between each interactive control within FlexiChat.
+
+This is especially useful for controls such as the message composer.
+
+The space can be modified separately to the button size, or together. It was felt that this was important as there may be situations when you want to have extra space between controls, however you don’t want the whole interface to increase in size.
+
+\subsection{Simplified Interface}
+
+The simplified interface option reduces visual clutter and removes or hides secondary information and controls.
+
+The purpose is not to create a completely different application, but to make the most important actions easier to identify. Secondary controls can be reduced while the core messaging functionality remains available.
+
+This customization may be useful when a user describes the screen as confusing, crowded or difficult to understand.
+
+\subsection{Icon Labels and Clearer Controls}
+
+Some controls in modern mobile applications are represented only by icons. Although these icons may be familiar to experienced users, their meaning is not always obvious.
+
+To overcome this issue FlexiChat offers a feature to display text labels on key icons. This gives further information about what the icon will do and makes it less reliant on remembering what each icon means.
+
+This feature was designed to be a customisable feature as some users may want to keep the clean look of just icons whilst others may find the additional labels helpful.
+
+\subsection{Conversation Display and Message Density}
+
+The initial HTML prototype included general accessibility options. In the final design, we felt another accessibility option was needed to increase the link between the project and message specific accessibility.
+
+Conversation Display and Message Density allows you to change how the information is presented within a conversation. This could be by increasing spacing between messages, removing extra information and increasing clarity of different parts of the message.
+
+This is different to general text scaling as it is specific to the message. This allows issues such as messages being too busy or hard to understand to be addressed without having to change the whole phone interface.
+
+\section{Traditional Customization Through Settings}
+
+Although the assistant is one of the main features of FlexiChat, it was important not to make it the only way to customize the interface.
+
+Traditional settings provide a direct and predictable method for users who already know what they want to change. For this reason, the selected customization options are also available from the Settings section.
+
+The settings view presents the customization options individually, allowing the user to activate or deactivate each one. This includes text size, button size, control spacing, simplified interface and icon labels.
+
+This approach creates two different paths to the same result. An experienced user can directly open Settings and modify a known preference, while a user who is not sure which setting may solve their problem can use the Assistant.
+
+Both methods modify the same interface configuration. Therefore, the difference is not the final customization itself, but how the user discovers and applies it.
+
+\section{Assistant-Based Customization}
+
+The Assistant was introduced to reduce the need for users to understand technical setting names.
+
+Instead of requiring a user to know that they need to increase ``touch target size'', for example, the user can describe the problem using normal language:
+
+\begin{quote}
+``I keep pressing the wrong button.''
+\end{quote}
+
+The Assistant interprets the problem and proposes one or more relevant changes, such as larger buttons or increased spacing.
+
+The Assistant is available directly from the bottom navigation bar together with the main application areas such as Chats, Calls and Settings. This was done to make the feature visible instead of hiding it inside a settings hierarchy.
+
+When the Assistant is opened, the user can either write freely or use simple entry options such as:
+
+\begin{itemize}
+    \item I have a specific problem
+    \item Show me what I can change
+    \item Make the app easier to use 
+    \item I am just exploring.
+\end{itemize}
+
+These options were added because not every user will know how to begin a conversation with the system. They provide guidance while still allowing free-text interaction.
+
+The Assistant can also explain the available customization options. Therefore, it is designed not only as a mechanism for applying changes, but also as a way of helping users understand what can be customized.
+
+\section{Mixed-Initiative Interaction Model}
+
+FlexiChat uses a mixed-initiative interaction model. This means that both the user and the system can contribute to starting the customization process.
+
+The most direct flow is user-initiated. The user opens the Assistant and explains a problem. The system then interprets the request and recommends a possible interface adaptation.
+
+For example:
+
+\begin{quote}
+User: ``I often press the wrong buttons.''
+
+Assistant: ``It sounds like small or closely spaced controls may be causing accidental taps. I can make the buttons larger, add more space between them, or both.''
+\end{quote}
+
+However, the Assistant can also initiate the interaction. If the system detects a possible pattern in the user's behaviour, it may present a suggestion while the user is using the messaging application.\\
+
+
+An example considered during the design process is repeated difficulty with nearby controls. The Assistant could then suggest larger buttons or increased spacing without requiring the user to first search for an accessibility option.
+
+The important design decision is that the Assistant only \textit{suggests} a change. It never applies an adaptation automatically. Whether the suggestion originates from the user or from the system, the final decision always remains with the user.
+
+This approach provides a middle point between completely manual settings and fully automatic adaptation.
+
+
+\section{Preview, Confirmation and Undo}
+
+A key aspect of this part of the design was making sure that any changes to the interface would not be done unintentionally. The user will get a preview of the changes.
+
+This helps the user understand how the changes will affect the interface. They can see how it will look if the Assistant suggests bigger buttons and extra spaces.\\
+
+After seeing the preview, the user can then choose to take up the suggestion, change the selected changes or reject the changes. If they accept the changes, they will be told by the Assistant that they have been applied. If they reject the changes, the interface will remain unchanged.
+
+Users can also undo the changes. This was added to give the users the opportunity to undo any changes and stop them from getting confused.
+\\
+
+This leads to a simple interaction:
+
+\begin{center}
+\textit{Suggestion $\rightarrow$ Preview $\rightarrow$ User decision $\rightarrow$ Apply or reject $\rightarrow$ Undo if needed}
+\end{center}
+
+This process is used for both user-initiated and Assistant-initiated customization.
+
+\section{Design Process and Prototypes}
+
+After defining the main features and interaction principles, the interface was developed through several design iterations. The process started with simple sketches and gradually moved towards more detailed user flows and an interactive prototype.
+
+The purpose of these iterations was not only to improve the visual appearance of FlexiChat. Each version helped define more clearly how the Assistant should behave, how customization options should be presented and what should happen when a user accepts, rejects or modifies a suggestion.
+
+\subsection{Initial Sketch}
+
+The first design was created as a simple hand-drawn sketch. At this stage, the main objective was to define the overall concept without focusing on detailed visual design.
+
+The user started from a normal FluffyChat interface and could open a new Accessibility Assistant. From there, the user could describe a problem in natural language and receive possible interface changes.
+
+For example, if the user explained that they often pressed the wrong button, the Assistant could suggest making the buttons larger or increasing the spacing between them.
+
+The first sketch also introduced three principles that remained throughout the project:
+
+\begin{itemize}
+    \item the Assistant suggests changes rather than applying them automatically
+    \item the user can preview the changes before accepting them
+    \item the user remains in control of the final decision.
+\end{itemize}
+
+A first example of proactive assistance was also included. The Assistant could identify a possible repeated difficulty and suggest an improvement without waiting for the user to manually search for the corresponding setting.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/design_initial.png}
+    \caption{Initial sketch of the FlexiChat customization concept.}
+    \label{fig:design_initial}
+\end{figure}
+
+As shown in Figure~\ref{fig:design_initial}, this first version was mainly used to establish the interaction logic of the system before developing the visual design further.
+
+\subsection{First Design Iteration}
+
+A first iteration was developed based on the general concept defined in the initial sketch.
+
+The Assistant was added to the bottom navigation bar, together with the main sections of the application. This made the customization feature easier to find and avoided hiding it inside a deeper settings menu. A direct access to \textit{Settings} was also included in the same navigation bar, so users who already know what they want to change can modify the interface directly without using the Assistant.
+
+The Assistant welcome screen was extended with several starting options. Users could indicate that they had a specific problem, ask what the Assistant could help with, or go directly to the available customization options.
+
+The flow after receiving a recommendation was also developed further. Users could preview the proposed changes and then decide whether to apply them, modify the suggestion, or cancel the process.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/p1_2.png}
+    \caption{First design iteration of the Assistant customization workflow.}
+    \label{fig:design_iteration1}
+\end{figure}
+
+Figure~\ref{fig:design_iteration1} shows how the initial concept was extended to include more user decisions and alternative paths.
+
+This iteration made the general workflow more complete, although some parts of the interaction still needed to be simplified and clarified.
+
+\subsection{Second Design Iteration}
+
+The second iteration focused on improving the clarity of the interaction and moving the interface closer to the visual style of the final application.
+
+The main customization process was simplified into six stages:
+
+\begin{enumerate}
+    \item Open the Assistant;
+    \item Assistant welcome;
+    \item User describes a need;
+    \item Assistant proposes changes;
+    \item Preview and explanation;
+    \item User decision.
+\end{enumerate}
+
+The messages used by the Assistant were shortened and the main actions were made clearer. The preview also became a more central part of the flow, as it allowed the user to understand the proposed changes before deciding whether to apply them.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/p2_1.png}
+    \caption{Main customization flow developed during the second design iteration.}
+    \label{fig:design_iteration2_main}
+\end{figure}
+
+As illustrated in Figure~\ref{fig:design_iteration2_main}, the second iteration presents the complete main path from opening the Assistant to the final user decision.
+
+
+\subsection{Extended User Flows}
+
+After defining the main path, additional workflows were created to represent cases where the user did not simply accept the first suggestion.
+
+For example, the user may:
+
+\begin{itemize}
+    \item reject the suggested changes;
+    \item apply only part of a recommendation;
+    \item ask for additional customization options;
+    \item ask the Assistant for more information; or
+    \item make another change after applying the first one.
+\end{itemize}
+
+These possibilities were added to avoid forcing every user through the same fixed sequence.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/P2_2.png}
+    \caption{Extended customization workflow including the main alternative user paths.}
+    \label{fig:design_iteration2_full}
+\end{figure}
+
+Figure~\ref{fig:design_iteration2_full} shows how the main flow was expanded to include acceptance, rejection, modification, exploration and help.
+
+A separate workflow was also created to represent the mixed-initiative behaviour of the Assistant.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/P2_3.png}
+    \caption{User-initiated and proactive customization flows in the mixed-initiative Assistant.}
+    \label{fig:design_mixed_initiative}
+\end{figure}
+
+The first flow represents a situation where the user initiates the customization by describing a problem. The second represents proactive assistance, where the Assistant identifies a possible pattern and starts the suggestion itself.
+
+In both cases, the final process remains the same: the system suggests a possible adaptation, the user can preview it and the user decides whether the change should be applied.
+
+\subsection{Interactive HTML Prototype}
+
+Once the main screens and user flows had been defined, an interactive HTML prototype was developed.
+
+This prototype represented an important step between the static designs and the final MVP, as it allowed the complete interaction to be tested rather than only visualized.
+
+The prototype recreated the main structure of FluffyChat and added the Assistant, Settings, preview screens and different customization states.
+
+At this stage, five customization features were implemented:
+
+\begin{enumerate}
+    \item Message and interface text size;
+    \item Button size;
+    \item Spacing between interactive controls;
+    \item Simplified interface; and
+    \item Icon labels and clearer controls.
+\end{enumerate}
+
+The user could test each option directly from the Settings screen or reach the same customization through the Assistant.
+
+The Assistant also allowed users to enter requests such as:
+
+\begin{quote}
+``The text is too small.''
+\end{quote}
+
+\begin{quote}
+``I keep pressing the wrong buttons.''
+\end{quote}
+
+\begin{quote}
+``There is too much on the screen.''
+\end{quote}
+
+\begin{quote}
+``I don't understand the icons.''
+\end{quote}
+
+Based on the input, the prototype connected the user's problem with one or more possible customization options and presented a preview before applying them.
+
+At this stage, the natural-language interaction was intentionally simulated using rule-based intent matching. The purpose was not yet to evaluate the quality of an NLP or LLM model, but to test whether the interaction flow, terminology, recommendations and preview process were understandable.
+
+The prototype also supported the proactive mixed-initiative flow. A suggestion could appear while the user was navigating the application, and the user could decide whether to preview or reject it.
+
+If the prototype is hosted online, a direct link can be included in the report:
+
+\begin{center}
+\textit{Interactive FlexiChat prototype: https://drive.google.com/file/d/1kjjdbH_NDTTUP-fv4NXdZ9SClFEKtCcQ/view?usp=drive_link}
+\end{center}
+
+\subsection{Transition from HTML Prototype to MVP}
+
+After the interactive prototype had been completed, the design was transferred to the actual FluffyChat codebase.
+
+Some changes were made to the design. While the previous designs and HTML prototype were created to provide the interactivity of the application, they didn't include all the specifics of each of the components. To add the new functionality into the current FluffyChat application, adjustments needed to be made to the navigation, spacing, buttons and where components would go.
+
+
+However, the core interactivity remained the same. Users are able to manually or via the Assistant customise their experience, get suggestions relevant to them, see what the end result will look like and choose to apply it.
+
+
+Within this change, another customization was added relating to \textit{Conversation Display and Message Density}. This added to the initial catalogue an extra customization that was more messaging specific.
+
+This customization allows the information within the conversation to be altered. For example, adding more spacing between messages or less secondary information. This helps strengthen the link between FlexiChat and messaging specific accessibility.
+
+
+Therefore, the final MVP reflects the design that was created throughout the iterations but wasn't exactly the same as the HTML prototype. Differences were made due to the new functionality needing to fit into the current FluffyChat interface.
+
+The next chapter shows how these design decisions were implemented into the final application.
+
+\section{Final MVP Design}
+\label{sec:final-mvp-design}
+
+The final FlexiChat MVP integrates the preceding design decisions into the running Android application. The original screenshots below document the main revision identified in Section~\ref{sec:final-mvp-evidence}.
+
+\subsection{Interface Structure and Design Rationale}
+\label{sec:final-mvp-structure}
+
+The MVP extends FluffyChat with independent presentation adjustments intended to support older adults. Users can configure them directly in Settings or ask Assistant for help. Simple view combines a cleaner home screen with a calmer conversation layout while retaining individual size preferences.
+
+The exploratory study by Ávila-Muñoz, Alonso-González and Arias-Astray (2026) describes difficulties with gestures, icons and accessibility configuration. Our design interpretation favours visible actions, predictable navigation and previews before acceptance. These are design intentions; the paper does not evaluate this application.\footnote{\raggedright R.~Ávila-Muñoz, D.~Alonso-González and A.~Arias-Astray (2026), \emph{Visual design and accessibility settings: an exploratory study on their role in technology adoption among older adults}, Frontiers in Communication, 11, 1808537. \texttt{https:/\allowbreak /\allowbreak doi.org/\allowbreak 10.3389/\allowbreak fcomm.2026.1808537}}
+
+Four labelled destinations remain available at the bottom: Chats, Calls, Assistant and Settings. Settings is at the bottom right, while the compact Simple view switch is on Chats. Standard mode retains the familiar conversation list, search and messaging structure.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.37\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/01-chats-standard.png}
+        \par\smallskip
+        {\small (a) Standard Chats screen\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.37\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/02-settings.png}
+        \par\smallskip
+        {\small (b) Settings and the Accessibility entry\par}
+    \end{minipage}%
+    \caption{The final Android interface keeps messaging, Assistant and manual configuration in the same navigation structure.}
+    \label{fig:final-mvp-navigation}
+\end{figure}
+
+\clearpage
+
+\subsection{Coverage of the Six MVP Features}
+\label{sec:final-mvp-coverage}
+
+The six MVP areas are implemented as related presentation controls. Text size, button size and spacing can be adjusted independently. Simple view adds a coordinated layout change while preserving the user's stored size preferences. Button labels are also available as an independent option and become effective automatically in Simple view.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{p{0.19\textwidth} p{0.51\textwidth} p{0.17\textwidth}}
+        \hline
+        \raggedright\textbf{MVP area} & \raggedright\textbf{Final design} & \raggedright\textbf{Section} \tabularnewline
+        \hline
+        \raggedright Text size & \raggedright General and specific text scales, per-conversation overrides and live preview. & \raggedright \ref{sec:final-mvp-text} \tabularnewline[0.6em]
+        \raggedright Button size & \raggedright General and individual button controls; separate touch-target sizing. & \raggedright \ref{sec:final-mvp-controls} \tabularnewline[0.6em]
+        \raggedright Control spacing & \raggedright Independent spacing between interactive controls, alongside size controls. & \raggedright \ref{sec:final-mvp-controls} \tabularnewline[0.6em]
+        \raggedright Simplified interface & \raggedright Compact switch, conversation shortcuts, cleaner home layout and confirmation preview. & \raggedright \ref{sec:final-mvp-simple-setup}--\ref{sec:final-mvp-simple-preview} \tabularnewline[0.6em]
+        \raggedright Icon labels / clearer controls & \raggedright Visible wording for supported controls; independently available and automatic in Simple view. & \raggedright \ref{sec:final-mvp-controls}, \ref{sec:final-mvp-messages} \tabularnewline[0.6em]
+        \raggedright Conversation display / message density & \raggedright More separation between messages, a simpler header and labelled composer controls in Simple view. & \raggedright \ref{sec:final-mvp-messages} \tabularnewline[0.6em]
+        \hline
+    \end{tabular}
+    \caption{The six MVP areas and their implementation in the final interface.}
+    \label{tab:final-mvp-coverage}
+\end{table}
+
+The Assistant and the manual controls work with the same presentation settings. They are two entry points into personalisation, rather than two independent configurations. Manual sliders give immediate visual feedback; Assistant first proposes a change and requires explicit acceptance. Undo makes the most recent supported change reversible.
+
+The implementation also includes high contrast, theme choices, avatar scaling, speech input and message reading controls. These complement the six MVP areas. Their presence in the interface is distinguished from successful operation of device-dependent speech services in Section~\ref{sec:final-mvp-additional}.
+
+The controls and labels are consistent with established accessibility guidance on understandable instructions and usable interaction targets.\footnote{\raggedright W3C Web Accessibility Initiative, \emph{Understanding Success Criterion 2.5.8: Target Size (Minimum)}, WCAG~2.2. \texttt{https:/\allowbreak /\allowbreak www.w3.org/\allowbreak WAI/\allowbreak WCAG22/\allowbreak Understanding/\allowbreak target-size-minimum.html}}\footnote{\raggedright W3C Web Accessibility Initiative, \emph{Understanding Success Criterion 3.3.2: Labels or Instructions}, WCAG~2.2. \texttt{https:/\allowbreak /\allowbreak www.w3.org/\allowbreak WAI/\allowbreak WCAG22/\allowbreak Understanding/\allowbreak labels-or-instructions.html}} This report documents the implemented design and observed interface; it does not claim a complete WCAG conformance assessment.
+
+\clearpage
+
+\subsection{Manual Personalisation and Text Readability}
+\label{sec:final-mvp-text}
+
+The manual route is Settings \(\rightarrow\) Accessibility. The page introduces what can be changed and places a live interface preview before the controls. Users can see the effect on representative chat content instead of having to interpret a numerical scale alone. General controls provide a starting point; expandable groups expose more specific settings when needed.
+
+Text personalisation includes the general interface scale and more specific text categories, including message text. Per-chat text overrides are also supported. This allows a user to improve the readability of one conversation without treating every text element identically. Adjustments made directly with sliders update the preview as they are moved. Undo and Reset provide recovery options.
+
+The design therefore combines a simple first level with additional control through progressive disclosure. The preview is illustrative content inside the real application; it is not a separate messaging account or a sent conversation. In contrast, the before-and-after conversation comparison in Figure~\ref{fig:final-mvp-message-density} uses authorised fictional messages in the self-chat.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.40\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/03-accessibility-preview.png}
+        \par\smallskip
+        {\small (a) Accessibility and its live preview\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.40\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/04-text-size-preview.png}
+        \par\smallskip
+        {\small (b) Preview after increasing text size\par}
+    \end{minipage}%
+    \caption{Manual text personalisation provides immediate feedback through an embedded preview. The screenshots show actual application states rather than design mock-ups.}
+    \label{fig:final-mvp-text-preview}
+\end{figure}
+
+\clearpage
+
+\subsection{Buttons, Spacing and Clearer Controls}
+\label{sec:final-mvp-controls}
+
+Button size, touch targets and spacing are separate concerns in the final interface. A user can enlarge supported buttons, increase the area that can be pressed, or create more separation between controls. The One button group provides more specific adjustments for controls such as Send, Attach and the microphone, where a general change would be unnecessarily broad.
+
+The Button labels option adds visible words to supported icons. Labels are especially useful where recognising an icon would otherwise be a prerequisite for completing an action. They are an independent preference in Accessibility and are also included automatically in Simple view. This allows a user to keep the standard layout while still making controls more explicit.
+
+The shared accessibility sizing logic uses a minimum of 48 logical pixels for the touch targets that consume it. This is an implementation detail of the customised controls, not evidence that every inherited screen has been audited. Likewise, Android logical pixels should not be equated directly with the CSS-pixel measurements used by WCAG.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/05-control-sizes.png}
+        \par\smallskip
+        {\small (a) Size and spacing controls\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/05b-spacing-and-line-spacing.png}
+        \par\smallskip
+        {\small (b) Control and line spacing\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/06-accessibility-options.png}
+        \par\smallskip
+        {\small (c) Labels and additional options\par}
+    \end{minipage}%
+    \caption{Independent controls allow more targeted personalisation. Visible labels reduce reliance on icon interpretation without requiring a change to the entire home layout.}
+    \label{fig:final-mvp-control-options}
+\end{figure}
+
+\clearpage
+
+\subsection{Configuring Simple View}
+\label{sec:final-mvp-simple-setup}
+
+Simple view can be requested from Assistant or started with the discreet switch at the top of Chats. On the first configuration, a short flow asks which conversations should be available as shortcuts and whether the home screen should use a cleaner presentation. This keeps the decisions concrete and related to everyday use.
+
+The shortcut options support up to three chosen conversations, the most frequently opened conversations, or no shortcut section. When choosing conversations, the interface shows their actual names. Frequent shortcuts are based on local conversation-opening counts, with recent conversations as a fallback; they do not require analysing message content.
+
+The flow does not ask the user to configure every detail of message density. Enabling Simple view also enables the calmer chat presentation and clearer labelled controls. Existing text and button personalisation still applies. The result is a coordinated simplification that can accommodate different size preferences.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.40\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/07-simple-contacts.png}
+        \par\smallskip
+        {\small (a) Choosing conversation shortcuts\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.40\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/08-simple-layout.png}
+        \par\smallskip
+        {\small (b) Choosing a cleaner home layout\par}
+    \end{minipage}%
+    \caption{Simple view asks two concrete configuration questions before showing the final preview. Existing conversation names are used so that the choice is recognisable.}
+    \label{fig:final-mvp-simple-setup}
+\end{figure}
+
+\clearpage
+
+\subsection{Previewing and Accepting the Simplified Layout}
+\label{sec:final-mvp-simple-preview}
+
+The final step compares Current view with the proposed layout. Both views are rendered from the application's actual Chats interface and current conversation data. The preview retains the user's presentation preferences so that the comparison represents the change being proposed, rather than an unrelated generic example.
+
+The configuration is committed only after Apply. Cancel leaves it unchanged. An optional preference allows the user to stop seeing this confirmation on later switches, reducing repetition once the effect is familiar. Users can therefore inspect the change when learning it and use a quicker switch afterwards.
+
+In the simplified home screen, conversation cards have clearer separation and focus on identifying and opening the conversation. The shortcuts provide a direct route to selected or frequently opened conversations. The persistent bottom navigation remains available. Returning to standard mode preserves the underlying personalisation settings rather than resetting the interface.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/09-simple-current-preview.png}
+        \par\smallskip
+        {\small (a) Current view\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/10-simple-proposed-preview.png}
+        \par\smallskip
+        {\small (b) Proposed Simple view\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/11-chats-simple.png}
+        \par\smallskip
+        {\small (c) Applied home screen\par}
+    \end{minipage}%
+    \caption{The actual current and proposed home layouts are shown before acceptance. The applied screen provides a direct check of the result. Preview images are part of the running app; these report figures have not been retouched.}
+    \label{fig:final-mvp-simple-preview}
+\end{figure}
+
+\clearpage
+
+\subsection{Conversation Display and Message Density}
+\label{sec:final-mvp-messages}
+
+Simple view also changes the conversation itself. Messages receive more breathing room and a more open text presentation. Secondary information is reduced so that the message content and primary actions become easier to distinguish. The simpler conversation presentation is included automatically, rather than adding another configuration question.
+
+The composer makes supported actions explicit with labels. The simplified header removes the participant-count subtitle in this example, while the message bubbles retain timestamps and delivery indicators. The cleaner home list removes more metadata than the conversation itself. Security and error information remains available, as the device-verification notice in Figure~\ref{fig:final-mvp-message-density} illustrates.
+
+Figure~\ref{fig:final-mvp-message-density} compares the same fictional messages in the user's self-chat. Only the presentation mode changes between the two states; the content and text scale are kept constant. More spacing means that fewer messages fit in the same viewport and longer histories require more scrolling. This is a visual demonstration, not a measured reduction in reading time or cognitive effort.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.40\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/12-chat-standard.png}
+        \par\smallskip
+        {\small (a) Standard conversation\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.40\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/13-chat-simple.png}
+        \par\smallskip
+        {\small (b) Simple view conversation\par}
+    \end{minipage}%
+    \caption{The same authorised fictional self-chat shows greater separation, a simpler header and labelled composer controls in Simple view. Timestamps, delivery indicators and the security notice remain visible.}
+    \label{fig:final-mvp-message-density}
+\end{figure}
+
+\clearpage
+
+\subsection{Assistant: Request, Preview and Confirmation}
+\label{sec:final-mvp-assistant}
+
+Assistant offers a task-oriented route to the same personalisation system. Users describe what they need, for example by asking for larger text, rather than first identifying the relevant setting. Typed requests were exercised in this emulator. On devices with supported speech recognition, a microphone provides another entry point and its transcript can be edited before submission.
+
+A successful request produces a proposed change with a Now-versus-Suggested preview. The user chooses Apply to accept it or No thanks to discard it. In the captured example, the model proposed increasing the general text scale from 1.0 to 1.2. The proposal and its acceptance controls were inspected before the change was applied.
+
+The source implementation offers Undo after a model proposal is applied. In this emulator run, text visibly increased after acceptance, but the response subsequently displayed Nothing was changed and its Undo was not visually confirmed. This feedback inconsistency needs rechecking before user testing. It is separate from the Simple view action, whose Apply and Undo were successfully exercised (Section~\ref{sec:final-mvp-assistant-simple}).
+
+The observed response after accepting the text-size change is retained in Figure~\ref{fig:final-mvp-feedback}. It is evidence of the confirmation problem, not a successful Undo demonstration.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/15-assistant-proposal.png}
+        \par\smallskip
+        {\small (a) Current text scale: 1.0\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/15b-assistant-suggested.png}
+        \par\smallskip
+        {\small (b) Suggested text scale: 1.2\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/15c-assistant-confirmation.png}
+        \par\smallskip
+        {\small (c) Explicit acceptance controls\par}
+    \end{minipage}%
+    \caption{Three positions in the same scrollable Assistant proposal: the current presentation, the suggested result, and No thanks / Apply. No setting is changed merely by receiving the proposal. The post-Apply response is documented separately.}
+    \label{fig:final-mvp-assistant-proposal}
+\end{figure}
+
+\clearpage
+
+\subsection{Applying and Undoing Simple View through Assistant}
+\label{sec:final-mvp-assistant-simple}
+
+Assistant also exposes a direct layout action in its introductory message. Its wording reflects the current mode: Try simple view? or Return to full view? This gives users a way to discover the feature without first having to formulate a natural-language request. The proposed layout is shown before acceptance.
+
+Figure~\ref{fig:final-mvp-assistant-simple-undo} shows a real interaction in which Simple view was turned off through Assistant and then restored with Undo. Both acceptance and recovery worked in this case. The home-screen switch, the shared personalisation flow and this Assistant action control the same layout state, so a user can choose the entry point that feels easiest.
+
+Undo returns to the previous layout while preserving the stored text and button preferences. These controls support exploration: a user can inspect a different presentation and return to the familiar one without reconfiguring individual sizes.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.40\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/23-assistant-simple-undo.png}
+        \par\smallskip
+        {\small (a) Layout change accepted; Undo available\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.40\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/24-assistant-simple-undone.png}
+        \par\smallskip
+        {\small (b) Undo restores the previous mode\par}
+    \end{minipage}%
+    \caption{The explicit Simple view action inside Assistant provides a verified acceptance-and-recovery path. These screenshots show returning to the full view and then undoing that change.}
+    \label{fig:final-mvp-assistant-simple-undo}
+\end{figure}
+
+\clearpage
+
+\subsection{A Short Guide inside Assistant}
+\label{sec:final-mvp-guide}
+
+The final main version introduces Assistant through a three-step guide embedded in the Assistant screen. The first step explains what Assistant can change. The second introduces Ask, review and Apply, using the real request controls. The final step points to the manual route through Settings and Accessibility.
+
+The example request, Make the text bigger, is placed in the input field. Visual emphasis and short instructions point to the relevant real controls as the user sends the request, reviews the proposal, applies it and tries Undo. This is a guided interaction with the application, not an isolated simulation: accepting the example changes the actual presentation until it is undone.
+
+Skip, Back and Next let the user control the pace. The guide starts on the first Assistant visit and can be replayed through the question-mark button in Assistant. The final step also provides a direct route to Accessibility settings, reinforcing that manual configuration remains available whenever the user prefers it.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/17-guide-introduction.png}
+        \par\smallskip
+        {\small (a) Purpose of Assistant\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/18-guide-practice.png}
+        \par\smallskip
+        {\small (b) Practice with the real controls\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/19-guide-settings.png}
+        \par\smallskip
+        {\small (c) Manual Settings alternative\par}
+    \end{minipage}%
+    \caption{The three-step guide keeps explanations close to the real controls they describe. Users can skip the guide, move between steps or replay it later from Assistant.}
+    \label{fig:final-mvp-guide}
+\end{figure}
+
+\clearpage
+
+\subsection{Appearance and Speech-Related Options}
+\label{sec:final-mvp-additional}
+
+High contrast is available independently of Simple view, alongside theme and other presentation choices. This supports a second dimension of personalisation: users may need a different contrast treatment without wanting fewer conversations or a different layout. The captured appearance illustrates an implemented state; no contrast-ratio compliance claim is inferred from the screenshot alone.
+
+The final source version also includes speech input for Assistant and text-to-speech message reading. An optional accessibility setting enables a three-tap reading gesture. An explicit selected-message action, labelled Play in this Android interface, provides a discoverable alternative to the gesture. On supported speech-recognition devices, the Assistant transcript can be checked and edited before submission.
+
+The captured AOSP emulator has no speech-recognition service. Assistant therefore omits the microphone and provides typed entry, as Figure~\ref{fig:final-mvp-additional-options}(b) shows; no spoken request was tested. Message reading also depends on available text-to-speech voices, and audible playback was not verified. The report distinguishes source-implemented capabilities from the functions actually exercised in this environment.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/20-high-contrast.png}
+        \par\smallskip
+        {\small (a) High-contrast presentation\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/14-assistant-ready.png}
+        \par\smallskip
+        {\small (b) Typed entry on this emulator\par}
+    \end{minipage}%
+    \hspace{0.03\linewidth}
+    \begin{minipage}[t]{0.30\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/22-message-read-aloud.png}
+        \par\smallskip
+        {\small (c) Play action for selected text\par}
+    \end{minipage}%
+    \caption{High contrast is independently configurable. On this emulator, Assistant exposes typed entry because speech recognition is unavailable; selected-message Play is available in the toolbar. Audible speech output was not verified.}
+    \label{fig:final-mvp-additional-options}
+\end{figure}
+
+\clearpage
+
+\subsection{Evidence and Scope}
+\label{sec:final-mvp-evidence}
+
+This design record is based on the main revision \texttt{9e1fe2fcd}\footnote{\raggedright Source snapshot: \texttt{https:/\allowbreak /\allowbreak github.com/\allowbreak SW9-project/\allowbreak fluffychat-fork/\allowbreak tree/\allowbreak 9e1fe2fcd9f626101cafd7464de3b414bf8a7cb6}} of SW9-project/fluffychat-fork, captured on 20 November 2026. The screenshots come from the FluffyChat\_Light Android Studio emulator, running Android 11 / API 30 on x86\_64. They document Android; native iOS behaviour was not visually evaluated.
+
+The Android development build uses \texttt{SW9\_EMULATOR\_ASSIST=true}. In this configuration, the Assistant model runs on the Windows host through a local development bridge. This does not establish fully on-device Android inference or benchmark speed, model accuracy or resource efficiency.
+
+The recording exposed startup wait dialogs and the text-change confirmation inconsistency described in Section~\ref{sec:final-mvp-assistant}; their cause was not established. Simple view Apply and Undo worked. Speech recognition was unavailable, and audible message reading was not verified. These need checking before participant testing.
+
+All 26 original full-resolution PNGs are supplied in \texttt{figures/final\_mvp} and included here without retouching. The evidence files record the revision, validation results, capture descriptions, times and SHA-256 hashes. Fictional messages were added only to the authorised self-chat. Original presentation preferences were restored after recording.
+
+Manual settings, Assistant support, previews and recovery controls make personalisation visible. Effectiveness for older adults still requires user testing. This is design evidence, not a usability evaluation or a complete accessibility audit.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.25\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/final_mvp/16-assistant-feedback-observation.png}
+        \par\smallskip
+        {\small Observed post-Apply feedback\par}
+    \end{minipage}%
+    \caption{After accepting a text-size proposal, text visibly increased but the response stated ``Nothing was changed''. Undo was not visually confirmed for this model request. The separate Simple view recovery path was verified.}
+    \label{fig:final-mvp-feedback}
+\end{figure}
+

@@ -1,0 +1,236 @@
+\chapter{Requirements and Design Foundations}
+
+The problem analysis identified two complementary design needs. First, common accessibility problems should be reduced through a clear and usable baseline interface. Second, interface characteristics that depend strongly on the individual should be customizable. The customization process must also remain understandable and controllable so that personalization does not become an additional barrier.
+
+This chapter translates those findings into a concrete design foundation for FlexiChat. A PACT analysis is first used to define the intended users, activities, contexts, and technologies. The literature findings are then converted into design requirements, followed by functional and non-functional requirements for the MVP. Finally, the requirements are prioritized using the MoSCoW method.
+
+\section{PACT Analysis}
+
+PACT considers four connected aspects of an interactive system: People, Activities, Contexts, and Technologies. It is used here to connect the broad accessibility findings from Chapter 2 with the specific design context of FlexiChat.
+
+\subsection{People}
+
+The primary users are older adults who regularly use smartphones and messaging applications. The literature shows that this group is highly heterogeneous. Users can differ in vision, motor precision, cognitive load, previous technology experience, confidence, and knowledge of accessibility settings.
+
+The design should therefore avoid assuming that every older adult needs the same interface. Some users may prefer the existing compact layout, while others may benefit from larger text, larger controls, more spacing, reduced visual complexity, or additional labels. Experience also affects how users approach personalization. An experienced user may prefer to open Settings directly, whereas another user may recognize a problem without knowing which setting could solve it.
+
+The project also considers the role of ``warm experts'', such as family members or friends who often help older adults configure their devices. The objective of FlexiChat is not to remove this support, but to reduce unnecessary dependence on it by making customization easier to discover and understand.
+
+\subsection{Activities}
+
+The main activities are ordinary messaging tasks and interface-customization tasks.
+
+Messaging activities include:
+\begin{itemize}
+    \item locating and opening a conversation;
+    \item reading messages and identifying relevant information;
+    \item composing and sending text messages;
+    \item identifying and using controls such as attachment and voice-message actions;
+    \item navigating between chats and other main areas of the application; and
+    \item reading conversations with different amounts of secondary information.
+\end{itemize}
+
+Customization activities include:
+\begin{itemize}
+    \item discovering that the interface can be customized;
+    \item locating and changing a known setting;
+    \item describing an accessibility or usability problem in everyday language;
+    \item understanding one or more suggested adaptations;
+    \item previewing the result before applying it;
+    \item accepting, rejecting, or modifying a proposed change; and
+    \item returning to a previous configuration when necessary.
+\end{itemize}
+
+These activities range from frequent, short messaging interactions to less frequent configuration tasks. The customization process should therefore not add unnecessary steps to normal messaging use.
+
+\subsection{Context}
+
+Messaging applications are commonly used in personal and everyday contexts. Interaction may take place at home, while travelling, in public spaces, or while communicating with family, friends, services, or other contacts.
+
+Several contextual factors are relevant. Users may have limited time or attention when responding to a message. They may also be in an environment where voice interaction is inappropriate because of privacy or background noise. This means that text-based interaction and visible controls must remain fully usable even if voice interaction is available elsewhere on the device.
+
+The social context also matters. Some older adults currently depend on relatives or friends to configure accessibility settings. FlexiChat should support independent customization where possible, while still using terminology and interaction patterns that can be explained easily if assistance is needed.
+
+Finally, the study itself takes place in a controlled testing context. The tested tasks represent common messaging and customization activities, but they cannot reproduce every environmental or long-term condition of everyday use.
+
+\subsection{Technologies}
+
+FlexiChat is implemented as an extension of FluffyChat, an open-source messaging client built on the Matrix protocol. The application is developed in Flutter and targets a smartphone-based touch interface.
+
+Using an existing messaging client constrains the design in a useful way. The project must integrate customization into a realistic interface rather than designing an isolated accessibility prototype from scratch. Core messaging structures should therefore remain familiar and functional.
+
+The main interaction technologies considered in the MVP are:
+\begin{itemize}
+    \item touchscreen interaction;
+    \item FluffyChat's existing navigation and messaging components;
+    \item traditional settings for direct customization;
+    \item an Assistant for guided and mixed-initiative customization;
+    \item preview and confirmation interfaces; and
+    \item persistent interface state for the selected personalization options where supported by the implementation.
+\end{itemize}
+
+The project does not attempt to replace platform-level assistive technologies such as screen readers or switch access. Instead, it focuses on in-app interface adaptation that can coexist with those technologies.
+
+\section{Requirements Derived from the Literature}
+
+The literature review was used to convert recurring accessibility findings into design requirements. The requirements are grouped into general accessibility requirements, older-adult requirements, messaging-specific requirements, and requirements for the customization process.
+
+\subsection{General Accessibility Requirements}
+
+Several requirements are sufficiently broad that they should be treated as baseline design principles rather than optional personalization.
+
+\begin{itemize}
+    \item \textbf{Clear and predictable navigation.} Important destinations and actions should be visible and placed consistently. Users should not need to depend on hidden gestures to perform core tasks.
+
+    \item \textbf{Understandable controls.} Icons and actions should be identifiable, with text labels or explanations available when the meaning is not obvious.
+
+    \item \textbf{Sufficiently usable touch interaction.} Core actions should avoid unnecessarily small or tightly packed touch targets.
+
+    \item \textbf{Stable interface structure.} Customization should not unexpectedly move or remove essential controls in ways that make learned interaction strategies unusable.
+
+    \item \textbf{Visible feedback.} The application should clearly communicate when a change has been proposed, accepted, rejected, or applied.
+
+    \item \textbf{User control.} Assistance should support the user rather than silently making consequential changes on their behalf.
+\end{itemize}
+
+These requirements provide the baseline on which the optional personalization features are built.
+
+\subsection{Older-Adult Requirements}
+
+The older-adult literature identifies several recurring needs while also emphasizing individual variation.
+
+\begin{itemize}
+    \item \textbf{Adjustable text size.} Users should be able to increase message and interface text when the default size is difficult to read.
+
+    \item \textbf{Adjustable control size.} Important interactive elements should be capable of becoming larger for users who find precise tapping difficult.
+
+    \item \textbf{Adjustable spacing.} Spacing between nearby controls should be independently adjustable rather than being tied only to overall interface scaling.
+
+    \item \textbf{Reduced interface complexity when desired.} Secondary information or controls should be reducible without creating a completely separate application.
+
+    \item \textbf{Clearer icon meaning.} Additional labels should be available for users who do not recognize icon-only controls.
+
+    \item \textbf{Preservation of familiarity.} The application should remain recognizably similar to a normal messaging application instead of forcing all older users into a separate ``senior mode''.
+
+    \item \textbf{Support for different experience levels.} Both direct configuration and guided assistance should be available because users differ in confidence and knowledge of settings.
+\end{itemize}
+
+The key requirement is flexibility. The system should offer these adaptations without assuming that every older adult will activate the same combination.
+
+\subsection{Messaging-Specific Requirements}
+
+The application domain introduces requirements that are not fully addressed by global device accessibility settings.
+
+\begin{itemize}
+    \item \textbf{Conversation readability.} Message histories should remain understandable when multiple messages, timestamps, sender information, and secondary elements are visible.
+
+    \item \textbf{Adjustable message density.} Users should be able to increase spacing or reduce secondary information inside conversations when the default presentation feels crowded.
+
+    \item \textbf{Clear composer controls.} Actions around the message composer, such as attachment and voice-message controls, should be identifiable and sufficiently separated.
+
+    \item \textbf{Preservation of core messaging functionality.} Personalization should not remove the user's ability to navigate chats, read messages, send messages, and use the main communication controls.
+
+    \item \textbf{In-app scope.} Messaging-specific customization should be possible without requiring the user to change the appearance of every application on the device.
+\end{itemize}
+
+These requirements justify including conversation display and message density as a separate customization dimension in the final MVP.
+
+\subsection{Customization-Process Requirements}
+
+The literature shows that the process of personalization must itself be accessible.
+
+\begin{itemize}
+    \item \textbf{Discoverability.} Users should be able to find customization without already knowing the exact location of an accessibility menu.
+
+    \item \textbf{Multiple paths to the same result.} Users who know the setting they want should be able to use Settings directly, while users who only know the problem should be able to use guided assistance.
+
+    \item \textbf{Everyday language.} The Assistant should allow users to describe problems without requiring technical accessibility terminology.
+
+    \item \textbf{Relevant recommendations.} A described problem should be connected to one or more plausible interface adaptations.
+
+    \item \textbf{Preview before application.} Users should be able to understand the expected result before committing to a change.
+
+    \item \textbf{Explicit confirmation.} A suggested change should not be applied silently. The user must be able to accept or reject it.
+
+    \item \textbf{Reversibility.} Applied changes should be reversible so that experimentation does not create a permanent barrier.
+
+    \item \textbf{Non-intrusive assistance.} Proactive suggestions may be offered, but they should not interrupt normal messaging unnecessarily and should always be dismissible.
+
+    \item \textbf{Consistent state.} Settings changed through the Assistant and settings changed manually should affect the same underlying configuration.
+\end{itemize}
+
+\section{Functional Requirements}
+
+The literature-derived requirements were converted into functional requirements for the FlexiChat MVP.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{p{0.09\textwidth} p{0.82\textwidth}}
+\textbf{ID} & \textbf{Functional requirement} \\ \hline
+FR1 & The system shall allow the user to change message and interface text size. \\
+FR2 & The system shall allow the user to change the size of important interactive controls. \\
+FR3 & The system shall allow the user to change spacing between interactive controls independently of button size. \\
+FR4 & The system shall provide a simplified-interface option that reduces secondary interface elements while preserving core messaging functionality. \\
+FR5 & The system shall provide clearer controls through optional text labels on relevant icons. \\
+FR6 & The system shall allow the user to modify conversation display or message density. \\
+FR7 & The six customization dimensions shall be accessible through traditional Settings. \\
+FR8 & The system shall provide an Assistant through which the user can describe an interface difficulty or customization need. \\
+FR9 & The Assistant shall connect supported user problems with one or more relevant customization options. \\
+FR10 & The system shall present a preview or clear representation of proposed changes before they are applied. \\
+FR11 & The user shall be able to explicitly accept or reject an Assistant recommendation. \\
+FR12 & The system should support reversing an applied customization or returning to a previous configuration. \\
+FR13 & Manual Settings and Assistant-based customization shall modify the same interface configuration. \\
+FR14 & The Assistant shall provide guided entry options for users who do not know how to begin a free-text request. \\
+FR15 & The system may provide proactive customization suggestions when a possible need is identified, but no proactive suggestion shall be applied without user confirmation. \\
+FR16 & Core messaging tasks, including opening chats, reading messages, composing messages, and accessing the main message controls, shall remain available after customization. \\
+\end{tabular}
+\caption{Functional requirements for the FlexiChat MVP.}
+\end{table}
+
+\section{Non-Functional Requirements}
+
+The non-functional requirements describe qualities that should remain true across the complete FlexiChat experience.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{p{0.09\textwidth} p{0.82\textwidth}}
+\textbf{ID} & \textbf{Non-functional requirement} \\ \hline
+NFR1 & \textbf{Usability:} Core messaging and customization tasks should be understandable without requiring specialist accessibility knowledge. \\
+NFR2 & \textbf{Accessibility:} The customization process should not depend on precise gestures, hidden interactions, or technical terminology where avoidable. \\
+NFR3 & \textbf{Consistency:} New functionality should preserve the visual and interaction structure of FluffyChat where possible. \\
+NFR4 & \textbf{Transparency:} The system should make clear what change is being proposed and whether it has been applied. \\
+NFR5 & \textbf{User control:} Interface adaptations should not be applied automatically without an explicit user decision. \\
+NFR6 & \textbf{Reversibility:} Users should be able to recover from an unwanted customization without needing external assistance. \\
+NFR7 & \textbf{Mobile suitability:} The interface should remain usable on smartphone-sized screens after customization. \\
+NFR8 & \textbf{Performance:} Applying a supported customization should update the interface without noticeable delay during normal interaction. \\
+NFR9 & \textbf{Maintainability:} Customization logic should be integrated in a way that allows the same state to be reused by Settings and the Assistant. \\
+NFR10 & \textbf{Scope preservation:} Accessibility additions should not break or replace the underlying messaging functionality provided by FluffyChat and Matrix. \\
+\end{tabular}
+\caption{Non-functional requirements for FlexiChat.}
+\end{table}
+
+\section{MoSCoW Prioritization}
+
+The MoSCoW method was used to distinguish the functionality required for the evaluated MVP from useful extensions that could be developed if time allowed.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{p{0.14\textwidth} p{0.77\textwidth}}
+\textbf{Priority} & \textbf{Requirements and features} \\ \hline
+\textbf{Must have} &
+Working FluffyChat-based messaging application; text-size customization; button-size customization; control-spacing customization; simplified interface; icon labels or clearer controls; conversation display or message-density customization; access to customization through Settings; Assistant-supported recommendations; preview or clear presentation of proposed changes; explicit accept/reject decision; preservation of core messaging functionality. \\[0.5em]
+
+\textbf{Should have} &
+Undo or reversal of applied changes; guided Assistant entry options; persistent personalization state; explanations of suggested changes; proactive suggestions that remain optional and require confirmation. \\[0.5em]
+
+\textbf{Could have} &
+Predefined accessibility presets or profiles; direct-manipulation customization; more advanced context-sensitive recommendations; conversation-partner-specific profiles; additional accessibility dimensions beyond the selected six. \\[0.5em]
+
+\textbf{Won't have in this MVP} &
+Fully autonomous adaptation that silently changes the interface; complete system-wide device accessibility configuration; a general-purpose LLM or unrestricted natural-language assistant; complete support for every disability group; long-term automatic learning of the user's behaviour. \\
+\end{tabular}
+\caption{MoSCoW prioritization for the FlexiChat MVP.}
+\end{table}
+
+The prioritization reflects the main project objective: a smaller but coherent and testable personalization layer is more valuable than a larger feature set that cannot be implemented and evaluated reliably. The Must-have requirements therefore focus on the six selected customization dimensions, the two main paths to customization, and explicit user control. Features such as fully automatic adaptation or broader AI capabilities remain outside the MVP because they would introduce additional technical and evaluation questions beyond the scope of the project.
+
