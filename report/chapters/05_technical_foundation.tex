@@ -6,7 +6,7 @@ This chapter introduces the technologies that FlexiChat is built on. It explains
 \section{Matrix}
 \label{sec:matrix}
 
-Matrix is an open standard for secure, decentralised and real-time communication \parencite{matrixspec}. Instead of one central company running the service, users create accounts on a \textit{homeserver} of their choice, for example \texttt{matrix.org}. Homeservers are federated, which means that they exchange messages with each other, so users on different servers can still talk together. This is similar to how e-mail works.
+Matrix is an open standard for secure, decentralized and real-time communication \parencite{matrixspec}. Instead of one central company running the service, users create accounts on a \textit{homeserver} of their choice, for example \texttt{matrix.org}. Homeservers are federated, which means that they exchange messages with each other, so users on different servers can still talk together. This is similar to how e-mail works.
 
 All communication happens in \textit{rooms}. A room can be a private chat between two people or a large group. Each room stores a history of \textit{events}, such as text messages, images, reactions, edits and membership changes. Matrix also supports end-to-end encryption, so only the devices of the participants can read the content of encrypted rooms \parencite{matrixspec}.
 
@@ -15,7 +15,7 @@ For this project, Matrix has two practical advantages. First, it is open and wel
 \section{FluffyChat}
 \label{sec:fluffychat}
 
-FluffyChat is an open-source Matrix client for Android, iOS, web and desktop \parencite{fluffychat}. It is published under the GNU Affero General Public License v3, which allows the code to be modified and extended. It uses the Matrix Dart SDK to handle the connection to the homeserver, synchronisation, encryption and local storage \parencite{matrixdartsdk}. The interface layer is separate from this logic.
+FluffyChat is an open-source Matrix client for Android, iOS, web and desktop \parencite{fluffychat}. It is published under the GNU Affero General Public License v3, which allows the code to be modified and extended. It uses the Matrix Dart SDK to handle the connection to the homeserver, synchronization, encryption and local storage \parencite{matrixdartsdk}. The interface layer is separate from this logic.
 
 FluffyChat was chosen as the base for FlexiChat for three reasons:
 \begin{itemize}
@@ -24,7 +24,7 @@ FluffyChat was chosen as the base for FlexiChat for three reasons:
     \item Its separation between messaging logic and interface makes it possible to add personalization without changing how messages work.
 \end{itemize}
 
-FluffyChat also has some built-in customisation, such as light or dark mode, the accent colour and the chat wallpaper. These options are located under \textit{Change your style} in Settings and are mainly aesthetic. They do not include accessibility-oriented options such as larger buttons, spacing, icon labels or a simplified layout.
+FluffyChat also has some built-in customization, such as light or dark mode, the accent colour and the chat wallpaper. These options are located under \textit{Change your style} in Settings and are mainly aesthetic. They do not include accessibility-oriented options such as larger buttons, spacing, icon labels or a simplified layout.
 
 \section{Flutter}
 \label{sec:flutter}
@@ -33,7 +33,7 @@ Flutter is an open-source UI toolkit by Google for building applications for sev
 
 In Flutter, the whole interface is built from \textit{widgets}. Widgets are small, reusable building blocks that are combined into a tree, for example a list that contains chat tiles, which contain an avatar and two lines of text \parencite{flutterdocs}. When the application state changes, Flutter rebuilds the affected widgets automatically.
 
-This model is useful for personalisation. Shared values such as the theme, the text scale or the size of controls can be defined once at the top of the widget tree and read by all widgets below. A change in a setting can therefore update the entire interface at the same time, and it is also possible to render a second version of a screen as a live preview. Flutter's \textit{hot reload} feature also made it faster to test design changes on emulators and real devices during development.
+This model is useful for personalization. Shared values such as the theme, the text scale or the size of controls can be defined once at the top of the widget tree and read by all widgets below. A change in a setting can therefore update the entire interface at the same time, and it is also possible to render a second version of a screen as a live preview. Flutter's \textit{hot reload} feature also made it faster to test design changes on emulators and real devices during development.
 
 \section{Existing FluffyChat Interface and Personalization Opportunities}
 \label{sec:existing-interface}
@@ -70,7 +70,7 @@ The \textbf{chat list} (\cref{fig:old_ui_chat_list}) is clear and has little vis
 
 Many important functions are hidden behind the user avatar in the search bar. Tapping it opens the \textbf{main menu} (\cref{fig:old_ui_main_menu}), which contains Settings, group creation, archive and account options. For a user with little technology experience, it is not obvious that an avatar is also a menu button.
 
-The \textbf{Settings} screen (\cref{fig:old_ui_settings}) is organised in technical categories such as \textit{Devices}, \textit{Security} and \textit{About matrix.org}. There is no accessibility section. Visual options are found under \textit{Change your style}, a label that does not suggest that it can help with reading or tapping.
+The \textbf{Settings} screen (\cref{fig:old_ui_settings}) is organised in technical categories such as \textit{Devices}, \textit{Security} and \textit{About matrix.org}. There is no accessibility section.
 
 \begin{figure}[H]
     \centering
@@ -91,16 +91,16 @@ The \textbf{Settings} screen (\cref{fig:old_ui_settings}) is organised in techni
     \label{fig:old_ui_conversation}
 \end{figure}
 
-The \textbf{conversation view} (\cref{fig:old_ui_chat_view}) shows the main weaknesses for older adults. Messages are mixed with many system events, such as redactions, key verification requests, description changes and warnings about unverified devices. Date separators and events have a similar visual weight to real messages. The wallpaper behind the messages reduces contrast, and the composer uses small icons without labels for emojis, attachments and voice messages. The top bar also has a phone icon and a menu icon without text.
+The \textbf{conversation view} (\cref{fig:old_ui_chat_view}) shows the main weaknesses for older adults. Messages are mixed with many system events, such as redactions, key verification requests, description changes and warnings about unverified devices. Date separators and events have a similar visual weight to real messages. The wallpaper behind the messages reduces contrast, and the composer uses small icons without labels for emojis, attachments and voice messages.
 
 The \textbf{chat details} screen (\cref{fig:old_ui_chat_details}) is more readable. Its main actions use both an icon and a word, such as \textit{Search} and \textit{Mute}. This shows that labelled controls already exist in FluffyChat and could be used in more places.
 
-Based on this review, the main opportunities for personalisation are:
+Based on this review, the main opportunities for personalization are:
 \begin{itemize}
-    \item \textbf{Readability:} small secondary text and low contrast in conversations;
-    \item \textbf{Touch targets:} small, closely placed icon buttons in the top bar and composer;
-    \item \textbf{Understanding controls:} icon-only actions and hidden menus;
-    \item \textbf{Complexity:} many system events and secondary elements in the conversation view; and
+    \item \textbf{Readability:} small secondary text and low contrast in conversations.
+    \item \textbf{Touch targets:} small, closely placed icon buttons in the top bar and composer.
+    \item \textbf{Understanding controls:} icon-only actions and hidden menus.
+    \item \textbf{Complexity:} many system events and secondary elements in the conversation view.
     \item \textbf{Finding settings:} no clear place for accessibility options.
 \end{itemize}
 
