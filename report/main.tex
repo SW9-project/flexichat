@@ -1,0 +1,44 @@
+\documentclass[11pt,a4paper]{report}
+
+% -------------------------------------------------
+% Global configuration and packages
+% -------------------------------------------------
+\input{preamble}
+
+\begin{document}
+
+% -------------------------------------------------
+% Front matter
+% -------------------------------------------------
+\input{frontmatter/titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+
+% -------------------------------------------------
+% Main report
+% -------------------------------------------------
+\pagenumbering{arabic}
+
+\input{chapters/01_introduction}
+\input{chapters/02_problem_analysis}
+\input{chapters/03_problem_formulation}
+\input{chapters/04_requirements_design_foundations}
+\input{chapters/05_technical_foundation}
+\input{chapters/06_design_process}
+
+% Later stages of the project
+\input{chapters/07_implementation}
+\input{chapters/08_evaluation}
+\input{chapters/09_results}
+\input{chapters/10_discussion}
+\input{chapters/11_conclusion}
+\input{chapters/Appendix}
+
+% -------------------------------------------------
+% Bibliography
+% -------------------------------------------------
+\clearpage
+\printbibliography[heading=bibintoc,title={Bibliography}]
+
+\end{document}

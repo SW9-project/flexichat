@@ -1,0 +1,63 @@
+\chapter{Problem Formulation}
+
+\section{Problem Statement}
+
+The problem analysis shows that accessibility in mobile applications cannot be addressed only by designing one fixed interface for a broad user category. Older adults can experience difficulties related to perception, precise touch interaction, navigation, interface complexity, previous technology experience, confidence, and the configuration of accessibility settings. At the same time, the combination and severity of these needs differ considerably between individuals.
+
+Interface customization offers a way to respond to this variation by allowing selected parts of an application to adapt to the individual user. Previous research shows that personalized interfaces can improve interaction performance and access to information. However, customization also introduces a second accessibility problem. Users may not know that a relevant setting exists, may not know what it is called or where it is located, and may not understand what will happen when it is changed.
+
+This problem is especially relevant in messaging applications. Messaging combines frequent reading, writing, navigation, icon interpretation, touch interaction, and visually dense conversation interfaces. Some accessibility requirements can be addressed through a good default design, while others may require individual adaptation.
+
+The project therefore investigates both the result of personalization and the process used to achieve it. The central problem is how to provide meaningful interface customization for older adults without requiring the user to overcome an equally difficult configuration process. FlexiChat addresses this by combining traditional settings with an Assistant-supported customization process in which users can describe a problem, receive a suggestion, preview the result, and retain control over whether a change is applied.
+
+\section{Research Question}
+
+\begin{quote}
+\textbf{RQ: How can interface customization methods improve the accessibility and usability of messaging applications for older adults without introducing additional accessibility barriers?}
+\end{quote}
+
+\section{Research Subquestions}
+
+The main research question is divided into three subquestions that connect the literature review, design, implementation, and evaluation:
+
+\begin{enumerate}
+    \item \textbf{SQ1: Which interface elements and accessibility needs are most relevant to personalize in a messaging application for older adults?}
+
+    This subquestion connects the accessibility literature with the selected FlexiChat customization dimensions. It considers which needs should be addressed by the default design and which are sufficiently individual to justify personalization.
+
+    \item \textbf{SQ2: How does a participant-personalized messaging interface affect task performance, perceived usability, and the need for external assistance compared with the default interface?}
+
+    This subquestion focuses on the effect of the personalized interface itself. It is evaluated through the comparison between Default FluffyChat and the participant-personalized FlexiChat configuration.
+
+    \item \textbf{SQ3: How can the customization process be designed so that users can discover, understand, preview, and control interface adaptations without creating new accessibility barriers?}
+
+    This subquestion focuses on the accessibility of personalization itself. It motivates the comparison between direct settings and Assistant-supported customization, together with the use of recommendations, previews, explicit confirmation, rejection, and reversibility.
+\end{enumerate}
+
+Together, these subquestions separate three related issues: \textit{what} should be customizable, \textit{whether} personalization improves the resulting interaction, and \textit{how} users can reach an appropriate configuration without the customization mechanism becoming a new barrier.
+
+\section{Scope and Delimitations}
+
+The project is deliberately limited in order to make the design, implementation, and evaluation feasible within the semester.
+
+\begin{itemize}
+    \item \textbf{Target users.} The primary target group is older adults. For the user evaluation, participants are defined as adults aged 60 years or older who regularly use a smartphone and have experience with at least one messaging application. A diagnosed impairment is not required.
+
+    \item \textbf{Application domain.} The project focuses on mobile messaging rather than accessibility across all application types. FlexiChat is built on top of FluffyChat and the Matrix ecosystem, so the project does not redesign the underlying messaging infrastructure.
+
+    \item \textbf{Interface-level accessibility.} The project focuses on interface presentation, interaction, discoverability, and customization. It does not attempt to replace operating-system accessibility services such as screen readers, switch control, or system-wide text scaling.
+
+    \item \textbf{Selected customization dimensions.} The MVP is limited to message and interface text size, button size, spacing between interactive controls, simplified interface, icon labels or clearer controls, and conversation display or message density. These features were selected from the needs identified in the problem analysis and are not intended to represent every possible accessibility adaptation.
+
+    \item \textbf{Customization mechanisms.} The implemented design focuses on traditional settings and Assistant-supported customization. Presets, direct manipulation, and fully automatic adaptation are discussed in the literature review but are not implemented as complete alternative systems for direct comparison.
+
+    \item \textbf{Assistant scope.} The purpose of the Assistant is to investigate the interaction model for guided customization rather than the performance of a general-purpose AI system. Natural-language behaviour in the prototype and MVP can therefore be constrained or rule-based. The study evaluates whether the recommendations, terminology, preview, and decision process are understandable, not the accuracy of a state-of-the-art language model.
+
+    \item \textbf{User control.} Fully autonomous interface adaptation is outside the project scope. The system may suggest a change, including through a proactive flow, but the intended design principle is that the user retains the final decision.
+
+    \item \textbf{Evaluation scope.} The study is exploratory and uses a small sample of approximately ten participants. The results are therefore intended to provide descriptive evidence about usability, task performance, assistance, and user preferences rather than strong population-level or causal conclusions.
+
+    \item \textbf{Short-term use.} The evaluation focuses on interaction during controlled user-testing sessions. Long-term adaptation, learning, changing preferences over time, and sustained real-world use are outside the scope of the present study.
+\end{itemize}
+
+These delimitations allow the project to focus on the relationship between older-adult accessibility, individual interface personalization, and the accessibility of the customization process itself.

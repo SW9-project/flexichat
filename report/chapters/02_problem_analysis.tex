@@ -1,0 +1,344 @@
+\chapter{Problem Analysis}
+\label{chap:problem-analysis}
+
+This chapter analyses the problem that motivates the development of FlexiChat. It begins with a broad review of accessibility needs across different user groups and then narrows the focus towards older adults. The chapter also examines the relationship between accessibility and interface personalization, different ways of customizing an interface, and the specific role of customization in messaging applications. The findings are later used to identify the research gaps and formulate the final research problem.
+
+\section{Literature Review Approach}
+\label{sec:literature-review-approach}
+
+The literature review was carried out in several stages as the direction of the project became more specific. The initial project brief focused broadly on customizable messaging interfaces, so the first objective was to understand what aspects of an interface could be customized and why customization might be useful.
+
+During this initial exploration, accessibility appeared repeatedly as an important motivation for interface adaptation. The scope of the review was therefore expanded to investigate accessibility needs across different user groups and to understand how these needs could relate to interface customization.
+
+The review was structured around three main questions:
+
+\begin{enumerate}
+\item What accessibility needs appear across different user groups?
+\item How can interface customization respond to these needs?
+\item What methods can be used to customize an interface, and what advantages or accessibility risks do they introduce?
+\end{enumerate}
+
+The review included research on motor and physical impairments, blind and visually impaired users, autistic users and communication accessibility, and older adults. A second group of studies focused on interface customization and adaptation, including traditional settings, presets, conversational interaction, automatic adaptation and mixed-initiative systems. Finally, messaging-specific research was included to understand how accessibility changes when the interface is also a communication environment.
+
+In total, the final review contained 35 unique research contributions. The papers came from several related fields, including human-computer interaction, accessibility, software engineering, rehabilitation, communication research and health informatics. The review included empirical user studies, systematic and scoping reviews, conceptual frameworks, and technical accessibility systems.
+
+For each paper, the analysis considered its research focus, methodology and participants, main findings, limitations, and relevance to the project. This was important because the aim was not only to collect accessibility recommendations, but also to understand how strong the available evidence was and whether findings from one context could reasonably be transferred to another.
+
+The review should therefore be understood as a structured and exploratory literature review rather than a formal systematic review. Its purpose was to map the problem space, identify recurring findings, compare different approaches, and provide an evidence-based foundation for the design decisions made later in the project.
+
+\section{Accessibility Needs Across User Groups}
+
+The first stage of the review examined accessibility needs across several user groups. The purpose was not to design a solution for all of these groups, but to understand how accessibility problems differ between users and whether common patterns could be identified.
+
+Four areas were considered: motor and physical accessibility, visual accessibility, cognitive and communication accessibility, and age-related accessibility. Although each group presents different interaction challenges, one recurring finding was that accessibility needs also vary considerably within the same group. This became an important motivation for investigating personalization rather than relying only on fixed accessibility modes.
+
+\subsection{Motor and Physical Accessibility}
+
+Motor impairments can affect reach, grip strength, precision, endurance, gesture performance and the ability to maintain a stable interaction with a touchscreen. Standard touchscreen interfaces often assume accurate tapping, swiping, dragging and multi-finger gestures, which may not be possible or comfortable for every user.
+
+Anthony et al. (2013) analysed 187 publicly available videos of people with physical disabilities using touchscreen devices. Users interacted with screens in many different ways, including fingers, fists, knuckles, feet, the nose, styluses and assistive pointing devices. Common difficulties included dragging, swiping, limited reach, long touches being interpreted incorrectly and multi-finger gestures that were difficult or impossible to perform. The study is particularly relevant because it shows the variety of strategies users develop when conventional touchscreen interaction does not fit their abilities.
+
+Similar variation appears in more controlled studies. Armstrong-Wood et al. (2023) investigated smartphone use among people with cervical spinal cord injuries through interviews and questionnaires. Voice interaction could reduce the need for physical input, but recognition errors and the need to speak private messages aloud introduced new problems. Some participants relied on carers to type messages, while others shortened their messages because text entry required too much effort. These findings show that accessibility also affects independence and privacy, not only whether a task can technically be completed.
+
+Chen and Hu (2024) also found that users with upper-limb dysfunction experienced difficulties related to holding a phone, fine motor control and small interface elements. Voice input and shortcut menus were useful for some participants, while features designed primarily for visual accessibility were often less relevant. This illustrates an important limitation of generic accessibility solutions: a feature that supports one user group may provide little benefit to another.
+
+The diversity of motor interaction is further supported by Vatavu and Ungurean (2026). In a gesture-elicitation study, participants with upper-body motor impairments showed very low agreement on which gestures should be used for common actions. Instead, users tended to select movements that matched their own reliable physical abilities. This suggests that there is no single accessible gesture vocabulary that can serve all users with motor impairments.
+
+At the same time, some motor-accessibility requirements are widely applicable. MotorEase, proposed by Krishnavajjala et al. (2024), identifies interface problems such as small visible touch targets, insufficient spacing between controls and inconsistent control placement. These issues may not require individual customization in every case and can instead be treated as baseline accessibility requirements.
+
+Overall, the motor-accessibility literature shows that accessibility cannot be reduced to simply increasing button size. Gesture type, target size, spacing, reach, timing, stability and input method can all affect interaction. Some of these needs can be addressed through good default design, while others depend strongly on the individual user.
+
+\subsection{Blind and Visually Impaired Users}
+
+For blind and visually impaired users, accessibility depends not only on whether interface elements can technically be read by a screen reader, but also on how information is structured, presented and navigated.
+
+Screen readers present interface content sequentially through audio. Unlike a sighted user, who can visually scan a screen and quickly identify relevant information, a screen-reader user often has to move through elements one at a time. Guerreiro and Gonçalves (2013) showed that this can make information overload particularly problematic. Their participants developed personal strategies for skipping information and reaching relevant content more efficiently. Changes to the structure of an application could also disrupt these learned interaction strategies.
+
+Experience further affects how blind users interact with smartphones. Jain et al. (2021) studied expert blind Android users and found that participants developed highly individual workflows involving directional gestures, voice input, external keyboards and adapted screen-reader interaction. Their findings show that even within a group using the same assistive technology, expertise can influence which interaction method is considered efficient or usable.
+
+Text entry is another important issue, particularly in messaging applications. Billah et al. (2019) demonstrated that interaction techniques originally designed around visual input may need to be redesigned rather than simply made screen-reader compatible. Duarte et al. (2017), for example, explored a multimodal messaging system combining speech and body-based gestures. Participants responded positively to the approach and completed some text-editing operations faster than with their usual methods.
+
+At a broader level, Aljedaani et al. (2025) reviewed 54 studies on social media accessibility for blind and visually impaired users. Recurring barriers included complex navigation, insufficient descriptions of media and inconsistent integration with assistive technologies. This suggests that accessibility problems often involve several parts of an application at the same time rather than one isolated control.
+
+The literature therefore shows that visual accessibility involves more than visual properties such as text size or contrast. Information ordering, verbosity, navigation structure, feedback, text-entry method and interface consistency can all influence the accessibility of an application.
+
+\subsection{Cognitive and Communication Accessibility}
+
+The literature reviewed under cognitive and communication accessibility focused mainly on autistic adults and how different communication methods affect accessibility.
+
+Howard and Sedgewick (2021) studied communication preferences among 245 autistic adults across several social situations. Written communication methods, including email, text messaging and instant messaging, were often preferred because they provided additional time to process information and prepare a response. In contrast, phone calls were consistently rated negatively in many situations.
+
+More recent research by Merken et al. (2026) found a similar pattern when comparing autistic and non-autistic adults. Autistic participants rated written communication more positively and several oral communication methods less positively. However, preferences still varied according to context. This is important because it shows that communication accessibility cannot always be predicted from a diagnostic category.
+
+Autonomy also appears repeatedly in this literature. Choi et al. (2023), for example, found that autistic users could value technological assistance while still wanting control over the final decision. Participants were more accepting of suggestions when the system supported them rather than automatically deciding what the user should do.
+
+Begel et al. (2020) provide an example of the risks of designing accessibility interventions based mainly on designer assumptions. An AI-supported video-calling concept that appeared promising during early design stages received negative reactions when autistic participants interacted with the functional system. The study highlights the importance of validating assumptions with the target population instead of assuming that an intervention is helpful simply because it appears technically useful.
+
+Overall, this literature suggests that the communication method itself can become an accessibility feature. Supporting written, asynchronous interaction may reduce communication pressure for some users, while others may prefer different modalities depending on the situation. The main implication is therefore not that one communication mode should replace another, but that users should have meaningful choices and remain in control of how they communicate.
+
+\subsection{Age-Related Accessibility}
+
+Older adults may experience accessibility problems related to perception, motor interaction, cognition, navigation and previous experience with technology. However, age alone does not determine which difficulties a user will experience.
+
+Czaja et al. (2006), in a study involving more than 1,200 adults, found that technology use was influenced not only by age but also by cognitive abilities, previous experience, self-efficacy and computer anxiety. This suggests that older adults should not be treated as a homogeneous user group.
+
+Research focused specifically on mobile interfaces identifies several recurring difficulties. Li and Luximon (2020) found that older adults could experience problems identifying controls, interpreting icons and navigating menu structures. Gomez-Hernandez et al. (2023), through a systematic review of 40 studies involving older adults, identified common recommendations such as simplifying interfaces and increasing the size and spacing of interactive elements.
+
+However, a simplified interface should not automatically become a fixed interface for all older users. Mattick et al. (2025) discuss the limitations of one-size-fits-all design, while Ávila-Muñoz et al. (2026) found that many older adults were unaware of existing accessibility settings or had difficulty finding and understanding them.
+
+These findings made older adults particularly relevant to the project. They combine several types of accessibility need while also showing substantial variation in ability, experience and confidence. Section 2.3 therefore examines this user group in greater detail.
+
+\subsection{Cross-Group Findings}
+
+Although the reviewed studies focus on different populations, several patterns appear repeatedly across them.
+
+The first is \textbf{individual variation}. Users who share the same disability, diagnosis or age group do not necessarily require the same interface. Motor-impaired users may rely on different movements or input devices, blind users may develop different screen-reader workflows, autistic users may prefer different communication modalities depending on context, and older adults may differ substantially in technology experience and confidence.
+
+This suggests that accessibility should not be based only on user categories. Describing a user as older'', blind'' or motor impaired'' does not fully explain what kind of support they need. Functional descriptions such as has difficulty with precise touch'', needs lower information density'' or prefers written communication'' can provide a more useful basis for interface design.
+
+A second finding is that \textbf{some accessibility needs are shared across groups}. Larger and better-spaced touch targets can benefit both users with motor limitations and older adults. Stable and predictable navigation can support screen-reader users as well as users who find complex navigation difficult. These shared needs can often be addressed through good baseline design rather than requiring personalization.
+
+Other needs, however, can \textbf{conflict between users}. Voice interaction may be essential for a person with limited hand movement but undesirable for a user who prefers written communication or is concerned about privacy. A highly simplified interface may help one user while removing functions that another experienced user relies on. These conflicts make it difficult to define one interface that is equally suitable for everyone.
+
+A third recurring theme is \textbf{discoverability and user control}. Accessibility features are useful only when users can understand and access them. Several studies show that users may not know which accessibility features exist, may not know where to find them, or may depend on another person to configure them. Similarly, automatic assistance can reduce effort but may also reduce predictability and user control.
+
+Together, these findings suggest two complementary design directions. Shared accessibility requirements should be addressed through a strong accessible baseline, while needs that vary between individuals may require personalization. This distinction provides the foundation for the next part of the problem analysis, which examines older adults in greater detail before exploring the relationship between accessibility and interface customization.
+
+\section{Older Adults and Mobile Accessibility}
+\label{sec:older-adults}
+\subsection{Heterogeneity Among Older Adults}
+
+Older adults are not a homogeneous user group. Age can influence technology use, but it does not explain by itself how a person will interact with a smartphone or which accessibility features they will need.
+
+Czaja et al. (2006) found that technology use was also related to cognitive abilities, previous experience, self-efficacy and computer anxiety. This means that two users of the same age can have very different levels of confidence, familiarity and interaction ability. Mattick et al. (2025) also discuss the limitations of one-size-fits-all solutions for older users. A fixed ``senior mode'' may help some people, but it can also remove functions or create an interface that does not match the needs of a more experienced user.
+
+The focus groups by Ávila-Muñoz et al. (2026) show the same variation in practice. Some participants knew how to change basic settings, while others depended on relatives or other ``warm experts'' for configuration. Their experience with accessibility settings, confidence and understanding of the interface differed considerably.
+
+For this project, this heterogeneity is important because it supports personalization instead of a single interface for all older adults. The design should provide useful accessibility options, but users should be able to decide which changes are relevant to them.
+\subsection{Perceptual and Motor Needs}
+
+Older adults may experience changes in vision, hearing, dexterity, precision or movement. In a mobile interface, these changes can affect basic actions such as reading a message, selecting a conversation or pressing controls around the message composer.
+
+Li and Luximon (2020) found that older adults could have difficulties identifying controls and understanding interface elements. Gomez-Hernandez et al. (2023), in their review of mobile-interface research with older adults, identified larger interactive elements and increased spacing between controls as recurring recommendations.
+
+These findings are similar to the motor-accessibility literature discussed earlier. Small targets and controls placed very close together require more precise interaction and can increase the number of accidental taps. At the same time, making every element larger can create new layout problems because larger text, buttons and spacing all use more screen space.
+
+This suggests that text size, button size and control spacing should be treated as separate customization options. A user may need larger buttons without wanting larger text, or may want more space between controls without increasing the complete interface. FlexiChat therefore treats these needs as independent dimensions rather than combining them into one fixed mode.
+\subsection{Navigation and Interface Understanding}
+
+Accessibility also depends on whether users can understand where functions are located and what the available controls do. A visually readable interface can still be difficult to use if navigation is hidden or if icons are unfamiliar.
+
+Li and Luximon (2020) identified difficulties related to menu navigation and icon understanding among older adults. Gomez-Hernandez et al. (2023) also found that clear navigation and understandable interaction are recurring design needs in mobile applications for older users.
+
+Messaging applications often use small icon-only controls to save space. These controls can be efficient for experienced users, but they assume that the meaning of the icon is already known. If a user does not recognize an icon, they may need to experiment or ask another person before understanding the action.
+
+For this reason, the interface should keep important navigation stable and make core controls easy to identify. FlexiChat also considers optional text labels for important icons. This allows users who need more explicit information to receive it without forcing additional labels on users who prefer the more compact interface.
+\subsection{Cognitive Load and Interface Complexity}
+
+Messaging applications can contain many elements at the same time: conversation lists, avatars, timestamps, notifications, message histories, media controls and several actions around the message composer. Even when each element is understandable on its own, the complete screen can become visually and cognitively demanding.
+
+Gomez-Hernandez et al. (2023) identify interface simplification as a recurring recommendation for older users. Reducing unnecessary information can make the most important actions easier to identify and can lower the amount of information that must be processed at one time.
+
+However, simplification can also create problems if it removes functions that an experienced user wants to keep. The literature therefore does not support replacing the normal interface with one permanently simplified design for all older adults.
+
+A more flexible approach is to make the amount of visible information adjustable. In FlexiChat, this is reflected in the simplified-interface option and in the conversation display and message-density customization. The aim is to reduce complexity when the user finds it helpful while preserving the main messaging functionality.
+\subsection{Technology Experience, Confidence and Anxiety}
+
+The ability to use a mobile application is also influenced by previous experience and confidence. This is especially relevant for customization because changing settings requires the user to explore the interface and trust that the result can be corrected if it is not useful.
+
+Czaja et al. (2006) found that technology experience, self-efficacy and computer anxiety were related to technology use. A user may therefore notice that an interface is difficult but still avoid changing it because they are unsure what a setting means or are afraid of making the application harder to use.
+
+This creates different needs for different users. Someone who already understands the interface may prefer direct access to Settings. Another user may know the problem they are experiencing but not know which setting could solve it.
+
+The project therefore considers more than one path to customization. Traditional settings provide direct control, while the Assistant is designed to help users who need guidance to connect an everyday problem with a possible interface change.
+\subsection{Accessibility Settings and Configuration}
+
+Accessibility features only provide value when users can find them, understand them and use them with confidence.
+
+Ávila-Muñoz et al. (2026) found that many older adults were not aware of existing accessibility settings or had difficulties finding and understanding them. In some cases, participants depended on family members to configure their devices. The study also showed that changes could become confusing when users did not understand what had changed or why the interface now looked different.
+
+Wood et al. (2023) similarly found that the existence of a personalization option does not mean that people will use it. Personalization is influenced by awareness, habits, expected benefit, previous knowledge and the effort required to make the change.
+
+This creates an important problem for the project. The users who could benefit from customization may also find the configuration process difficult. Therefore, the accessibility of the final interface and the accessibility of the customization process need to be considered separately.
+
+For FlexiChat, customization should be easy to discover, understandable before it is applied and reversible afterwards. These requirements later motivate the use of the Assistant, preview, explicit confirmation and undo.
+
+\section{Accessibility and Interface Personalization}
+\label{sec:accessibility-personalization}
+\subsection{Why Personalization?}
+
+The previous sections show that some accessibility needs are shared, while others vary strongly between users. Personalization provides a way to respond to this variation by allowing selected parts of the interface to change according to the individual user.
+
+A fixed interface is based on assumptions about how users read information, understand controls and interact with the device. When these assumptions do not match the user, unnecessary barriers can appear. Personalization can reduce this mismatch without requiring a completely different application.
+
+For example, one user may want larger text but keep the original button size. Another may need more space between controls but not a simplified layout. A third user may prefer labels on icons while keeping the rest of the interface unchanged.
+
+The aim is therefore not to make every part of the application configurable. Too many options can create additional complexity. Instead, the project focuses on a small set of customization options that are supported by the literature and are relevant to messaging.
+\subsection{Universal Design and Ability-Based Design}
+
+Personalization does not remove the need for good baseline accessibility. Some requirements, such as clear navigation, understandable feedback and stable interaction, should be considered in the default design rather than requiring the user to configure them.
+
+At the same time, a universal or fixed interface cannot respond perfectly to every individual. Ability-Based Design, proposed by Wobbrock et al. (2011), provides a useful perspective for this problem. Instead of starting from a disability label, the approach focuses on what a person can do and argues that the system should adapt to the user's abilities.
+
+This principle fits the findings from the literature review. Users in the same disability or age group can have very different interaction strategies and preferences. For FlexiChat, the practical consequence is to combine a usable default interface with optional personalization instead of creating one special interface for all older adults.
+\subsection{Evidence for Personalization}
+
+Previous research provides evidence that personalized interfaces can improve accessibility and interaction performance.
+
+Gajos et al. (2008) evaluated interfaces generated according to the individual motor abilities of users. Participants with motor impairments were 26.4\% faster on average and made 73\% fewer errors with the ability-based interfaces than with the baseline interfaces. Participants also preferred the personalized versions.
+
+Jones et al. (2024) studied customization with blind and low-vision users. Participants could change properties such as the amount, order and duration of information. The customized presentation improved access to and recall of information, although the study also found that the configuration process introduced additional complexity for some participants.
+
+These studies were not carried out with older adults using messaging applications, so they cannot directly predict the result of this project. However, they support the main idea that adapting an interface to the individual can improve interaction when the selected customization matches the user's needs.
+\subsection{The Customization Paradox}
+
+Customization can improve accessibility, but the process of customization can also become a new barrier.
+
+Wood et al. (2023) found that users may stay with default settings even when another configuration could help them. They may not know that the option exists, may not understand the name of the setting, or may not connect their problem with the correct option. Ávila-Muñoz et al. (2026) found similar problems among older adults, many of whom were unfamiliar with accessibility settings or depended on another person for configuration.
+
+Jones et al. (2024) also found that customization can introduce complexity. This is especially important because the users who need an adapted interface may also be the users who find complex settings more difficult to use.
+
+This creates a customization paradox: personalization can reduce accessibility barriers, but reaching the personalized interface may require knowledge, confidence and navigation skills that the user does not have. The project therefore investigates not only \textit{what} can be customized, but also \textit{how} the user discovers, understands and applies a change.
+
+\section{Ways of Customizing an Interface}
+\label{sec:customization-methods}
+\subsection{Traditional Settings}
+
+Traditional settings are the most common way of customizing an interface. They provide direct and persistent control and work well when users already know what they want to change.
+
+Their main limitation is discoverability. The user must find the Settings area, understand the terminology and connect the problem they are experiencing with the correct option. Wood et al. (2023) show that users often remain with default settings even when personalization could help them. Similar problems appear in Armstrong-Wood et al. (2023) and Ávila-Muñoz et al. (2026), where participants lacked information about available accessibility features or relied on other people for configuration.
+
+Jones et al. (2024) also found that a traditional settings menu could require too much effort for frequent changes. Their participants preferred quicker methods for temporary customization, while settings worked better for preferences that could be configured once and kept.
+
+Traditional settings are therefore useful for precision and control, but they should not be the only way to access personalization.
+\subsection{Presets and Profiles}
+
+Presets and profiles combine several settings into one predefined configuration. Their main advantage is that the user can reach a usable starting point without changing many individual options.
+
+The literature suggests that presets can reduce configuration effort. Jones et al. (2024), for example, found that participants often selected one of the available ready-made configurations instead of creating a completely individual setup.
+
+However, presets can also reproduce the limitations of fixed accessibility modes. A profile such as a ``senior mode'' assumes that users in the same category need the same changes. The literature reviewed earlier shows that this assumption is often incorrect because older adults differ in experience, confidence, ability and preference.
+
+Presets may therefore be useful as optional starting points, but they should remain editable. In this project, presets were considered but were not selected as a central mechanism for the MVP. The implementation instead focuses on individual settings and Assistant-supported customization.
+\subsection{Conversational Customization}
+
+Conversational customization allows users to describe a problem using normal language instead of searching for the technical name of a setting.
+
+For example, a user may say that they ``keep pressing the wrong button'' instead of knowing that they need larger touch targets or more spacing. The system can then connect the described problem with one or more possible interface changes.
+
+ProgramAlly, developed by Herskovitz et al. (2024), provides relevant evidence for this approach. The system allowed blind users to create customized accessibility behaviours using natural language together with other interaction methods. Natural language was useful because users could describe their goals without needing conventional programming knowledge. However, no single method worked best for every participant or every task.
+
+Natural-language interaction also creates risks. Pickering et al. (2025) found that users can describe tasks in incomplete or ambiguous ways. Karli et al. (2024) similarly showed that conversational instructions can produce unclear or incorrect outcomes. This suggests that conversation works better when it is combined with guidance, examples, preview and confirmation.
+
+FlexiChat therefore uses the Assistant as a guided customization mechanism rather than assuming that free-form conversation alone is enough.
+\subsection{Direct Manipulation}
+
+Direct manipulation allows users to change an interface by interacting directly with its elements, for example by dragging, moving or resizing them. The main advantage is that the relationship between the user's action and the visible result can be easy to understand.
+
+However, this method is not accessible for everyone. Anthony et al. (2013) found that dragging and swiping were common difficulties for users with motor impairments. A customization method that depends on precise dragging can therefore exclude users who have limited reach or precision.
+
+Direct visual manipulation can also be difficult for blind users who depend on screen-reader navigation instead of visually locating and moving elements.
+
+For these reasons, direct manipulation may be useful for some layout changes, but it should not be treated as a universal customization method. It was reviewed as part of the design space but was not selected for the FlexiChat MVP.
+\subsection{Automatic Adaptation}
+
+Automatic adaptation changes the interface based on information about the user without requiring them to configure every option manually.
+
+Gajos et al. (2008) provide a strong example with SUPPLE++, which generated interfaces based on measured motor abilities. When the system has reliable information, this approach can reduce setup effort and improve interaction performance.
+
+The main risk is loss of predictability and control. Bunt et al. (2009) note that adaptive interfaces can become distracting or difficult to understand when the system changes them automatically. This is especially important for users who depend on a stable interface or who have learned a particular navigation strategy.
+
+An incorrect automatic change can therefore create a new accessibility barrier. FlexiChat does not use fully automatic adaptation as its main approach. The system may suggest a possible change, but the user should remain involved in the final decision.
+\subsection{Mixed-Initiative Customization}
+
+Mixed-initiative customization is a middle point between fully manual settings and fully automatic adaptation. The system can suggest a change, but the user decides whether to apply it.
+
+Bunt et al. (2009) evaluated MICA, a system that recommended interface changes while keeping the final decision with the user. Their studies showed that recommendations could reduce the effort required for personalization when the suggestions were relevant.
+
+The same principle appears in accessibility and communication research. Choi et al. (2023) found that autistic participants could value technological suggestions while still wanting control over the final decision. Valencia et al. (2023) also found that users wanted to select and edit AI-generated communication rather than having it imposed automatically.
+
+The way a suggestion is presented also matters. Griggio et al. (2024) found that participants preferred a preview that allowed them to judge the result themselves. Wobbrock et al. (2011) similarly emphasize transparency and the possibility to inspect, override and undo adaptations.
+
+This approach is central to FlexiChat. The Assistant can help the user discover a relevant change, but the change is shown before it is applied and the final decision remains with the user.
+\subsection{Comparison of Methods}
+
+The literature does not identify one customization method that is best for every user or every situation.
+
+Traditional settings provide precise control but require the user to know what they are looking for. Presets reduce setup effort but can oversimplify individual differences. Conversational interaction allows the user to describe a problem in everyday language, but requests can be ambiguous. Direct manipulation can be visually clear for some users but difficult for people with motor or visual impairments. Automatic adaptation reduces manual work but can reduce predictability and user control. Mixed-initiative systems try to combine assistance with an explicit user decision.
+
+These differences suggest that a layered approach is more suitable than relying on one mechanism. A system can provide a usable default interface, direct settings for users who know what they want, and guided support for users who need help finding the correct change. Preview, confirmation and undo can then reduce the risk of unwanted adaptations.
+
+FlexiChat follows this approach by combining traditional settings with Assistant-supported customization. Both paths lead to the same interface changes; the difference is how the user discovers and applies them.
+
+\section{Personalization in Messaging Applications}
+\label{sec:messaging-personalization}
+\subsection{Messaging-Specific Interaction Needs}
+
+Messaging applications combine several interaction tasks in one interface. Users need to find conversations, read messages, write replies, identify contacts, interact with media and understand several controls around the message composer.
+
+Some accessibility needs are general mobile-interface needs, such as readable text, sufficiently large controls and clear navigation. Others are more specific to messaging. Conversation histories can become visually dense because they include messages, timestamps, reactions, sender information and attachments. The composer can also place several controls very close together.
+
+This means that a user may be comfortable with the general phone interface but still find a messaging application difficult to use. For this reason, FlexiChat includes both general interface adaptations and a messaging-specific option for conversation display and message density.
+\subsection{Global Accessibility vs. In-App Personalization}
+
+Mobile operating systems already include global accessibility options such as text scaling and other display or interaction settings. These features are important and the project does not attempt to replace them.
+
+However, global settings affect the complete device. A user who only wants larger text in a messaging application may not want every application to change. Other needs, such as message density, message grouping or the arrangement of composer controls, are specific to the messaging application and cannot always be addressed by system-wide settings.
+
+In-app personalization can therefore complement global accessibility features. FlexiChat focuses on adjustments that are useful inside the messaging environment and gives the user more precise control over where the change is applied.
+\subsection{Communication, Identity and User Control}
+
+Accessibility in messaging is not only about completing interface actions. Messages are personal communication, so accessibility support can also affect privacy, authorship and identity.
+
+Armstrong-Wood et al. (2023) found that voice input could reduce the need for physical interaction but could also require users to speak private messages aloud. Valencia et al. (2023) found that AI-generated communication could save effort, but users still wanted the messages to reflect their own style and context.
+
+These findings support an important principle for FlexiChat: assistance should support the user rather than replace their decisions. The Assistant therefore focuses on adapting the interface, not on deciding what the user should communicate. Suggestions are optional and the user decides whether a proposed interface change should be applied.
+\subsection{Sender--Receiver Accessibility}
+
+Messaging also includes a relationship between sender and receiver. A message that is easy for one person to create may not be easy for another person to receive.
+
+Griggio et al. (2024) studied emoji accessibility and showed that a message created visually by a sighted sender can become repetitive or difficult when it is read aloud by a screen reader. This illustrates that accessibility in communication does not always depend only on one user's local interface.
+
+Sender--receiver adaptation is outside the scope of the FlexiChat MVP, but it remains relevant to the wider problem. Future messaging systems could consider preferences related to a specific contact, conversation or type of content. In this project, the focus remains on the individual user's interface and the process used to personalize it.
+
+\section{Research Gaps}
+\label{sec:research-gaps}
+\subsection{Accessibility of the Customization Process}
+
+A major gap in the literature is that accessibility features are often studied separately from the process required to configure them. A feature may be useful once it is active, but the user still needs to know that it exists, find it and understand what it will change.
+
+Wood et al. (2023) and Ávila-Muñoz et al. (2026) show that this process can become a barrier, especially when users have limited experience with accessibility settings. This creates a need to evaluate not only the final personalized interface but also whether users can reach that interface independently.
+\subsection{Comparison of Customization Mechanisms}
+
+The reviewed literature includes traditional settings, presets, conversational customization, direct manipulation, automatic adaptation and mixed-initiative systems. However, these mechanisms are usually studied in different systems and with different users and tasks.
+
+There is therefore limited direct evidence about how different customization mechanisms compare inside the same accessibility context. FlexiChat addresses part of this gap by including both traditional settings and Assistant-supported customization in the same messaging application.
+\subsection{Older Adults and Individual Personalization}
+
+Research on older adults provides many design recommendations, including larger controls, clearer navigation and reduced complexity. At the same time, the literature repeatedly shows that older adults differ in experience, ability, confidence and preference.
+
+There is less research on allowing older adults to build an individual configuration instead of using one redesigned interface intended for the entire age group. FlexiChat therefore focuses on user-selected personalization rather than a fixed ``senior mode''.
+\subsection{Messaging and Customization}
+
+There is research on messaging accessibility and separate research on interface customization, but fewer studies directly combine both topics.
+
+Messaging is a useful domain because it includes general mobile interaction together with message-specific issues such as conversation density, composer controls and different communication methods. This creates an opportunity to study personalization in a realistic application that is used frequently in everyday life.
+\subsection{Mixed-Initiative Assistance}
+
+Mixed-initiative assistance may reduce the effort of finding useful settings, but the direct evidence is still limited. The work by Bunt et al. (2009) was not carried out with older adults or in a mobile messaging environment. More recent studies support the importance of optional suggestions, preview and user control, but they do not fully answer how older adults will interact with this type of system.
+
+This gap motivates the FlexiChat Assistant. The project investigates a process in which the user can describe a problem, receive a recommendation, preview the result and decide whether the change should be applied. The design also considers proactive suggestions, while avoiding silent automatic changes.
+
+\section{Problem Analysis Summary}
+
+The problem analysis identified three main conclusions that guide the rest of the project.
+
+First, accessibility needs are both multidimensional and individual. Some needs, such as clear navigation and sufficiently usable controls, can be addressed through good baseline design. Other needs vary enough between users that one fixed interface is unlikely to be suitable for everyone.
+
+Second, older adults are a relevant target group because age-related accessibility can involve perception, motor interaction, cognitive load, technology experience and confidence at the same time. However, older adults are also highly heterogeneous, which makes individual personalization more appropriate than a single fixed ``senior mode''.
+
+Third, customization can improve accessibility, but the customization process can also become a barrier. Traditional settings provide control but can be difficult to discover. Conversational and mixed-initiative approaches can reduce the need for technical knowledge, but they also require clear recommendations, preview, confirmation and reversibility.
+
+Messaging applications provide a suitable context for studying these issues because they combine reading, writing, navigation, touch interaction and message-specific presentation in one frequently used interface. These findings lead directly to the problem formulation in the following chapter.
+\label{sec:problem-analysis-summary}
+
