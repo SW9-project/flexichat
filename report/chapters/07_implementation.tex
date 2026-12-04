@@ -22,7 +22,21 @@ Manual settings and the Assistant use the same state. They are two ways to reach
 
 \subsection{Settings and Storage}
 
-The class \texttt{AccessibilitySettings} defines every value that can be personalised. Each size is a \emph{scale category} with a minimum, a maximum and a step. For example, the general text scale goes from 0.8 to 2.0 in steps of 0.1, and the button scale from 1.0 to 2.0. Titles have a lower maximum (1.5), because bigger titles do not fit in the top bar. This list is the single source of truth for which sizes exist and which values are valid, and the Assistant uses it too.
+The class \texttt{AccessibilitySettings} defines every value that can be personalised. Each size is a \emph{scale category} with a minimum, a maximum and a step. For example, the general text scale goes from 0.8 to 2.0 in steps of 0.1, and the button scale from 1.0 to 2.0. Titles have a lower maximum (1.5), because bigger titles do not fit in the top bar. This list is the single source of truth for which sizes exist and which values are valid, and the Assistant uses it too. \Cref{lst:scale-category} shows a part of this definition.
+
+\begin{lstlisting}[language=Dart, caption={Part of the scale categories in \texttt{accessibility\_settings.dart}. Each category has a storage key and its valid range.}, label={lst:scale-category}]
+enum ScaleCategory {
+  text('text_scale', min: 0.8, max: 2.0, step: 0.1),
+
+  /// Titles at the top of the screen, on top of [text].
+  titleText('title_text_scale', min: 0.8,
+      // Bigger titles no longer fit in the top bar.
+      max: 1.5, step: 0.1, group: ScaleGroup.text),
+
+  button('button_scale', min: 1.0, max: 2.0, step: 0.1),
+  ...
+}
+\end{lstlisting}
 
 The settings are saved with \texttt{shared\_preferences}, so they stay on the phone. They are never written to the Matrix account, which means that no personalisation data is sent to a server.
 
@@ -40,7 +54,17 @@ The \texttt{AccessibilityController} holds the current settings and remembers th
 
 \subsection{Simple View}
 
-Simple view has its own controller. When it is enabled, it adds button labels and the calmer conversation layout, but it does not overwrite the stored preferences for size, filters or wallpaper. When the user turns Simple view off, the previous interface comes back unchanged.
+Simple view has its own controller. When it is enabled, it adds button labels and the calmer conversation layout, but it does not overwrite the stored preferences for size, filters or wallpaper. When the user turns Simple view off, the previous interface comes back unchanged. \Cref{lst:simple-labels} shows how this works for button labels: the labels are added when the settings are read, not when they are saved.
+
+\begin{lstlisting}[language=Dart, caption={Simple view adds button labels without changing the saved preference (\texttt{accessibility\_scope.dart}, simplified).}, label={lst:simple-labels}]
+static AccessibilitySettings of(BuildContext context) {
+  final settings = /* the saved settings, or a preview copy */;
+  // Simple view adds labels without overwriting the saved preference.
+  return SimplifiedInterfaceScope.enabledOf(context) && !settings.buttonLabels
+      ? settings.withToggle(AccessibilityToggle.buttonLabels, true)
+      : settings;
+}
+\end{lstlisting}
 
 The setup flow only saves the answers when the user taps \textit{Apply}. For the \textit{frequent conversations} shortcut, the app counts how often each chat is opened on the phone. It does not read message content, server history or the contact book.
 
@@ -59,13 +83,41 @@ The list of functions is stored in \texttt{assets/personalization\_tools.json}. 
 
 Only the text that the user typed or chose in the Assistant tab is given to the model. Messages and chat data are never sent to it. When a request names a chat, the name is matched against the user's chats in the app, and if the name fits several chats or none, the Assistant asks which one is meant.
 
-The model needs an Android 11 or newer phone with a 64-bit processor, or an iPhone. On other devices the Assistant is hidden and the rest of the app works as normal. The model is loaded when the first request arrives and is removed from memory after two minutes without requests. The app talks to the model through a small interface, so another model could replace it without changes in the rest of the code.
+The model needs an Android 11 or newer phone with a 64-bit processor, or an iPhone. On other devices the Assistant is hidden and the rest of the app works as normal. The model is loaded when the first request arrives and is removed from memory after two minutes without requests. The app talks to the model through a small interface, so another model could replace it without changes in the rest of the code (\cref{lst:intent-model}).
+
+\begin{lstlisting}[language=Dart, caption={The interface between the app and the language model (\texttt{settings\_intent\_model.dart}, shortened).}, label={lst:intent-model}]
+/// Everything runs on the device. A proposal is never applied directly:
+/// it is validated and shown to the user for confirmation.
+abstract class SettingsIntentModel {
+  Future<void> prepare();
+
+  /// The model's next call, choosing only among [functions].
+  Future<ProposedCall?> propose(
+    List<ModelTurn> conversation,
+    List<FunctionDeclaration> functions,
+  );
+
+  /// Frees the loaded model's memory.
+  Future<void> release();
+}
+\end{lstlisting}
 
 Speech input is also supported. The words appear in the text field first, so the user can check or correct them before sending.
 
 \subsection{Validation, Preview and Confirmation}
 
 The model can make mistakes, so its output is never applied directly. The \texttt{ToolCallInterpreter} checks every call against the function file. Unknown functions, unknown values and missing arguments are rejected, and sizes outside the allowed range are limited to the nearest valid value. The app never guesses a change when the call is not valid; it tells the user that it did not understand.
+
+The interpreter also translates the words of the user into real values. \Cref{lst:steps} shows how the \texttt{steps} argument becomes a size change: ``a little'' is one slider step, a normal request is one suggestion step, and ``a lot'' is 0.5.
+
+\begin{lstlisting}[language=Dart, caption={How the size of a change is chosen (\texttt{tool\_call\_interpreter.dart}).}, label={lst:steps}]
+double _amount(ProposedCall call, ScaleCategory category) =>
+    switch (_steps(call)) {
+      1 => category.step,           // "a little"
+      3 => 0.5,                     // "a lot"
+      _ => category.suggestionStep, // no amount given
+    };
+\end{lstlisting}
 
 A valid call becomes a proposal. The Assistant shows the current and the suggested state with the preview mechanism described above, and the user decides with \textit{Apply} or \textit{No thanks}. After \textit{Apply}, \textit{Undo} is offered for the latest change. If the user declines and explains what they meant, this answer is sent back to the model together with the earlier exchange, so it can correct its suggestion.
 
@@ -82,7 +134,17 @@ The base FunctionGemma model is general and does not know the FlexiChat function
 
 \subsection{Dataset}
 
-The examples were written by hand, grouped by function, and expanded with many different phrasings of the same request. The final dataset has 2{,}084 English examples: 1{,}920 single requests and 164 short conversations, where the user answers a question, asks for ``a bit more'', or corrects a declined proposal. About 13\% of the examples end with \texttt{ask\_clarification} or \texttt{no\_action}, so the model also learns when \emph{not} to change anything. For each function, 15\% of the examples were kept apart for evaluation.
+The examples were written by hand, grouped by function, and expanded with many different phrasings of the same request. The final dataset has 2{,}084 English examples: 1{,}920 single requests and 164 short conversations, where the user answers a question, asks for ``a bit more'', or corrects a declined proposal. About 13\% of the examples end with \texttt{ask\_clarification} or \texttt{no\_action}, so the model also learns when \emph{not} to change anything. For each function, 15\% of the examples were kept apart for evaluation. \Cref{lst:dataset} shows one example.
+
+\begin{lstlisting}[caption={One training example. The model learns to produce the final function call.}, label={lst:dataset}]
+{"id": "change_text_size-160", "kind": "single",
+ "messages": [
+  {"role": "user", "content": "the text in my chat with peter123 is tiny"},
+  {"role": "assistant", "tool_calls": [{"type": "function", "function": {
+    "name": "change_text_size",
+    "arguments": {"chat": "peter123", "direction": "bigger",
+                  "scope": "one_chat"}}}]}]}
+\end{lstlisting}
 
 Clear labelling rules were needed to keep the data consistent. For example, ``a little'' means a small step and ``a lot'' a large step, while a description of the problem (``way too small'') does not change the size of the step. Missed taps lead to bigger buttons, but tapping the wrong button because they are close together leads to more spacing. A build script checks every example against the function file and stops if a call is invalid or if the same request has two different answers.
 
@@ -94,6 +156,16 @@ Training was done with the Hugging Face Transformers and TRL libraries, followin
     \item the loss was calculated only on the final function call, not on the prompt; and
     \item early stopping kept the epoch with the lowest evaluation loss.
 \end{itemize}
+
+The second change is shown in \cref{lst:mask}. Each example is split into a prompt and a completion, and a mask marks which tokens count in the loss. In this way, the model is not trained to repeat the long function descriptions, only to write the correct call.
+
+\begin{lstlisting}[language=Python, caption={Only the completion tokens count towards the loss (\texttt{train.py}).}, label={lst:mask}]
+prompt = tokenizer(r["prompt"], add_special_tokens=False).input_ids
+completion = tokenizer(r["completion"], add_special_tokens=False).input_ids
+ids = prompt + completion
+out.append({"input_ids": ids,
+            "completion_mask": [0] * len(prompt) + [1] * len(completion)})
+\end{lstlisting}
 
 A first run (Train1) with 11 functions was trained on a laptop CPU in about eight hours. The laptop GPU could not be used, because long training runs on Apple's GPU always crashed. The second run (Train2), with all 19 functions, was trained on a cloud GPU. Early stopping ended it after four epochs, and the second epoch was kept.
 
