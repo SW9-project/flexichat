@@ -1,7 +1,107 @@
 \chapter{Technical Foundation}
 \label{chap:technical-foundation}
 
+This chapter introduces the technologies that FlexiChat is built on. It explains what Matrix, FluffyChat and Flutter are and why they matter for the project. The chapter ends with a short review of the original FluffyChat interface, which is the starting point for the design work in \cref{chap:design-process}. Details about how the new features were added to the code are given in \cref{chap:implementation}.
+
 \section{Matrix}
+\label{sec:matrix}
+
+Matrix is an open standard for secure, decentralised and real-time communication \parencite{matrixspec}. Instead of one central company running the service, users create accounts on a \textit{homeserver} of their choice, for example \texttt{matrix.org}. Homeservers are federated, which means that they exchange messages with each other, so users on different servers can still talk together. This is similar to how e-mail works.
+
+All communication happens in \textit{rooms}. A room can be a private chat between two people or a large group. Each room stores a history of \textit{events}, such as text messages, images, reactions, edits and membership changes. Matrix also supports end-to-end encryption, so only the devices of the participants can read the content of encrypted rooms \parencite{matrixspec}.
+
+For this project, Matrix has two practical advantages. First, it is open and well documented, so a working messaging back end is available without building one. Second, the protocol is independent of the client. FlexiChat can change how messages are \emph{presented} without changing how they are sent, stored or encrypted. This supports the scope decision in \cref{chap:problem-formulation}, where the focus is the user interface and not the messaging infrastructure.
+
 \section{FluffyChat}
+\label{sec:fluffychat}
+
+FluffyChat is an open-source Matrix client for Android, iOS, web and desktop \parencite{fluffychat}. It is published under the GNU Affero General Public License v3, which allows the code to be modified and extended. It uses the Matrix Dart SDK to handle the connection to the homeserver, synchronisation, encryption and local storage \parencite{matrixdartsdk}. The interface layer is separate from this logic.
+
+FluffyChat was chosen as the base for FlexiChat for three reasons:
+\begin{itemize}
+    \item it is a complete and actively maintained messaging application, so participants in the evaluation could use real chats instead of a mock-up;
+    \item its user interface aims to be simple and friendly, which is a good starting point for older adults; and
+    \item its separation between messaging logic and interface makes it possible to add personalisation without changing how messages work.
+\end{itemize}
+
+FluffyChat also has some built-in customisation, such as light or dark mode, the accent colour and the chat wallpaper. These options are located under \textit{Change your style} in Settings and are mainly aesthetic. They do not include accessibility-oriented options such as larger buttons, spacing, icon labels or a simplified layout.
+
 \section{Flutter}
+\label{sec:flutter}
+
+Flutter is an open-source UI toolkit by Google for building applications for several platforms from one code base \parencite{flutterdocs}. Applications are written in the Dart programming language and compiled to native code. FluffyChat, and therefore FlexiChat, is a Flutter application.
+
+In Flutter, the whole interface is built from \textit{widgets}. Widgets are small, reusable building blocks that are combined into a tree, for example a list that contains chat tiles, which contain an avatar and two lines of text \parencite{flutterdocs}. When the application state changes, Flutter rebuilds the affected widgets automatically.
+
+This model is useful for personalisation. Shared values such as the theme, the text scale or the size of controls can be defined once at the top of the widget tree and read by all widgets below. A change in a setting can therefore update the entire interface at the same time, and it is also possible to render a second version of a screen as a live preview. Flutter's \textit{hot reload} feature also made it faster to test design changes on emulators and real devices during development.
+
 \section{Existing FluffyChat Interface and Personalization Opportunities}
+\label{sec:existing-interface}
+
+Before designing new features, the default FluffyChat interface was reviewed with the requirements from \cref{chap:requirements} in mind. \Cref{fig:old_ui_navigation,fig:old_ui_conversation} show the main screens of the original application.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{old_ui/01-chat-list.png}
+        \caption{Chat list}
+        \label{fig:old_ui_chat_list}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{old_ui/04-main-menu.png}
+        \caption{Main menu}
+        \label{fig:old_ui_main_menu}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{old_ui/05-settings.png}
+        \caption{Settings}
+        \label{fig:old_ui_settings}
+    \end{subfigure}
+    \caption{Navigation screens of the original FluffyChat interface.}
+    \label{fig:old_ui_navigation}
+\end{figure}
+
+The \textbf{chat list} (\cref{fig:old_ui_chat_list}) is clear and has little visual noise. However, the message preview, timestamps and filter tabs use small, grey text, and long names and previews are cut. The only visible action is a floating button with a pencil icon and no label, so its meaning (start a new chat) must be guessed.
+
+Many important functions are hidden behind the user avatar in the search bar. Tapping it opens the \textbf{main menu} (\cref{fig:old_ui_main_menu}), which contains Settings, group creation, archive and account options. For a user with little technology experience, it is not obvious that an avatar is also a menu button.
+
+The \textbf{Settings} screen (\cref{fig:old_ui_settings}) is organised in technical categories such as \textit{Devices}, \textit{Security} and \textit{About matrix.org}. There is no accessibility section. Visual options are found under \textit{Change your style}, a label that does not suggest that it can help with reading or tapping.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{old_ui/02-chat-view.png}
+        \caption{Conversation}
+        \label{fig:old_ui_chat_view}
+    \end{subfigure}
+    \hspace{1.5cm}
+    \begin{subfigure}[t]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{old_ui/03-chat-details.png}
+        \caption{Chat details}
+        \label{fig:old_ui_chat_details}
+    \end{subfigure}
+    \caption{Conversation screens of the original FluffyChat interface.}
+    \label{fig:old_ui_conversation}
+\end{figure}
+
+The \textbf{conversation view} (\cref{fig:old_ui_chat_view}) shows the main weaknesses for older adults. Messages are mixed with many system events, such as redactions, key verification requests, description changes and warnings about unverified devices. Date separators and events have a similar visual weight to real messages. The wallpaper behind the messages reduces contrast, and the composer uses small icons without labels for emojis, attachments and voice messages. The top bar also has a phone icon and a menu icon without text.
+
+The \textbf{chat details} screen (\cref{fig:old_ui_chat_details}) is more readable. Its main actions use both an icon and a word, such as \textit{Search} and \textit{Mute}. This shows that labelled controls already exist in FluffyChat and could be used in more places.
+
+Based on this review, the main opportunities for personalisation are:
+\begin{itemize}
+    \item \textbf{Readability:} small secondary text and low contrast in conversations;
+    \item \textbf{Touch targets:} small, closely placed icon buttons in the top bar and composer;
+    \item \textbf{Understanding controls:} icon-only actions and hidden menus;
+    \item \textbf{Complexity:} many system events and secondary elements in the conversation view; and
+    \item \textbf{Finding settings:} no clear place for accessibility options.
+\end{itemize}
+
+These opportunities correspond to the six customisable features selected in \cref{chap:design-process}. FluffyChat is not designed badly, but its default interface is the same for all users and gives them few options to adapt it to their own needs.
