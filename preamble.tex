@@ -24,6 +24,32 @@
 \usepackage{tabularx}
 \usepackage{longtable}
 \usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\lstdefinelanguage{Dart}{
+  morekeywords={abstract,class,enum,final,const,static,return,if,else,switch,null,true,false,
+    required,this,super,Future,void,double,int,bool,String,List,Map,get,extends,implements,throw},
+  sensitive=true,
+  morecomment=[l]{//},
+  morestring=[b]',
+  morestring=[b]"
+}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{red!50!black},
+  frame=single,
+  rulecolor=\color{black!30},
+  backgroundcolor=\color{black!3},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  captionpos=b,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
 
 % -------------------------------------------------
 % Links and references
