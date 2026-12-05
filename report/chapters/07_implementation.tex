@@ -6,12 +6,12 @@ This chapter explains how the design from \cref{chap:design-process} was built o
 \section{Implementation Overview}
 \label{sec:impl-overview}
 
-All new code is in one folder, \texttt{lib/personalization}, with about 12{,}000 lines of Dart. The original FluffyChat code was changed only where a screen had to read the new settings, for example the chat list, the conversation view and the message composer. Matrix communication, encryption and storage were not changed (\cref{sec:matrix}).
+The original FluffyChat code was changed only where a screen had to read the new settings, for example the chat list, the conversation view and the message composer. Matrix communication, encryption and storage were not changed (\cref{sec:matrix}).
 
 The implementation has three main parts:
 \begin{itemize}
-    \item \textbf{Personalisation state:} the settings, how they are saved, and how the interface reacts to them (\cref{sec:impl-state});
-    \item \textbf{Assistant:} the Assistant tab, the on-device language model and the checks around it (\cref{sec:impl-assistant}); and
+    \item \textbf{Personalisation state:} the settings, how they are saved, and how the interface reacts to them (\cref{sec:impl-state}).
+    \item \textbf{Assistant:} the Assistant tab, the on-device language model and the checks around it (\cref{sec:impl-assistant}).
     \item \textbf{Model training:} the scripts in the \texttt{training} folder that produce the model file the app uses (\cref{sec:impl-training}).
 \end{itemize}
 
@@ -106,7 +106,18 @@ Speech input is also supported. The words appear in the text field first, so the
 
 \subsection{Validation, Preview and Confirmation}
 
-The model can make mistakes, so its output is never applied directly. The \texttt{ToolCallInterpreter} checks every call against the function file. Unknown functions, unknown values and missing arguments are rejected, and sizes outside the allowed range are limited to the nearest valid value. The app never guesses a change when the call is not valid; it tells the user that it did not understand.
+The model can make mistakes, so its output is never applied directly. The \texttt{ToolCallInterpreter} checks every call against the function file. Unknown functions, unknown values and missing arguments are rejected, and sizes outside the allowed range are limited to the nearest valid value. The app never guesses a change when the call is not valid, it tells the user that it did not understand.
+
+The interpreter also translates the words of the user into real values. \Cref{lst:steps} shows how the \texttt{steps} argument becomes a size change: ``a little'' is one slider step, a normal request is one suggestion step, and ``a lot'' is 0.5.
+
+\begin{lstlisting}[language=Dart, caption={How the size of a change is chosen (\texttt{tool\_call\_interpreter.dart}).}, label={lst:steps}]
+double _amount(ProposedCall call, ScaleCategory category) =>
+    switch (_steps(call)) {
+      1 => category.step,           // "a little"
+      3 => 0.5,                     // "a lot"
+      _ => category.suggestionStep, // no amount given
+    };
+\end{lstlisting}
 
 The interpreter also translates the words of the user into real values. \Cref{lst:steps} shows how the \texttt{steps} argument becomes a size change: ``a little'' is one slider step, a normal request is one suggestion step, and ``a lot'' is 0.5.
 
@@ -207,8 +218,3 @@ Several problems changed the plan during development:
     \item \textbf{More functions, new confusions.} Adding colours, wallpaper and gestures made the Assistant more useful, but also made some older functions less accurate (\cref{tab:model-eval}). More examples for these cases are needed in a future training run.
     \item \textbf{Proactive suggestions.} As explained above, they were turned off because there was no reliable basis for their thresholds.
 \end{itemize}
-
-\section{Final MVP}
-\label{sec:impl-final-mvp}
-
-The result is the FlexiChat version described in \cref{sec:final-mvp-coverage}. All six selected features are implemented and can be changed both in Settings and through the Assistant. Every change can be previewed and the latest one can be undone. All personalisation data and the language model stay on the phone. This version was used in the user tests described in \cref{ch:evaluation}.
