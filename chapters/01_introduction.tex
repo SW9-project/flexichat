@@ -1,36 +1,33 @@
 \chapter{Introduction}
+\label{chap:introduction}
 
 \section{Background and Motivation}
-
-Messaging applications have become an essential part of everyday communication. They are used to maintain personal relationships, organize daily activities, exchange information, and access services. Because of their frequent use, even relatively small usability problems can affect how comfortably and independently people communicate.\\ 
+\label{sec:background-motivation}
+Messaging applications have become an essential part of everyday communication. They are used to maintain personal relationships, organize daily activities, exchange information, and access services. Because of their frequent use, even relatively small usability problems can affect how comfortably and independently people communicate.
 
 The initial project idea was the development of a highly customizable messaging application. At first, customization was mainly approached from a user interface and user experience perspective. The idea of allowing users to modify an application according to their preferences was particularly appealing to the group, as UI/UX design and interface personalization are areas of strong interest to us. Messaging applications were also an attractive starting point because they are tools that most people interact with every day, while their interfaces are usually designed around a relatively fixed structure.
-\\
 
 During the first stage of the project, we therefore investigated which parts of a messaging interface could be customized and how this customization could be implemented. However, while reviewing previous work on interface personalization, accessibility appeared repeatedly as an important reason for adapting an interface. Customization was not only being used to change the appearance of an application according to personal preferences; it could also help users whose abilities, interaction strategies, or communication needs were not well supported by a fixed interface.
-\\
 
 This gave the original project idea a clearer purpose. Rather than developing a customizable messaging application simply to provide more design freedom, we decided to investigate how customization could be used to support accessibility and usability. The focus therefore shifted from customization as a feature to customization as a possible way of reducing the mismatch between a user and the interface they are expected to use.
 
 \section{Project Context, Scope and Objective}
-
-To understand where customization could be useful, the project began with a broad literature review of accessibility needs in digital and mobile interfaces. The review considered users with motor impairments, blind and visually impaired users, autistic users, and older adults, together with research on interface personalization and different customization mechanisms.\\
+\label{sec:project-context}
+To understand where customization could be useful, the project began with a broad literature review of accessibility needs in digital and mobile interfaces. The review considered users with motor impairments, blind and visually impaired users, autistic users, and older adults, together with research on interface personalization and different customization mechanisms.
 
 One of the main findings was that accessibility needs vary not only between user groups, but also between individuals within the same group. Users of the same age or with similar conditions may have different abilities, levels of experience, preferences, and ways of interacting with technology. This suggested that a single fixed accessibility mode would not be sufficient in every case and motivated a stronger focus on individual customization.
 
 Based on these findings, the project was narrowed to older adults. This group is particularly relevant because age-related accessibility can involve several factors at the same time, including perception, motor interaction, navigation, cognitive load, previous technology experience, and confidence. At the same time, these factors vary considerably between individuals, making older adults a suitable population for investigating customizable interfaces rather than designing one fixed ``senior mode.''
-\\
 
-Messaging applications were selected as the application domain because they combine many different interaction tasks within the same interface. Users need to navigate between conversations, read and write messages, identify contacts, interact with buttons and icons, manage media, and use different forms of communication such as text, voice, or emoji. Some accessibility needs, such as larger text or larger controls, are relevant across many mobile applications. However, messaging also introduces more specific challenges, such as the visual density of conversations, the number of controls around message composition, the clarity of message actions, and the way information is presented inside a conversation. \\
+Messaging applications were selected as the application domain because they combine many different interaction tasks within the same interface. Users need to navigate between conversations, read and write messages, identify contacts, interact with buttons and icons, manage media, and use different forms of communication such as text, voice, or emoji. Some accessibility needs, such as larger text or larger controls, are relevant across many mobile applications. However, messaging also introduces more specific challenges, such as the visual density of conversations, the number of controls around message composition, the clarity of message actions, and the way information is presented inside a conversation.
 
 For this reason, messaging is not only where customization is implemented in this project. It also provides a realistic environment in which different accessibility and usability needs can appear during everyday communication.
-\\
-The project also investigates how users access and apply customization options. Traditional settings provide precise control, but they usually require users to know what they want to change and where the corresponding option can be found. To explore an alternative approach, the project introduces a mixed-initiative customization assistant. The user can describe a difficulty in everyday language, while the system suggests one or more possible interface adaptations. The final decision remains with the user, who can preview, accept, reject, or undo the proposed change.
 
-The resulting application, \textit{FlexiChat}, is developed on top of FluffyChat, an open-source messaging client based on the Matrix protocol. Using an existing messaging application provides a realistic starting point while allowing the project to focus on interface personalization rather than rebuilding the complete messaging infrastructure.
+The project also investigates how users access and apply customization options. Traditional settings provide precise control, but they usually require users to know what they want to change and where the corresponding option can be found. To explore an alternative approach, the project introduces a customization Assistant based on mixed-initiative design principles. The user can describe a difficulty in everyday language, while the system suggests possible interface adaptations. The final decision remains with the user, who can preview, accept or reject a proposal and undo the latest supported change. Proactive suggestions were explored during development but were not enabled in the final version used for evaluation.
 
-The MVP includes a selected set of customization options derived from the accessibility needs identified during the literature review:
+The resulting application, FlexiChat, is developed on top of FluffyChat, an open-source messaging client based on the Matrix protocol. Using an existing messaging application provides a realistic starting point while allowing the project to focus on interface personalization rather than rebuilding the complete messaging infrastructure.
 
+The MVP focuses on six customization dimensions derived from the accessibility needs identified during the literature review:
 \begin{itemize}
     \item message and interface text size;
     \item button and touch-target size;
@@ -40,5 +37,6 @@ The MVP includes a selected set of customization options derived from the access
     \item conversation presentation and message density.
 \end{itemize}
 
+The final application also includes complementary interface features, such as appearance options, a dedicated Calls destination, a guide for using the Assistant and speech-related options. These support the overall experience but are not additional independently evaluated customization dimensions.
 
-The overall objective of the project is to investigate how these interface customization methods can support the accessibility and usability of messaging applications for older adults while avoiding new barriers in the customization process itself. The formal problem formulation and research questions are presented after the problem analysis, once the relevant accessibility needs, customization approaches, and research gaps have been established.
+The overall objective of the project is to investigate how these interface customization methods can support the accessibility and usability of messaging applications for older adults while avoiding new barriers in the customization process itself. The evaluation explores participants' experiences with the two versions, their preferences and perceived ease of use. The formal problem formulation and research questions are presented after the problem analysis, once the relevant accessibility needs, customization approaches, and research gaps have been established.

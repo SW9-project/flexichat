@@ -63,11 +63,11 @@ Using an existing messaging client constrains the design in a useful way. The pr
 The main interaction technologies considered in the MVP are:
 \begin{itemize}
     \item touchscreen interaction;
-    \item FluffyChat's existing navigation and messaging components;
+    \item FluffyChat's existing messaging components and the extended navigation structure;
     \item traditional settings for direct customization;
     \item an Assistant for guided and mixed-initiative customization;
     \item preview and confirmation interfaces; and
-    \item persistent interface state for the selected personalization options where supported by the implementation.
+    \item persistent local interface state for the selected personalization options.
 \end{itemize}
 
 The project does not attempt to replace platform-level assistive technologies such as screen readers or switch access. Instead, it focuses on in-app interface adaptation that can coexist with those technologies.
@@ -162,12 +162,15 @@ The literature shows that the process of personalization must itself be accessib
 
 \section{Functional Requirements}
 
-The literature-derived requirements were converted into functional requirements for the FlexiChat MVP.
+The literature-derived requirements were converted into functional requirements for the FlexiChat MVP. The six main customization dimensions and the interaction process are the core requirements. Complementary functions are listed separately to distinguish the final application from the features selected for the main evaluation. Requirements describe intended behaviour, not proof that every function was validated.
 
-\begin{table}[htbp]
-\centering
-\begin{tabular}{p{0.09\textwidth} p{0.82\textwidth}}
+\begin{longtable}{p{0.09\textwidth} p{0.82\textwidth}}
+\caption{Functional requirements for the FlexiChat MVP.}\label{tab:functional-requirements}\\
 \textbf{ID} & \textbf{Functional requirement} \\ \hline
+\endfirsthead
+\textbf{ID} & \textbf{Functional requirement} \\ \hline
+\endhead
+\hline\endfoot
 FR1 & The system shall allow the user to change message and interface text size. \\
 FR2 & The system shall allow the user to change the size of important interactive controls. \\
 FR3 & The system shall allow the user to change spacing between interactive controls independently of button size. \\
@@ -181,21 +184,25 @@ FR10 & The system shall present a preview or clear representation of proposed ch
 FR11 & The user shall be able to explicitly accept or reject an Assistant recommendation. \\
 FR12 & The system should support reversing an applied customization or returning to a previous configuration. \\
 FR13 & Manual Settings and Assistant-based customization shall modify the same interface configuration. \\
-FR14 & The Assistant shall provide guided entry options for users who do not know how to begin a free-text request. \\
-FR15 & The system may provide proactive customization suggestions when a possible need is identified, but no proactive suggestion shall be applied without user confirmation. \\
+FR14 & The Assistant should offer an introductory guide and example requests to help users understand how to begin. \\
+FR15 & If proactive suggestions are enabled in a future version, they shall require user confirmation. This exploratory feature was disabled in the final version. \\
 FR16 & Core messaging tasks, including opening chats, reading messages, composing messages, and accessing the main message controls, shall remain available after customization. \\
-\end{tabular}
-\caption{Functional requirements for the FlexiChat MVP.}
-\end{table}
+\end{longtable}
+
+\paragraph{Complementary interface functions.}
+The final application also provides appearance controls (including high contrast and message-bubble colours), a dedicated Calls destination, Assistant onboarding, and a selected-message Play action for text-to-speech. Speech input and output depend on the device's available services. These additions support the wider interface experience; their individual accessibility benefits were not separately measured.
 
 \section{Non-Functional Requirements}
 
 The non-functional requirements describe qualities that should remain true across the complete FlexiChat experience.
 
-\begin{table}[htbp]
-\centering
-\begin{tabular}{p{0.09\textwidth} p{0.82\textwidth}}
+\begin{longtable}{p{0.09\textwidth} p{0.82\textwidth}}
+\caption{Non-functional requirements for FlexiChat.}\label{tab:non-functional-requirements}\\
 \textbf{ID} & \textbf{Non-functional requirement} \\ \hline
+\endfirsthead
+\textbf{ID} & \textbf{Non-functional requirement} \\ \hline
+\endhead
+\hline\endfoot
 NFR1 & \textbf{Usability:} Core messaging and customization tasks should be understandable without requiring specialist accessibility knowledge. \\
 NFR2 & \textbf{Accessibility:} The customization process should not depend on precise gestures, hidden interactions, or technical terminology where avoidable. \\
 NFR3 & \textbf{Consistency:} New functionality should preserve the visual and interaction structure of FluffyChat where possible. \\
@@ -206,32 +213,30 @@ NFR7 & \textbf{Mobile suitability:} The interface should remain usable on smartp
 NFR8 & \textbf{Performance:} Applying a supported customization should update the interface without noticeable delay during normal interaction. \\
 NFR9 & \textbf{Maintainability:} Customization logic should be integrated in a way that allows the same state to be reused by Settings and the Assistant. \\
 NFR10 & \textbf{Scope preservation:} Accessibility additions should not break or replace the underlying messaging functionality provided by FluffyChat and Matrix. \\
-\end{tabular}
-\caption{Non-functional requirements for FlexiChat.}
-\end{table}
+\end{longtable}
 
 \section{MoSCoW Prioritization}
 
 The MoSCoW method was used to distinguish the functionality required for the evaluated MVP from useful extensions that could be developed if time allowed.
 
-\begin{table}[htbp]
-\centering
-\begin{tabular}{p{0.14\textwidth} p{0.77\textwidth}}
+\begin{longtable}{p{0.14\textwidth} p{0.77\textwidth}}
+\caption{MoSCoW prioritization for the FlexiChat MVP.}\label{tab:moscow}\\
 \textbf{Priority} & \textbf{Requirements and features} \\ \hline
+\endfirsthead
+\textbf{Priority} & \textbf{Requirements and features} \\ \hline
+\endhead
+\hline\endfoot
 \textbf{Must have} &
 Working FluffyChat-based messaging application; text-size customization; button-size customization; control-spacing customization; simplified interface; icon labels or clearer controls; conversation display or message-density customization; access to customization through Settings; Assistant-supported recommendations; preview or clear presentation of proposed changes; explicit accept/reject decision; preservation of core messaging functionality. \\[0.5em]
 
 \textbf{Should have} &
-Undo or reversal of applied changes; guided Assistant entry options; persistent personalization state; explanations of suggested changes; proactive suggestions that remain optional and require confirmation. \\[0.5em]
+Undo of the latest supported change; guided Assistant entry; persistent personalization state; explanations of suggested changes. \\[0.5em]
 
 \textbf{Could have} &
-Predefined accessibility presets or profiles; direct-manipulation customization; more advanced context-sensitive recommendations; conversation-partner-specific profiles; additional accessibility dimensions beyond the selected six. \\[0.5em]
+Complementary appearance, speech and navigation options (included in the final interface); editable accessibility presets and direct manipulation (not implemented as separate mechanisms). \\[0.5em]
 
 \textbf{Won't have in this MVP} &
-Fully autonomous adaptation that silently changes the interface; complete system-wide device accessibility configuration; a general-purpose LLM or unrestricted natural-language assistant; complete support for every disability group; long-term automatic learning of the user's behaviour. \\
-\end{tabular}
-\caption{MoSCoW prioritization for the FlexiChat MVP.}
-\end{table}
+Active proactive suggestions in the evaluated build; fully autonomous adaptation; system-wide accessibility configuration; a general-purpose conversational Assistant; complete support for every disability group; long-term learning of user behaviour. \\
+\end{longtable}
 
-The prioritization reflects the main project objective: a smaller but coherent and testable personalization layer is more valuable than a larger feature set that cannot be implemented and evaluated reliably. The Must-have requirements therefore focus on the six selected customization dimensions, the two main paths to customization, and explicit user control. Features such as fully automatic adaptation or broader AI capabilities remain outside the MVP because they would introduce additional technical and evaluation questions beyond the scope of the project.
-
+The prioritization reflects the main project objective: a smaller but coherent and testable personalization layer is more valuable than a larger feature set that cannot be implemented and evaluated reliably. The Must-have requirements therefore focus on the six selected customization dimensions, the two main paths to customization, and explicit user control. Features such as fully automatic adaptation or unrestricted AI capabilities remain outside the evaluated MVP because they would introduce additional technical and evaluation questions beyond the scope of the project.

@@ -119,6 +119,17 @@ double _amount(ProposedCall call, ScaleCategory category) =>
     };
 \end{lstlisting}
 
+The interpreter also translates the words of the user into real values. \Cref{lst:steps} shows how the \texttt{steps} argument becomes a size change: ``a little'' is one slider step, a normal request is one suggestion step, and ``a lot'' is 0.5.
+
+\begin{lstlisting}[language=Dart, caption={How the size of a change is chosen (\texttt{tool\_call\_interpreter.dart}).}, label={lst:steps}]
+double _amount(ProposedCall call, ScaleCategory category) =>
+    switch (_steps(call)) {
+      1 => category.step,           // "a little"
+      3 => 0.5,                     // "a lot"
+      _ => category.suggestionStep, // no amount given
+    };
+\end{lstlisting}
+
 A valid call becomes a proposal. The Assistant shows the current and the suggested state with the preview mechanism described above, and the user decides with \textit{Apply} or \textit{No thanks}. After \textit{Apply}, \textit{Undo} is offered for the latest change. If the user declines and explains what they meant, this answer is sent back to the model together with the earlier exchange, so it can correct its suggestion.
 
 \subsection{Proactive Suggestions}
@@ -134,7 +145,7 @@ The base FunctionGemma model is general and does not know the FlexiChat function
 
 \subsection{Dataset}
 
-The examples were written by hand, grouped by function, and expanded with many different phrasings of the same request. The final dataset has 2{,}084 English examples: 1{,}920 single requests and 164 short conversations, where the user answers a question, asks for ``a bit more'', or corrects a declined proposal. About 13\% of the examples end with \texttt{ask\_clarification} or \texttt{no\_action}, so the model also learns when \emph{not} to change anything. For each function, 15\% of the examples were kept apart for evaluation. \Cref{lst:dataset} shows one example.
+The examples were written with the help of a frontier AI model (Claude Opus 5.5), grouped by function, and expanded with many different phrasings of the same request. The final dataset has 2{,}084 English examples: 1{,}920 single requests and 164 short conversations, where the user answers a question, asks for ``a bit more'', or corrects a declined proposal. About 13\% of the examples end with \texttt{ask\_clarification} or \texttt{no\_action}, so the model also learns when \emph{not} to change anything. For each function, 15\% of the examples were kept apart for evaluation. \Cref{lst:dataset} shows one example.
 
 \begin{lstlisting}[caption={One training example. The model learns to produce the final function call.}, label={lst:dataset}]
 {"id": "change_text_size-160", "kind": "single",
@@ -146,7 +157,7 @@ The examples were written by hand, grouped by function, and expanded with many d
                   "scope": "one_chat"}}}]}]}
 \end{lstlisting}
 
-Clear labelling rules were needed to keep the data consistent. For example, ``a little'' means a small step and ``a lot'' a large step, while a description of the problem (``way too small'') does not change the size of the step. Missed taps lead to bigger buttons, but tapping the wrong button because they are close together leads to more spacing. A build script checks every example against the function file and stops if a call is invalid or if the same request has two different answers.
+Clear labelling rules were needed to keep the data consistent. For example, ``a little'' means a small step and ``a lot'' a large step, while a description of the problem (``way too small'') does not change the size of the step. A build script checks every example against the function file and stops if a call is invalid or if the same request has two different answers.
 
 \subsection{Training}
 
@@ -167,7 +178,7 @@ out.append({"input_ids": ids,
             "completion_mask": [0] * len(prompt) + [1] * len(completion)})
 \end{lstlisting}
 
-A first run (Train1) with 11 functions was trained on a laptop CPU in about eight hours. The laptop GPU could not be used, because long training runs on Apple's GPU always crashed. The second run (Train2), with all 19 functions, was trained on a cloud GPU. Early stopping ended it after four epochs, and the second epoch was kept.
+A first run (Train1) with 11 functions was trained on the CPU of a MacBook Pro with an Apple M1 Pro chip in about eight hours. Its GPU could not be used, because long training runs on Apple's GPU always crashed. The second run (Train2), with all 19 functions, was trained in Kaggle Notebooks on two NVIDIA T4 GPUs. Early stopping ended it after four epochs, and the second epoch was kept.
 
 \subsection{Evaluation}
 
@@ -201,7 +212,7 @@ Finally, the trained model was converted to the \texttt{.litertlm} format used b
 
 Several problems changed the plan during development:
 \begin{itemize}
-    \item \textbf{Context size.} The function descriptions are long, so the standard 1{,}024-token context of the base model file could not hold one request. The context had to be increased, first to 2{,}048 and then to 4{,}096 tokens, which uses more memory on the phone.
+    \item \textbf{Context size.} The function descriptions are long, so the standard 1{,}024-token context of the base model file could not hold one request. The context had to be increased, first to 2{,}048 and then to 4{,}096 tokens, which uses more memory on the phone and increases the loading time for the response.
     \item \textbf{Training hardware.} Training on the laptop GPU crashed after a few steps, and the cause was not found. Training on the CPU was slow but reliable, and later runs were moved to a cloud GPU.
     \item \textbf{Emulators.} The LiteRT-LM runtime does not work on the x86 Android emulators used for development. For debug builds, a bridge was added that runs the model on the development computer instead. Release builds always use the model on the phone.
     \item \textbf{More functions, new confusions.} Adding colours, wallpaper and gestures made the Assistant more useful, but also made some older functions less accurate (\cref{tab:model-eval}). More examples for these cases are needed in a future training run.
