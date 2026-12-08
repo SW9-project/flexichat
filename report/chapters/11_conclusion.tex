@@ -1,7 +1,20 @@
 \chapter{Conclusion}
+\label{chap:conclusion}
 
 \section{Answer to the Research Question}
 
+This project asked how interface customization methods can improve the accessibility and usability of messaging applications for older adults without introducing additional accessibility barriers. FlexiChat addressed this with six customization dimensions that can be reached in two ways: directly in Settings, or through an Assistant that proposes changes the user can preview, accept, reject and undo.
+
+The exploratory study suggests that customization helps most where there is a clear mismatch between the user and the default interface. Participants who found the base client difficult rated FlexiChat higher, mainly because of icon labels, spacing and text size, while participants who already found the base client easy gained little. The customization process was only partly accessible: suggestions were understood and participants felt in control, but the purpose of the Assistant was not clear without an explanation. Interface customization can therefore improve messaging for older adults when it offers more than one path, keeps the user in control and explains what the Assistant can do before the first request. Given the small and closely connected sample, these conclusions are indicative rather than general.
+
 \section{Main Contributions}
 
+\begin{itemize}
+    \item FlexiChat, an extension of FluffyChat with six customization dimensions that Settings and the Assistant modify through the same configuration.
+    \item An on-device Assistant based on a fine-tuned FunctionGemma model, whose proposals are validated, previewed and confirmed by the user before they are applied.
+    \item An exploratory comparison with older adults, showing that the result of personalization was received better than the process of reaching it.
+\end{itemize}
+
 \section{Final Remarks}
+
+Making an interface customizable is not enough; the way to the customization must be accessible as well. Future work should make the Assistant easier to start with, consider moving widely chosen adaptations into the default design, and evaluate FlexiChat over a longer period with a broader group of older adults.

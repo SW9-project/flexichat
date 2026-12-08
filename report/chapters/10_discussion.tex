@@ -1,7 +1,7 @@
 \chapter{Discussion}
 \label{ch:discussion}
 
-This chapter interprets the results from \cref{ch:results} in relation to the literature in \cref{chap:problem-analysis}. Each of the first sections discusses one research subquestion and ends with a answer to it. The chapter then describes the limitations of the study, the implications for design, and possible future work. The answer to the main research question is given in the conclusion (Chapter 11).
+This chapter interprets the results from \cref{ch:results} in relation to the literature in \cref{chap:problem-analysis}. Each of the first sections discusses one research subquestion and ends with an answer to it. The chapter then describes the limitations of the study, the implications for design, and possible future work. The answer to the main research question is given in the conclusion (\cref{chap:conclusion}).
 
 \section{Overview of the Main Findings}
 
@@ -15,7 +15,7 @@ Because these changes were chosen by almost everyone, they may not need to be pe
 
 The results also show that each adaptation has a cost. Larger text and more spacing meant more scrolling and fewer conversations on the screen. In a messaging application, where users move quickly between many conversations, this trade-off is important, and it is one reason why the right level should be chosen by the user.
 
-\textbf{Answer to SQ1.} The most relevant elements were icon labels, spacing between controls and lines, and message text size. These needs were shared by most participants and could partly be moved to the default design. Interface simplification and conversation density were more individual and are better offered as personal choices.
+\textbf{Answer to SQ1.} The most relevant elements were icon labels, spacing between controls and lines, message text size and conversation display, which P01 to P04 ranked highest. These needs were shared by most participants and could partly be moved to the default design. Interface simplification was the most individual choice and is better offered as a personal option.
 
 \section{Effect of the Personalized Interface (SQ2)}
 
@@ -29,7 +29,7 @@ The need for external assistance can only be discussed through self-report. P01 
 
 The literature shows that users often stay with default settings because they do not know an option exists, or cannot connect their problem with it \parencite{wood2023,avilamunoz2026}. The Assistant was designed to remove this barrier by letting users describe a problem in their own words. The results show that this idea only partly worked. Once a suggestion appeared, it was understood and judged relevant (median 4), and five of six participants understood that rejecting it changes nothing and felt in control. This supports the mixed-initiative approach of \textcite{bunt2009} and the wish for control reported by \textcite{choi2023}.
 
-The new barrier was at the start. Six of seven participants asked for an explanation or an example before typing, and P01 first thought the Assistant was a general chat. The barrier moved from ``where is the setting?'' to ``what can I ask?''. The comparison participant (C1) did not have this problem, which suggests it is related to experience and confidence, as described by \textcite{czaja2006}. The preview was rated in the middle and felt slow for a participant who already knew what they wanted.
+The new barrier was at the start. Six of seven participants asked for an explanation or an example before typing, and P01 first thought the Assistant was a general chat. The barrier moved from ``where is the setting?'' to ``what can I ask?''. The comparison participant (C1) still understood what the Assistant was for and could use it without help, which suggests that the barrier is related to experience and confidence, as described by \textcite{czaja2006}. The preview was rated in the middle and felt slow for a participant who already knew what they wanted.
 
 Participants did not want the Assistant to replace Settings. Four of six wanted Settings available, alone or together with the Assistant, and two asked for a direct route for small changes. This is similar to \textcite{jones2024}, where different methods suited different kinds of changes. The offline model evaluation (\cref{tab:model-eval}) also shows that the Assistant sometimes chooses the wrong function or value. The confirmation step is therefore not only a usability feature but a necessary safety mechanism.
 
@@ -46,7 +46,7 @@ The results should be read with the following limitations in mind:
     \item \textbf{Setups.} Two different builds, two researchers and two ways of recording answers were used. In the study build, Version A was FlexiChat with its features disabled, not stock FluffyChat, and it lacked the stock font-size setting.
     \item \textbf{Device.} Three sessions used an Android phone, while those participants normally use iPhones. Problems with the back button slowed them down in both versions.
     \item \textbf{Procedure.} No pilot session was run, the two versions had a different number and type of tasks, and P05 completed both task sets in each version.
-    \item \textbf{Short-term use.} Each participant used FlexiChat for about one hour. Novelty may have increased interest, and learning effects or changing preferences over time were not observed.
+    \item \textbf{Short-term use.} Each participant used FlexiChat for about half an hour. Novelty may have increased interest, and learning effects or changing preferences over time were not observed.
     \item \textbf{Assistant model.} The model was only evaluated on a held-out test set, not on the real requests written by participants. Proactive suggestions were disabled, so this part of the mixed-initiative design was not tested.
     \item \textbf{Feature ranking.} The rankings of P05, P06 and C1 may reflect the order of options in the form and could not be interpreted.
 \end{itemize}

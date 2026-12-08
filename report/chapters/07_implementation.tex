@@ -10,19 +10,19 @@ The original FluffyChat code was changed only where a screen had to read the new
 
 The implementation has three main parts:
 \begin{itemize}
-    \item \textbf{Personalisation state:} the settings, how they are saved, and how the interface reacts to them (\cref{sec:impl-state}).
+    \item \textbf{Personalization state:} the settings, how they are saved, and how the interface reacts to them (\cref{sec:impl-state}).
     \item \textbf{Assistant:} the Assistant tab, the on-device language model and the checks around it (\cref{sec:impl-assistant}).
     \item \textbf{Model training:} the scripts in the \texttt{training} folder that produce the model file the app uses (\cref{sec:impl-training}).
 \end{itemize}
 
 Manual settings and the Assistant use the same state. They are two ways to reach one configuration, not two separate systems.
 
-\section{Personalisation State}
+\section{Personalization State}
 \label{sec:impl-state}
 
 \subsection{Settings and Storage}
 
-The class \texttt{AccessibilitySettings} defines every value that can be personalised. Each size is a \emph{scale category} with a minimum, a maximum and a step. For example, the general text scale goes from 0.8 to 2.0 in steps of 0.1, and the button scale from 1.0 to 2.0. Titles have a lower maximum (1.5), because bigger titles do not fit in the top bar. This list is the single source of truth for which sizes exist and which values are valid, and the Assistant uses it too. \Cref{lst:scale-category} shows a part of this definition.
+The class \texttt{AccessibilitySettings} defines every value that can be personalized. Each size is a \emph{scale category} with a minimum, a maximum and a step. For example, the general text scale goes from 0.8 to 2.0 in steps of 0.1, and the button scale from 1.0 to 2.0. Titles have a lower maximum (1.5), because bigger titles do not fit in the top bar. This list is the single source of truth for which sizes exist and which values are valid, and the Assistant uses it too. \Cref{lst:scale-category} shows a part of this definition.
 
 \begin{lstlisting}[language=Dart, caption={Part of the scale categories in \texttt{accessibility\_settings.dart}. Each category has a storage key and its valid range.}, label={lst:scale-category}]
 enum ScaleCategory {
@@ -38,7 +38,7 @@ enum ScaleCategory {
 }
 \end{lstlisting}
 
-The settings are saved with \texttt{shared\_preferences}, so they stay on the phone. They are never written to the Matrix account, which means that no personalisation data is sent to a server.
+The settings are saved with \texttt{shared\_preferences}, so they stay on the phone. They are never written to the Matrix account, which means that no personalization data is sent to a server.
 
 \subsection{Applying Settings to the Interface}
 
@@ -106,7 +106,7 @@ Speech input is also supported. The words appear in the text field first, so the
 
 \subsection{Validation, Preview and Confirmation}
 
-The model can make mistakes, so its output is never applied directly. The \texttt{ToolCallInterpreter} checks every call against the function file. Unknown functions, unknown values and missing arguments are rejected, and sizes outside the allowed range are limited to the nearest valid value. The app never guesses a change when the call is not valid, it tells the user that it did not understand.
+The model can make mistakes, so its output is never applied directly. The \texttt{ToolCallInterpreter} checks every call against the function file. Unknown functions, unknown values and missing arguments are rejected, and sizes outside the allowed range are limited to the nearest valid value. The app never guesses a change when the call is not valid; it tells the user that it did not understand.
 
 The interpreter also translates the words of the user into real values. \Cref{lst:steps} shows how the \texttt{steps} argument becomes a size change: ``a little'' is one slider step, a normal request is one suggestion step, and ``a lot'' is 0.5.
 
@@ -194,7 +194,7 @@ Fine-tuning made a large difference: the base model chose the correct function i
 
 \subsection{Conversion for the Phone}
 
-Finally, the trained model was converted to the \texttt{.litertlm} format used by LiteRT-LM. The weights were quantised to 8-bit integers to make the file smaller and faster, and the context was set to 4{,}096 tokens. To check the conversion, the converted model was run on a sample of evaluation prompts, and it gave exactly the same output as the original model, token by token.
+Finally, the trained model was converted to the \texttt{.litertlm} format used by LiteRT-LM. The weights were quantized to 8-bit integers to make the file smaller and faster, and the context was set to 4{,}096 tokens. To check the conversion, the converted model was run on a sample of evaluation prompts, and it gave exactly the same output as the original model, token by token.
 
 \section{Implementation Challenges}
 \label{sec:impl-challenges}
