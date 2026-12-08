@@ -1,8 +1,5 @@
-\documentclass[11pt,a4paper]{report}
+\documentclass[12pt,a4paper,openright]{report}
 
-% -------------------------------------------------
-% Global configuration and packages
-% -------------------------------------------------
 \input{preamble}
 
 \begin{document}
@@ -10,11 +7,18 @@
 % -------------------------------------------------
 % Front matter
 % -------------------------------------------------
-\input{frontmatter/titlepage}
+\pagestyle{empty} %disable headers and footers
 \pagenumbering{roman}
+\input{frontmatter/frontpage}
+\input{frontmatter/colophon}
+\input{frontmatter/titlepages}
+\input{frontmatter/preface}
+\cleardoublepage
+\pdfbookmark[0]{Contents}{label:contents}
+\pagestyle{fancy} %enable headers and footers again
 \tableofcontents
-\clearpage
 
+\cleardoublepage
 % -------------------------------------------------
 % Main report
 % -------------------------------------------------
@@ -26,19 +30,15 @@
 \input{chapters/04_requirements_design_foundations}
 \input{chapters/05_technical_foundation}
 \input{chapters/06_design_process}
-
-% Later stages of the project
 \input{chapters/07_implementation}
 \input{chapters/08_evaluation}
 \input{chapters/09_results}
 \input{chapters/10_discussion}
 \input{chapters/11_conclusion}
-\input{chapters/Appendix}
 
 % -------------------------------------------------
 % Bibliography
 % -------------------------------------------------
-\clearpage
 % References cited manually in Chapters 2 and 6
 \nocite{
 anthony2013,
@@ -63,8 +63,12 @@ valencia2023,
 wcag22targetsize,
 wcag22labels
 }
-
-\printbibliography
 \printbibliography[heading=bibintoc,title={Bibliography}]
+\label{bib:mybiblio}
+
+% -------------------------------------------------
+% Appendix
+% -------------------------------------------------
+\input{chapters/Appendix}
 
 \end{document}
