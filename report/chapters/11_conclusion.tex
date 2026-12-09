@@ -3,18 +3,87 @@
 
 \section{Answer to the Research Question}
 
-This project asked how interface customization methods can improve the accessibility and usability of messaging applications for older adults without introducing additional accessibility barriers. FlexiChat addressed this with six customization dimensions that can be reached in two ways: directly in Settings, or through an Assistant that proposes changes the user can preview, accept, reject and undo.
+This project investigated the following research question:
 
-The exploratory study suggests that customization helps most where there is a clear mismatch between the user and the default interface. Participants who found the base client difficult rated FlexiChat higher, mainly because of icon labels, spacing and text size, while participants who already found the base client easy gained little. The customization process was only partly accessible: suggestions were understood and participants felt in control, but the purpose of the Assistant was not clear without an explanation. Interface customization can therefore improve messaging for older adults when it offers more than one path, keeps the user in control and explains what the Assistant can do before the first request. Given the small and closely connected sample, these conclusions are indicative rather than general.
+\begin{quote}
+    \textit{How can interface customization methods improve the
+    accessibility and usability of messaging applications for older
+    adults without introducing additional accessibility barriers?}
+\end{quote}
+
+To address this question, FlexiChat was developed as an extension
+of FluffyChat, combining six accessibility customization features
+with two ways of accessing them: traditional Settings and an
+Assistant that allows users to describe their needs in everyday
+language.
+
+The findings suggest that interface customization can improve
+perceived usability when the default interface does not match
+the user's individual needs. Text size, spacing, icon labels and
+conversation display were particularly relevant, while preferences
+for interface simplification varied between participants.
+This highlights the importance of individual customization rather
+than a single interface designed for all older adults.
+
+However, improving the interface does not necessarily make the
+customization process easier. Although participants generally
+understood the Assistant's suggestions and felt in control,
+several needed help understanding its purpose and how to start
+using it.
+
+In response to the research question, the findings suggest that
+accessible customization should combine a clear default interface,
+flexible personalization options and different ways of accessing
+them. Traditional Settings should remain available alongside
+guided customization, while clear instructions, previews,
+confirmation and undo can help users understand and control
+the changes.
+
+FlexiChat demonstrates the technical feasibility of this approach
+and its potential to improve perceived usability. However, the
+study also identified new barriers within the customization
+process, showing that the accessibility of both the interface
+and the way it is personalized must be considered together.
+
+Given the small sample, recruitment limitations and lack of
+objective task performance measurements, these findings should
+be understood as exploratory.
+
 
 \section{Main Contributions}
 
+The main contributions of this project are:
+
 \begin{itemize}
-    \item FlexiChat, an extension of FluffyChat with six customization dimensions that Settings and the Assistant modify through the same configuration.
-    \item An on-device Assistant based on a fine-tuned FunctionGemma model, whose proposals are validated, previewed and confirmed by the user before they are applied.
-    \item An exploratory comparison with older adults, showing that the result of personalization was received better than the process of reaching it.
+    \item A literature-based identification of relevant
+    accessibility needs and customization methods for older
+    adults in messaging applications.
+
+    \item The design and implementation of FlexiChat, a working
+    extension of FluffyChat with six main customization
+    dimensions accessible through Settings and the Assistant.
+
+    \item An on-device Assistant based on a fine-tuned
+    FunctionGemma model, with validation, preview, confirmation
+    and undo.
+
+    \item An exploratory user study identifying both the
+    potential benefits of interface personalization and the
+    barriers involved in the customization process.
 \end{itemize}
+
 
 \section{Final Remarks}
 
-Making an interface customizable is not enough; the way to the customization must be accessible as well. Future work should make the Assistant easier to start with, consider moving widely chosen adaptations into the default design, and evaluate FlexiChat over a longer period with a broader group of older adults.
+Making an interface customizable is not enough; the customization
+process itself must also be accessible.
+
+FlexiChat provides a starting point for further research into
+accessible and personalized messaging applications. Future work
+should focus on reducing the barriers identified in this study
+and evaluating the approach with a larger and more diverse
+group of users.
+
+Ultimately, the goal should not be to make interfaces as
+customizable as possible, but to make meaningful customization
+accessible to the people who need it.
