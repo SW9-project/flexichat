@@ -7,7 +7,7 @@ This chapter translates those findings into a concrete design foundation for Fle
 
 \section{PACT Analysis}
 
-PACT considers four connected aspects of an interactive system: People, Activities, Contexts, and Technologies. It is used here to connect the broad accessibility findings from Chapter 2 with the specific design context of FlexiChat.
+PACT considers four connected aspects of an interactive system: People, Activities, Contexts, and Technologies. It is used here to connect the broad accessibility findings from \cref{chap:problem-analysis} with the specific design context of FlexiChat.
 
 \subsection{People}
 
@@ -162,15 +162,17 @@ The literature shows that the process of personalization must itself be accessib
 
 \section{Functional Requirements}
 
-The literature-derived requirements were converted into functional requirements for the FlexiChat MVP. The six main customization dimensions and the interaction process are the core requirements. Complementary functions are listed separately to distinguish the final application from the features selected for the main evaluation. Requirements describe intended behaviour, not proof that every function was validated.
+The literature-derived requirements were converted into functional requirements for the FlexiChat MVP (\cref{tab:functional-requirements}). The six main customization dimensions and the interaction process are the core requirements. Complementary functions are listed separately to distinguish the final application from the features selected for the main evaluation. Requirements describe intended behaviour, not proof that every function was validated.
 
 \begin{longtable}{p{0.09\textwidth} p{0.82\textwidth}}
 \caption{Functional requirements for the FlexiChat MVP.}\label{tab:functional-requirements}\\
-\textbf{ID} & \textbf{Functional requirement} \\ \hline
+\toprule
+\textbf{ID} & \textbf{Functional requirement} \\ \midrule
 \endfirsthead
-\textbf{ID} & \textbf{Functional requirement} \\ \hline
+\toprule
+\textbf{ID} & \textbf{Functional requirement} \\ \midrule
 \endhead
-\hline\endfoot
+\bottomrule\endfoot
 FR1 & The system shall allow the user to change message and interface text size. \\
 FR2 & The system shall allow the user to change the size of important interactive controls. \\
 FR3 & The system shall allow the user to change spacing between interactive controls independently of button size. \\
@@ -194,15 +196,17 @@ The final application also provides appearance controls (including high contrast
 
 \section{Non-Functional Requirements}
 
-The non-functional requirements describe qualities that should remain true across the complete FlexiChat experience.
+The non-functional requirements (\cref{tab:non-functional-requirements}) describe qualities that should remain true across the complete FlexiChat experience.
 
 \begin{longtable}{p{0.09\textwidth} p{0.82\textwidth}}
 \caption{Non-functional requirements for FlexiChat.}\label{tab:non-functional-requirements}\\
-\textbf{ID} & \textbf{Non-functional requirement} \\ \hline
+\toprule
+\textbf{ID} & \textbf{Non-functional requirement} \\ \midrule
 \endfirsthead
-\textbf{ID} & \textbf{Non-functional requirement} \\ \hline
+\toprule
+\textbf{ID} & \textbf{Non-functional requirement} \\ \midrule
 \endhead
-\hline\endfoot
+\bottomrule\endfoot
 NFR1 & \textbf{Usability:} Core messaging and customization tasks should be understandable without requiring specialist accessibility knowledge. \\
 NFR2 & \textbf{Accessibility:} The customization process should not depend on precise gestures, hidden interactions, or technical terminology where avoidable. \\
 NFR3 & \textbf{Consistency:} New functionality should preserve the visual and interaction structure of FluffyChat where possible. \\
@@ -217,17 +221,19 @@ NFR10 & \textbf{Scope preservation:} Accessibility additions should not break or
 
 \section{MoSCoW Prioritization}
 
-The MoSCoW method was used to distinguish the functionality required for the evaluated MVP from useful extensions that could be developed if time allowed.
+The MoSCoW method was used to distinguish the functionality required for the evaluated MVP from useful extensions that could be developed if time allowed (\cref{tab:moscow}).
 
 \begin{longtable}{p{0.14\textwidth} p{0.77\textwidth}}
 \caption{MoSCoW prioritization for the FlexiChat MVP.}\label{tab:moscow}\\
-\textbf{Priority} & \textbf{Requirements and features} \\ \hline
+\toprule
+\textbf{Priority} & \textbf{Requirements and features} \\ \midrule
 \endfirsthead
-\textbf{Priority} & \textbf{Requirements and features} \\ \hline
+\toprule
+\textbf{Priority} & \textbf{Requirements and features} \\ \midrule
 \endhead
-\hline\endfoot
+\bottomrule\endfoot
 \textbf{Must have} &
-Working FluffyChat-based messaging application; text-size customization; button-size customization; control-spacing customization; simplified interface; icon labels or clearer controls; conversation display or message-density customization; access to customization through Settings; Assistant-supported recommendations; preview or clear presentation of proposed changes; explicit accept/reject decision; preservation of core messaging functionality. \\[0.5em]
+Working FluffyChat-based messaging application; text-size customization; button-size customization; control-spacing customization; simplified interface; icon labels and clearer controls; conversation display or message-density customization; access to customization through Settings; Assistant-supported recommendations; preview or clear presentation of proposed changes; explicit accept/reject decision; preservation of core messaging functionality. \\[0.5em]
 
 \textbf{Should have} &
 Undo of the latest supported change; guided Assistant entry; persistent personalization state; explanations of suggested changes. \\[0.5em]
