@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+  \node[box, dashed, text width=40mm] (train) at (10.2,2.1)
+    {\textbf{Model training}\\\texttt{training/} folder, done once, offline};
+  \node[box, text width=40mm, minimum height=13mm] (settings) at (3.3,0)
+    {\textbf{Settings screens}\\manual controls};
+  \node[box, text width=40mm, minimum height=13mm] (assistant) at (10.2,0)
+    {\textbf{Assistant tab}\\on-device model, requests in plain language};
+  \node[box, text width=120mm, fill=aaublue!14] (state) at (6.75,-2.1)
+    {\textbf{Personalization state}\\\texttt{AccessibilitySettings} (valid values) $\cdot$ \texttt{AccessibilityController} (current values, undo) $\cdot$ saved with \texttt{shared\_preferences} on the phone};
+  \node[box, text width=120mm] (ui) at (6.75,-4.0)
+    {\textbf{Interface}\\\texttt{AccessibilityScope} $\rightarrow$ chat list, conversation view, message composer, buttons and lists};
+  \node[box, text width=120mm, draw=black!40, fill=black!6, text=black!70] (core) at (6.75,-5.7)
+    {\textbf{Unchanged FluffyChat core:} Matrix communication, encryption, storage};
+
+  \draw[arr] (train) -- node[lbl, right] {model file (\texttt{.litertlm})} (assistant);
+  \draw[arr] (settings) -- (settings |- state.north);
+  \draw[arr] (assistant) -- node[lbl, right] {after \textit{Apply}} (assistant |- state.north);
+  \draw[arr] (state) -- node[lbl, right] {rebuilds on every change} (ui);
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+  \node[box, text width=27mm, minimum height=19mm] (data) at (1.45,0)
+    {\textbf{1. Dataset}\\2,084 examples written with Claude Opus 5.5, checked by a build script};
+  \node[box, text width=27mm, minimum height=19mm] (fit) at (4.95,0)
+    {\textbf{2. Training}\\Transformers + TRL; loss only on the call; early stopping};
+  \node[box, text width=27mm, minimum height=19mm] (eval) at (8.45,0)
+    {\textbf{3. Evaluation}\\314 held-out examples; 85\% correct function};
+  \node[box, text width=27mm, minimum height=19mm] (conv) at (11.95,0)
+    {\textbf{4. Conversion}\\\texttt{.litertlm}, 8-bit weights, 4,096 tokens; output checked};
+  \node[box, text width=27mm, fill=aaublue!14] (tools) at (1.45,-2.6)
+    {\texttt{personalization\_\allowbreak tools.json}\\19 functions};
+  \node[box, text width=27mm, fill=aaublue!14] (app) at (11.95,-2.6)
+    {\textbf{FlexiChat app}\\model file as an asset};
+
+  \draw[arr] (data) -- node[lbl, above] {85\%} (fit);
+  \draw[arr] (fit) -- (eval);
+  \draw[arr] (eval) -- (conv);
+  \draw[arr] (conv) -- (app);
+  \draw[arr] (data.north) to[bend left=18] node[lbl, above] {15\% held out for evaluation} (eval.north);
+  \draw[arr] (tools) -- node[lbl, right] {validates} (data);
+  \draw[arr] (tools) -- node[lbl, above] {same function list used at runtime} (app);
+\end{tikzpicture}

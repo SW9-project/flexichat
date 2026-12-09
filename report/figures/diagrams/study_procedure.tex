@@ -1,0 +1,27 @@
+\begin{tikzpicture}[
+    phase/.style={box, text width=19mm, minimum height=13mm, font=\scriptsize, inner sep=2pt},
+    va/.style={phase, draw=black!50, fill=black!8},
+    vb/.style={phase, fill=aaublue!14}]
+  % Shared start and end
+  \node[phase, minimum height=33mm] (consent) at (1.15,-0.95) {\textbf{Consent} and background questions (Q1--Q11)};
+  \node[phase, minimum height=33mm] (final) at (12.65,-0.95) {\textbf{Questionnaire}: ratings, Assistant, final comparison, open questions};
+  % AB lane
+  \node[va] (a1) at (3.45,0) {\textbf{Version A} messaging tasks, find Settings};
+  \node[vb] (a2) at (5.75,0) {\textbf{Assistant and customization} scenarios};
+  \node[vb] (a3) at (8.05,0) {\textbf{Personal configuration}};
+  \node[vb] (a4) at (10.35,0) {\textbf{Version B} messaging tasks};
+  % BA lane
+  \node[vb] (b1) at (3.45,-1.9) {\textbf{Assistant and customization} scenarios};
+  \node[vb] (b2) at (5.75,-1.9) {\textbf{Personal configuration}};
+  \node[vb] (b3) at (8.05,-1.9) {\textbf{Version B} messaging tasks};
+  \node[va] (b4) at (10.35,-1.9) {\textbf{Version A} messaging tasks, find Settings};
+
+  \node[note, anchor=south west] at (a1.north west) {AB order: P01, P03, P05};
+  \node[note, anchor=north west] at (b1.south west) {BA order: P02, P04, P06, C1};
+
+  \draw[arr] (a1.west -| consent.east) -- (a1);
+  \draw[arr] (b1.west -| consent.east) -- (b1);
+  \foreach \x/\y in {a1/a2, a2/a3, a3/a4, b1/b2, b2/b3, b3/b4} \draw[arr] (\x) -- (\y);
+  \draw[arr] (a4) -- (a4.east -| final.west);
+  \draw[arr] (b4) -- (b4.east -| final.west);
+\end{tikzpicture}

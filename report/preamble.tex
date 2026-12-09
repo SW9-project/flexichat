@@ -19,6 +19,17 @@
 \definecolor{aaublue}{RGB}{33,26,82}% dark blue
 \usepackage{graphicx}
 \graphicspath{{figures/}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\tikzset{
+  box/.style={draw=aaublue, rounded corners=2pt, fill=aaublue!6, align=center, font=\footnotesize, inner sep=3pt, minimum height=9mm},
+  stop/.style={box, draw=red!50!black, fill=red!5, font=\scriptsize, minimum height=7mm},
+  group/.style={draw=black!45, dashed, rounded corners=4pt, inner sep=5pt},
+  note/.style={font=\scriptsize\itshape, text=black!70},
+  lbl/.style={font=\scriptsize, text=black!70},
+  arr/.style={-{Stealth[length=2mm]}, thick, aaublue},
+  rej/.style={-{Stealth[length=2mm]}, thick, red!50!black, dashed},
+}
 \usepackage{caption}
 \captionsetup{%
   font=footnotesize,% set font size to footnotesize

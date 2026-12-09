@@ -15,7 +15,14 @@ The implementation has three main parts:
     \item \textbf{Model training:} the scripts in the \texttt{training} folder that produce the model file the app uses (\cref{sec:impl-training}).
 \end{itemize}
 
-Manual settings and the Assistant use the same state. They are two ways to reach one configuration, not two separate systems.
+Manual settings and the Assistant use the same state. They are two ways to reach one configuration, not two separate systems (\cref{fig:architecture}).
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/diagrams/architecture}
+    \caption{Overview of the implementation. Settings screens and the Assistant change the same personalization state, which the interface reads. The FluffyChat core was not changed.}
+    \label{fig:architecture}
+\end{figure}
 
 \section{Personalization State}
 \label{sec:impl-state}
@@ -46,7 +53,14 @@ As described in \cref{sec:flutter}, Flutter can share values from the top of the
 
 Text size is applied by multiplying Flutter's own text scaler, so the FlexiChat scale is added on top of the system font size and does not replace it. Specific text scales (messages, chat list, titles and input field) are multiplied by the general one, and a conversation can also have its own text scale. Button size and spacing are read by the shared button and list widgets.
 
-The same mechanism makes previews cheap. A preview simply renders a part of the interface with a different copy of the settings. Changes made inside the preview do not change the saved settings, so a preview can never apply a change by mistake.
+The same mechanism makes previews cheap. A preview simply renders a part of the interface with a different copy of the settings. Changes made inside the preview do not change the saved settings, so a preview can never apply a change by mistake. \Cref{fig:settings-flow} summarizes how a setting travels from storage to the screen.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/diagrams/settings_flow}
+    \caption{How a setting reaches the interface. Previews and Simple view change what is read, never what is saved.}
+    \label{fig:settings-flow}
+\end{figure}
 
 \subsection{Undo}
 
@@ -119,7 +133,14 @@ double _amount(ProposedCall call, ScaleCategory category) =>
     };
 \end{lstlisting}
 
-A valid call becomes a proposal. The Assistant shows the current and the suggested state with the preview mechanism described above, and the user decides with \textit{Apply} or \textit{No thanks}. After \textit{Apply}, \textit{Undo} is offered for the latest change. If the user declines and explains what they meant, this answer is sent back to the model together with the earlier exchange, so it can correct its suggestion.
+A valid call becomes a proposal. The Assistant shows the current and the suggested state with the preview mechanism described above, and the user decides with \textit{Apply} or \textit{No thanks}. After \textit{Apply}, \textit{Undo} is offered for the latest change. If the user declines and explains what they meant, this answer is sent back to the model together with the earlier exchange, so it can correct its suggestion. \Cref{fig:assistant-pipeline} shows the whole path of a request; the dashed red boxes are the points where nothing is changed.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/diagrams/assistant_pipeline}
+    \caption{From a request to an applied change. The model only proposes; the interpreter checks the proposal and the user decides.}
+    \label{fig:assistant-pipeline}
+\end{figure}
 
 \subsection{Proactive Suggestions}
 
@@ -130,7 +151,14 @@ However, the thresholds were only placeholders and had not been based on the lit
 \section{Training the Assistant Model}
 \label{sec:impl-training}
 
-The base FunctionGemma model is general and does not know the FlexiChat functions. It was therefore fine-tuned with a dataset made for this project. The whole process is in the \texttt{training} folder and has four steps: dataset, training, evaluation and conversion.
+The base FunctionGemma model is general and does not know the FlexiChat functions. It was therefore fine-tuned with a dataset made for this project. The whole process is in the \texttt{training} folder and has four steps: dataset, training, evaluation and conversion (\cref{fig:training-pipeline}).
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/diagrams/training_pipeline}
+    \caption{The training pipeline in the \texttt{training} folder. The same function file is used to validate the dataset and by the app at runtime.}
+    \label{fig:training-pipeline}
+\end{figure}
 
 \subsection{Dataset}
 

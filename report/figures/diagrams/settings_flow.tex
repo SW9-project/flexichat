@@ -1,0 +1,23 @@
+\begin{tikzpicture}
+  \node[box, text width=30mm, minimum height=14mm] (ctrl) at (2.2,0)
+    {\textbf{AccessibilityController}\\current settings and the last change};
+  \node[box, text width=30mm, minimum height=14mm] (scope) at (7.0,0)
+    {\textbf{AccessibilityScope}\\wraps the whole app};
+  \node[box, text width=30mm, minimum height=14mm] (widgets) at (11.8,0)
+    {\textbf{Widgets}\\read the settings and rebuild};
+  \node[box, text width=30mm] (input) at (2.2,2.2)
+    {Slider in Settings, or \textit{Apply} in the Assistant};
+  \node[box, text width=30mm] (store) at (2.2,-2.4)
+    {\textbf{shared\_preferences}\\stays on the phone};
+  \node[box, text width=30mm] (simple) at (9.4,2.2)
+    {\textbf{Simple view}\\adds button labels when read, not when saved};
+  \node[box, text width=36mm] (preview) at (9.4,-2.4)
+    {\textbf{Preview}\\renders part of the UI with a changed copy; never saved};
+
+  \draw[arr] (input) -- (ctrl);
+  \draw[arr, {Stealth[length=2mm]}-{Stealth[length=2mm]}] (ctrl) -- node[lbl, right] {save / load} (store);
+  \draw[arr] (ctrl) -- (scope);
+  \draw[arr] (scope) -- coordinate[pos=0.5] (mid) (widgets);
+  \draw[arr] (simple) -- (mid);
+  \draw[arr] (ctrl.south east) -- node[lbl, above, sloped] {copy} (preview.west);
+\end{tikzpicture}

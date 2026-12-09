@@ -1,0 +1,39 @@
+\begin{tikzpicture}
+  % Row 1: understanding the request
+  \node[box, text width=27mm, minimum height=15mm] (req) at (1.45,0)
+    {\textbf{Request}\\typed, or spoken and shown in the text field};
+  \node[box, text width=27mm, minimum height=15mm] (model) at (4.95,0)
+    {\textbf{FunctionGemma 270M}\\on the phone; picks one of 19 functions};
+  \node[box, text width=27mm, minimum height=15mm] (interp) at (8.45,0)
+    {\textbf{ToolCallInterpreter}\\checks the call, limits sizes to valid range};
+  \node[box, text width=27mm, minimum height=15mm] (match) at (11.95,0)
+    {\textbf{Chat matching}\\only when the request names a chat};
+  % Row 2: the user stays in control
+  \node[box, text width=27mm, minimum height=15mm] (preview) at (11.95,-3)
+    {\textbf{Preview}\\current and suggested look side by side};
+  \node[box, text width=27mm, minimum height=15mm] (decide) at (8.45,-3)
+    {\textbf{User decides}\\\textit{Apply} or \textit{No thanks}};
+  \node[box, text width=27mm, minimum height=15mm] (apply) at (4.95,-3)
+    {\textbf{AccessibilityController}\\saves the change};
+  \node[box, text width=27mm, minimum height=15mm] (undo) at (1.45,-3)
+    {\textbf{Undo}\\offered for the latest change};
+  % Outcomes where nothing is changed
+  \node[stop, text width=27mm] (bad) at (8.45,1.9) {Invalid call: ``did not understand'', nothing changes};
+  \node[stop, text width=27mm] (which) at (11.95,1.9) {Fits several chats or none: Assistant asks which one};
+  \node[stop, text width=27mm] (no) at (8.45,-4.9) {Nothing changes; the user's explanation goes back to the model};
+
+  \draw[arr] (req) -- (model);
+  \draw[arr] (model) -- (interp);
+  \draw[arr] (interp) -- node[lbl, above] {valid} (match);
+  \draw[arr] (match) -- (preview);
+  \draw[arr] (preview) -- (decide);
+  \draw[arr] (decide) -- node[lbl, above] {Apply} (apply);
+  \draw[arr] (apply) -- (undo);
+  \draw[rej] (interp) -- (bad);
+  \draw[rej] (match) -- (which);
+  \draw[rej] (decide) -- node[lbl, right] {No thanks} (no);
+
+  \begin{scope}[on background layer]
+    \node[group, fit=(req)(model), label={[note, align=center]above:Only the request text reaches the model;\\messages and chat data never do}] {};
+  \end{scope}
+\end{tikzpicture}

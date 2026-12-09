@@ -17,10 +17,17 @@ Sessions were run by two researchers on 26 November 2026 (P01 to P04), 29 Novemb
 \item P01 to P04: the most recent build of the \texttt{main} branch of the fork at the time of the session, running in an Android emulator.
 \item P05, P06 and C1: a dedicated study build of the fork (branch \texttt{feat/\allowbreak study-test-sets}) with hardcoded test conversations for both task sets and a hidden menu for switching version and task set. The menu also allowed the researcher to reset the conversations and the FlexiChat settings quickly, so every phase started from the same state. In this build Version A is FlexiChat with the customization features disabled, which is close to but not identical to stock FluffyChat. In particular, the stock font-size setting is not available in Version A. The build ran offline on the researcher's Android phone, so no server or account was involved. Participants in these sessions normally use iPhones and had trouble finding the Android back button, which slowed them down in both versions.
 \end{itemize}
-Materials were the team's study protocol (questions in Appendix~\ref{app:protocol}) and one questionnaire of 27 questions. The anonymized answers are in Appendix~\ref{app:data}.
+Materials were the team's study protocol (questions in Appendix~\ref{app:protocol}) and one questionnaire of 27 questions. The anonymized participant background and open answers are in Appendix~\ref{app:data}.
 
 \section{User Testing Procedure}
-The phases below are described in AB order. In BA order the FlexiChat phases came first. A session lasted about one hour, varying with how quickly the participant completed the tasks and answered the questionnaire. Sessions were not audio or screen recorded.
+The phases below are described in AB order. In BA order the FlexiChat phases came first. A session lasted about one hour, varying with how quickly the participant completed the tasks and answered the questionnaire. Sessions were not audio or screen recorded. \Cref{fig:study-procedure} shows both orders.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/diagrams/study_procedure}
+    \caption{Session procedure for both orders. Grey: Version A (base client); blue: Version B (FlexiChat). The second version always used the other task set.}
+    \label{fig:study-procedure}
+\end{figure}
 
 \subsection{Consent and Background Questionnaire}
 The researcher explained the study neutrally, without describing either version as better, and obtained consent using the standard AAU GDPR consent form, which every participant read and agreed to before the session started. The participant then answered the background questions (Q1 to Q11).
@@ -59,7 +66,7 @@ Three open questions asked for the biggest difference between the versions, anyt
 \item The questionnaire used differs from the one in the protocol. The System Usability Scale was not administered. One interface statement (``easy to find what I needed'') and two Assistant statements (``easy to explain what I wanted to change'' and a rating of control) were not included; control was asked as a yes/no question. Self-rated task ease, a 0 to 10 Assistant score and a full feature ranking were added.
 \item Task completion, time, errors, level of external assistance and accuracy were not recorded per task, and the customization scenarios were not coded individually. The evaluation therefore rests on self-report and on the open answers.
 \item No pilot session was run before the study, although the protocol called for one or two.
-\item The two setups differ in build, researcher and in who entered the answers. Results are shown per participant so the two sets can be told apart.
+\item The two setups differ in build, researcher and in who entered the answers. Results name individual participants where the two sets differ.
 \item P05: both task sets were run in each version instead of one set per version. The participant had therefore seen both conversations before using Version B. This is treated as a variation in procedure, not as a pilot, and the data is included. Its effect on the ratings is judged to be small, since the questionnaire asks about the interface and the Assistant and not about the content of the messages.
 \item P01 to P04 used FlexiChat in an Android emulator rather than on a phone. Screen size, how the phone is held and how controls are pressed differ from everyday phone use, which bears most on the ratings of text size, button size and spacing. Both versions were used on the same emulator within each session.
 \item P05, P06 and C1 used an unfamiliar Android device instead of their own phone type. Difficulty with Android navigation, in particular the back button, was observed in both versions and is not a property of either client.
@@ -68,7 +75,7 @@ Three open questions asked for the biggest difference between the versions, anyt
 \end{itemize}
 
 \section{Data Analysis}
-With six target-group participants the analysis is descriptive. Ratings are reported per participant together with the median of P01 to P06. No significance tests were run. Open answers were grouped by recurring topic. Order effects were inspected descriptively by comparing AB and BA participants.
+With six target-group participants the analysis is descriptive. Ratings are summarized by the median of P01 to P06, with individual participants named where they differ. No significance tests were run. Open answers were grouped by recurring topic. Order effects were inspected descriptively by comparing AB and BA participants.
 
 \section{Ethics and Data Handling}
 Participants are identified by codes, and names collected in the questionnaire form were removed before analysis. Consent followed the standard AAU GDPR procedure: all participants read and agreed to the consent form before taking part, and could take a break or stop at any time.
